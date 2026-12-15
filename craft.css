@@ -148,7 +148,12 @@ body {
     background: #0c0d10;
     backdrop-filter: none;
   }
-  .header .nav.open { min-height: calc(100dvh - 68px); }
+  .header .nav.open {
+    min-height: calc(100dvh - 68px);
+    justify-content: flex-start;
+    align-items: stretch;
+    align-content: flex-start;
+  }
   .header .nav {
     inset-inline: 0;
     border-radius: 0;
