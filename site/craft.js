@@ -26,7 +26,25 @@
   if (reduce) return;
 
   const parallaxQuery = window.matchMedia('(pointer: fine) and (min-width: 900px)');
-  const frames = [...document.querySelectorAll('.ed-hero-visual, .engraving-hero figure, .photo-layout .stock-feature, .product-photo')];
+  const hero = document.querySelector('.editorial-home .ed-hero');
+  if (hero) {
+    let heroTick = false;
+    const paintHero = () => {
+      heroTick = false;
+      const span = hero.offsetHeight || 1;
+      const progress = Math.max(0, Math.min(1, window.scrollY / (span * 0.85)));
+      hero.style.setProperty('--hero-y', progress.toFixed(3));
+    };
+    window.addEventListener('scroll', () => {
+      if (!heroTick) {
+        heroTick = true;
+        window.requestAnimationFrame(paintHero);
+      }
+    }, { passive: true });
+    paintHero();
+  }
+
+  const frames = [...document.querySelectorAll('.engraving-hero figure, .photo-layout .stock-feature, .product-photo')];
   if (parallaxQuery.matches && frames.length) {
     let ticking = false;
     const paint = () => {

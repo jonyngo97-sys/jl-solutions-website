@@ -14,7 +14,7 @@ document.addEventListener('click',event=>{
   if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   if(!document.getElementById('jl-contact-chat'))return;
   event.preventDefault();
-  document.dispatchEvent(new CustomEvent('jl:enquiry',{detail:{service:link.dataset.enquiry}}));
+  document.dispatchEvent(new CustomEvent('jl:enquiry',{detail:{service:link.dataset.enquiry,note:link.dataset.offerNote||''}}));
 });
 const revealTargets=document.querySelectorAll('.cards article,.restaurant>div,.why>div,.steps article,.contact>div');
 const revealGroups=new Map();

@@ -25,14 +25,22 @@
   function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{status(t.storage);}}
   function active(){start.hidden=true;reply.hidden=false;$('#messages').hidden=false;$('.reset').hidden=false;}
   function toggle(value){opened=value;panel.hidden=!value;launcher.setAttribute('aria-expanded',String(value));launcher.setAttribute('aria-label',value?t.close:t.open);if(value){unread=0;$('.badge').hidden=true;poll();setTimeout(()=>{(state?.started?reply:start).querySelector('textarea, input')?.focus();},50);}else launcher.focus();}
-  function chooseService(key,show=false){
+  function chooseService(key,show=false,note=''){
     selectedService=Object.hasOwn(services,key)?key:'';
     const hint=$('.service-hint');hint.hidden=!selectedService;hint.querySelector('span').textContent=selectedService?enquiryText.label+services[selectedService]:'';
     const prefix=selectedService?'['+services[selectedService]+']\n':'';
     [start,reply].forEach(form=>form.querySelector('textarea').maxLength=4000-prefix.length);
-    if(show){const field=(state?.started?reply:start).querySelector('textarea');if(!field.value.trim()&&selectedService)field.value=enquiryText.prefill+services[selectedService]+'. ';toggle(true);field.focus();}
+    if(show){
+      const field=(state?.started?reply:start).querySelector('textarea');
+      const extra=typeof note==='string'?note.trim():'';
+      if(!field.value.trim()){
+        const base=selectedService?enquiryText.prefill+services[selectedService]+'. ':'';
+        field.value=(base+(extra?(base?'\n':'')+extra:'')).slice(0,field.maxLength);
+      }
+      toggle(true);field.focus();
+    }
   }
-  document.addEventListener('jl:enquiry',event=>chooseService(event.detail?.service,true));
+  document.addEventListener('jl:enquiry',event=>chooseService(event.detail?.service,true,event.detail?.note));
   $('.service-clear').onclick=()=>chooseService('');
   chooseService(document.body.dataset.product||'');
   launcher.onclick=()=>toggle(!opened);$('.close').onclick=()=>toggle(false);root.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false);});
