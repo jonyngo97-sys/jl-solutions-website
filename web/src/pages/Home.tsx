@@ -29,7 +29,7 @@ export default function Home() {
 
   return (
     <main>
-      <section id="start" className="relative flex min-h-[100svh] items-end overflow-hidden px-5 pb-16 pt-28 sm:items-center sm:px-10">
+      <section id="start" className="relative flex min-h-[100svh] items-end overflow-hidden px-5 pb-16 pt-28 lg:items-center sm:px-10">
         {reduced ? (
           <img
             src="/assets/jl-workshop-engraving.webp"
@@ -38,69 +38,95 @@ export default function Home() {
           />
         ) : (
           <div className="absolute inset-0">
-            <Aurora />
+            <Aurora
+              colorStops={['#140c08', '#c47a32', '#f2d08a', '#8c3e22']}
+              amplitude={0.9}
+              blend={0.45}
+              brightness={0.72}
+              glow={0.4}
+            />
           </div>
         )}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-[#050505]" />
-        <div className="relative z-10 mx-auto w-full max-w-6xl">
-          <p className="mb-5 text-xs font-medium tracking-[0.22em] text-white/80">JL SOLUTIONS · BERLIN</p>
-          {reduced ? (
-            <h1 className="max-w-4xl text-5xl font-semibold leading-[0.95] tracking-tight sm:text-7xl">
-              Handwerk und Gestaltung.
-              <span className="mt-2 block">Aus Berlin.</span>
-            </h1>
-          ) : (
-            <>
-              <SplitText
-                text="Handwerk und Gestaltung."
-                tag="h1"
-                effect="rise"
-                splitType="words"
-                color="#ffffff"
-                className="max-w-4xl text-5xl font-semibold leading-[0.95] tracking-tight text-white sm:text-7xl"
-              />
-              <ShinyText
-                text="Aus Berlin."
-                className="mt-2 block text-5xl font-semibold leading-[0.95] tracking-tight sm:text-7xl"
-                color="#f4f4f5"
-                shineColor="#7cff67"
-                speed={3}
-              />
-            </>
-          )}
-          <div className="mt-6 max-w-xl text-lg text-zinc-200">
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-black/10 to-[#050505]" />
+        <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div className="text-left">
+            <p className="mb-5 text-xs font-medium tracking-[0.22em] text-white/80">JL SOLUTIONS · BERLIN</p>
             {reduced ? (
-              <p>Lasergravur, Eventdekoration, Foto & Film und digitale Lösungen für Ihr Projekt.</p>
+              <h1 className="w-full text-left text-[2.15rem] font-semibold leading-[0.96] tracking-tight min-[400px]:text-5xl sm:text-6xl lg:text-7xl">
+                Handwerk und Gestaltung.
+                <span className="mt-2 block">Aus Berlin.</span>
+              </h1>
             ) : (
-              <BlurText
-                text="Lasergravur, Eventdekoration, Foto & Film und digitale Lösungen für Ihr Projekt."
-                animateBy="words"
-                effect="blur"
-                trigger="load"
-                delay={40}
-                stepDuration={0.28}
-              />
+              <>
+                <SplitText
+                  text="Handwerk und Gestaltung."
+                  tag="h1"
+                  effect="rise"
+                  splitType="words"
+                  textAlign="left"
+                  color="#ffffff"
+                  className="w-full text-left text-[2.15rem] font-semibold leading-[0.96] tracking-tight text-white min-[400px]:text-5xl sm:text-6xl lg:text-7xl"
+                />
+                <ShinyText
+                  text="Aus Berlin."
+                  className="mt-2 block w-full text-left text-[2.15rem] font-semibold leading-[0.96] tracking-tight min-[400px]:text-5xl sm:text-6xl lg:text-7xl"
+                  color="#f7f1e8"
+                  shineColor="#e0a045"
+                  speed={3}
+                />
+              </>
             )}
+            <div className="mt-6 max-w-xl text-left text-lg text-zinc-200">
+              {reduced ? (
+                <p>Lasergravur, Eventdekoration, Foto & Film und digitale Lösungen für Ihr Projekt.</p>
+              ) : (
+                <BlurText
+                  text="Lasergravur, Eventdekoration, Foto & Film und digitale Lösungen für Ihr Projekt."
+                  animateBy="words"
+                  effect="blur"
+                  trigger="load"
+                  delay={40}
+                  stepDuration={0.28}
+                />
+              )}
+            </div>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <ClickSpark sparkColor={['#e0a045', '#fff6e8']} shape="star" className="w-full sm:w-auto">
+                <Magnet magnetStrength={0.25} maxOffset={10} wrapperClassName="w-full sm:w-auto">
+                  <a
+                    href="#leistungen"
+                    className="inline-flex min-h-12 w-full items-center justify-center whitespace-nowrap rounded-full bg-white px-6 text-sm font-semibold text-black sm:w-auto"
+                  >
+                    Leistungen entdecken
+                  </a>
+                </Magnet>
+              </ClickSpark>
+              <a
+                href="#kontakt"
+                data-enquiry="all"
+                onClick={event => openEnquiry(event, 'all', '')}
+                className="inline-flex min-h-12 w-full items-center justify-center whitespace-nowrap rounded-full border border-white/30 px-6 text-sm font-semibold text-white sm:w-auto"
+              >
+                Projekt besprechen
+              </a>
+            </div>
           </div>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <ClickSpark sparkColor={['#7cff67', '#ffffff']} shape="star">
-              <Magnet magnetStrength={0.25} maxOffset={10}>
-                <a
-                  href="#leistungen"
-                  className="inline-flex min-h-12 items-center rounded-full bg-white px-6 text-sm font-semibold text-black"
-                >
-                  Leistungen entdecken
-                </a>
-              </Magnet>
-            </ClickSpark>
-            <a
-              href="#kontakt"
-              data-enquiry="all"
-              onClick={event => openEnquiry(event, 'all', '')}
-              className="inline-flex min-h-12 items-center rounded-full border border-white/30 px-6 text-sm font-semibold text-white"
-            >
-              Projekt besprechen
-            </a>
+          <div className="relative hidden h-[540px] lg:block">
+            <img
+              src="/assets/jl-workshop-engraving.webp"
+              alt="Lasergravurmaschine bei der Arbeit"
+              className="absolute right-6 top-4 h-64 w-[78%] -rotate-6 rounded-3xl object-cover shadow-2xl shadow-black/50"
+            />
+            <img
+              src="/assets/jl-hero-products.webp"
+              alt="Personalisierte Produkte von JL Solutions"
+              className="absolute left-0 top-40 h-60 w-[72%] rotate-3 rounded-3xl object-cover shadow-2xl shadow-black/50"
+            />
+            <img
+              src="/assets/jl-smart-qr-showcase.webp"
+              alt="Restauranttisch mit QR-Menü"
+              className="absolute bottom-2 right-2 h-56 w-[64%] rotate-2 rounded-3xl object-cover shadow-2xl shadow-black/60"
+            />
           </div>
         </div>
       </section>
@@ -139,7 +165,17 @@ export default function Home() {
             <SpotlightCard key={service.key} className="overflow-hidden rounded-3xl">
               {service.image ? (
                 <img src={service.image} alt={service.alt} className="h-52 w-full object-cover" />
-              ) : null}
+              ) : (
+                <div className="flex h-52 flex-col justify-end bg-[#140c08] px-6 pb-6">
+                  <ShinyText
+                    text="Hochzeiten · Feiern · Firmen"
+                    className="max-w-sm text-3xl font-semibold leading-tight"
+                    color="#f7f1e8"
+                    shineColor="#e0a045"
+                    speed={4}
+                  />
+                </div>
+              )}
               <div className="p-6">
                 <p className="text-xs tracking-[0.16em] text-zinc-400">{service.num} / 04</p>
                 <h3 className="mt-2 text-2xl font-semibold">{service.title}</h3>
@@ -153,8 +189,8 @@ export default function Home() {
 
       <section id="galerie" className="py-8">
         <div className="mx-auto max-w-6xl px-5">
-          <p className="text-xs tracking-[0.2em] text-zinc-400">PHOTO & FILM</p>
-          <h2 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">Arbeit aus der Werkstatt.</h2>
+          <p className="text-xs tracking-[0.2em] text-zinc-400">ARBEITEN</p>
+          <h2 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">Ausgewählte Arbeiten.</h2>
         </div>
         {reduced ? (
           <div className="mt-8 flex gap-4 overflow-x-auto px-5 pb-4 snap-x snap-mandatory">

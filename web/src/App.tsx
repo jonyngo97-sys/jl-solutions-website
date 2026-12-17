@@ -6,7 +6,7 @@ import Legal from '@/pages/Legal'
 
 const links = [
   { label: 'Leistungen', hash: '#leistungen' },
-  { label: 'Galerie', hash: '#galerie' },
+  { label: 'Arbeiten', hash: '#galerie' },
   { label: 'Ablauf', hash: '#ablauf' },
   { label: 'Anfrage', hash: '#angebot' },
   { label: 'Kontakt', hash: '#kontakt' }
