@@ -14,8 +14,12 @@ import Stepper, { Step } from '@/components/Stepper'
 import { faqs, gallery, materials, quoteNote, quoted, services, steps, vatNote } from '@/content/site'
 import { openEnquiry, useReducedMotion } from '@/motion'
 
+const consultNote = 'Ich möchte ein kostenloses Erstgespräch buchen.'
+const consultSubject = 'JL Solutions – Erstgespräch'
+
 export default function Home() {
   const reduced = useReducedMotion()
+  const [processStep, setProcessStep] = useState(1)
   const [picked, setPicked] = useState<string[]>([])
   const chosen = services.filter(service => picked.includes(service.key))
   const note = chosen.length
@@ -230,11 +234,25 @@ export default function Home() {
           <Stepper
             width="100%"
             theme="dark"
-            accentColor="#7cff67"
+            accentColor="#e0a045"
             backButtonText="Zurück"
             nextButtonText="Weiter"
-            completeButtonText="Fertig"
-            initialStep={1}
+            completeButtonText="Gespräch buchen"
+            step={processStep}
+            onStepChange={setProcessStep}
+            nextButtonProps={{
+              onClick: event => {
+                if (processStep !== steps.length) return
+                event.preventDefault()
+                if (document.getElementById('jl-contact-chat')) {
+                  document.dispatchEvent(
+                    new CustomEvent('jl:enquiry', { detail: { service: 'all', note: consultNote } })
+                  )
+                } else {
+                  window.location.href = `mailto:jonyngo@jlsolutions.info?subject=${encodeURIComponent(consultSubject)}&body=${encodeURIComponent(consultNote)}`
+                }
+              }
+            }}
           >
             {steps.map(step => (
               <Step key={step.title}>
@@ -243,6 +261,15 @@ export default function Home() {
               </Step>
             ))}
           </Stepper>
+          <a
+            href={`mailto:jonyngo@jlsolutions.info?subject=${encodeURIComponent(consultSubject)}&body=${encodeURIComponent(consultNote)}`}
+            data-enquiry="all"
+            data-offer-note={consultNote}
+            onClick={event => openEnquiry(event, 'all', consultNote)}
+            className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#e0a045] px-5 text-center text-sm font-semibold text-[#1a1208]"
+          >
+            Kostenloses Erstgespräch buchen
+          </a>
         </div>
       </section>
 
