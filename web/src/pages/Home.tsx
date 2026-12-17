@@ -5,7 +5,6 @@ import CircularGallery from '@/components/CircularGallery'
 import ClickSpark from '@/components/ClickSpark'
 import FadeContent from '@/components/FadeContent'
 import Magnet from '@/components/Magnet'
-import ScrollReveal from '@/components/ScrollReveal'
 import ScrollVelocity from '@/components/ScrollVelocity'
 import ShinyText from '@/components/ShinyText'
 import SpotlightCard from '@/components/SpotlightCard'
@@ -16,6 +15,32 @@ import { openEnquiry, useReducedMotion } from '@/motion'
 
 const consultNote = 'Ich möchte ein kostenloses Erstgespräch buchen.'
 const consultSubject = 'JL Solutions – Erstgespräch'
+const goldText = '#f7f1e8'
+const goldShine = '#e0a045'
+
+function GoldText({ text, className = 'block' }: { text: string; className?: string }) {
+  const reduced = useReducedMotion()
+  return (
+    <ShinyText
+      text={text}
+      disabled={reduced}
+      color={goldText}
+      shineColor={goldShine}
+      speed={5}
+      shineWidth={28}
+      softness={0.85}
+      className={className}
+    />
+  )
+}
+
+function GoldHeading({ text, className }: { text: string; className: string }) {
+  return (
+    <h2 className={className}>
+      <GoldText text={text} />
+    </h2>
+  )
+}
 
 export default function Home() {
   const reduced = useReducedMotion()
@@ -153,15 +178,10 @@ export default function Home() {
       <section id="leistungen" className="mx-auto max-w-6xl px-5 py-20">
         <FadeContent>
           <p className="text-xs tracking-[0.2em] text-zinc-400">LEISTUNGEN</p>
-          <div className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">
-            {reduced ? (
-              <h2>Vier Geschäftsbereiche. Ein Partner in Berlin.</h2>
-            ) : (
-              <ScrollReveal splitBy="words" effect="rise" textClassName="text-4xl font-semibold tracking-tight sm:text-6xl">
-                Vier Geschäftsbereiche. Ein Partner in Berlin.
-              </ScrollReveal>
-            )}
-          </div>
+          <GoldHeading
+            text="Vier Geschäftsbereiche. Ein Partner in Berlin."
+            className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl"
+          />
           <p className="mt-4 max-w-xl text-zinc-300">Persönlich abgestimmt – von der ersten Idee bis zum fertigen Ergebnis.</p>
         </FadeContent>
         <div className="mt-10 grid gap-4 md:grid-cols-2">
@@ -171,19 +191,15 @@ export default function Home() {
                 <img src={service.image} alt={service.alt} className="h-52 w-full object-cover" />
               ) : (
                 <div className="flex h-52 flex-col justify-end bg-[#140c08] px-6 pb-6">
-                  <ShinyText
-                    text="Hochzeiten · Feiern · Firmen"
-                    className="max-w-sm text-3xl font-semibold leading-tight"
-                    color="#f7f1e8"
-                    shineColor="#e0a045"
-                    speed={4}
-                  />
+                  <GoldText text={service.line} className="block max-w-sm text-3xl font-semibold leading-tight" />
                 </div>
               )}
               <div className="p-6">
                 <p className="text-xs tracking-[0.16em] text-zinc-400">{service.num} / 04</p>
-                <h3 className="mt-2 text-2xl font-semibold">{service.title}</h3>
-                <p className="mt-1 text-sm text-[#b9ffa8]">{service.line}</p>
+                <h3 className="mt-2 text-2xl font-semibold">
+                  <GoldText text={service.title} />
+                </h3>
+                <p className="mt-1 text-sm text-[#e0a045]">{service.line}</p>
                 <p className="mt-3 text-zinc-300">{service.body}</p>
               </div>
             </SpotlightCard>
@@ -194,7 +210,7 @@ export default function Home() {
       <section id="galerie" className="py-8">
         <div className="mx-auto max-w-6xl px-5">
           <p className="text-xs tracking-[0.2em] text-zinc-400">ARBEITEN</p>
-          <h2 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">Ausgewählte Arbeiten.</h2>
+          <GoldHeading text="Ausgewählte Arbeiten." className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl" />
         </div>
         {reduced ? (
           <div className="mt-8 flex gap-4 overflow-x-auto px-5 pb-4 snap-x snap-mandatory">
@@ -213,7 +229,7 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-16" aria-label="Materialien">
-        <h2 className="text-3xl font-semibold tracking-tight sm:text-5xl">Materialien zum Anfassen.</h2>
+        <GoldHeading text="Materialien zum Anfassen." className="text-3xl font-semibold tracking-tight sm:text-5xl" />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {materials.map(material => (
             <SpotlightCard key={material.title} className="overflow-hidden rounded-3xl">
@@ -229,7 +245,7 @@ export default function Home() {
 
       <section id="ablauf" className="mx-auto max-w-3xl px-5 py-16">
         <p className="text-xs tracking-[0.2em] text-zinc-400">JL SOLUTIONS · BERLIN</p>
-        <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl">Eine Idee reicht für den Anfang.</h2>
+        <GoldHeading text="Eine Idee reicht für den Anfang." className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl" />
         <div className="mt-8">
           <Stepper
             width="100%"
@@ -274,7 +290,7 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-3xl px-5 py-8">
-        <h2 className="text-3xl font-semibold tracking-tight">Ihr Einstieg, kurz erklärt.</h2>
+        <GoldHeading text="Ihr Einstieg, kurz erklärt." className="text-3xl font-semibold tracking-tight" />
         <div className="mt-6 divide-y divide-white/10 border-y border-white/10">
           {faqs.map(item => (
             <details key={item.q} className="py-4">
@@ -287,7 +303,7 @@ export default function Home() {
 
       <section id="angebot" className="mx-auto max-w-6xl px-5 py-16">
         <p className="text-xs tracking-[0.2em] text-zinc-400">ANFRAGE</p>
-        <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl">Welches Angebot passt zu mir?</h2>
+        <GoldHeading text="Welches Angebot passt zu mir?" className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl" />
         <p className="mt-4 text-zinc-300">{quoteNote}</p>
         <div className="mt-8 grid gap-4 lg:grid-cols-[1.4fr_0.8fr]">
           <div className="grid gap-3 sm:grid-cols-2">
@@ -308,9 +324,11 @@ export default function Home() {
                     className="w-full p-5 text-left"
                   >
                     <span className="text-xs text-zinc-400">{service.num}</span>
-                    <b className="mt-2 block text-xl">{service.title}</b>
-                    <small className="mt-1 block text-zinc-400">{service.line}</small>
-                    <em className="mt-4 block text-sm not-italic text-[#b9ffa8]">{quoted}</em>
+                    <b className="mt-2 block text-xl">
+                      <GoldText text={service.title} />
+                    </b>
+                    <small className="mt-1 block text-[#e0a045]">{service.line}</small>
+                    <em className="mt-4 block text-sm not-italic text-[#e0a045]">{quoted}</em>
                     {on ? <span className="mt-3 inline-block text-xs tracking-wide text-white">Ausgewählt</span> : null}
                   </button>
                 </SpotlightCard>
@@ -326,7 +344,7 @@ export default function Home() {
                 chosen.map(service => (
                   <li key={service.key} className="flex justify-between gap-4">
                     <span>{service.title}</span>
-                    <em className="not-italic text-[#b9ffa8]">{quoted}</em>
+                    <em className="not-italic text-[#e0a045]">{quoted}</em>
                   </li>
                 ))
               )}
@@ -352,7 +370,7 @@ export default function Home() {
       <section id="kontakt" className="mx-auto grid max-w-6xl gap-8 px-5 py-16 md:grid-cols-2">
         <div>
           <p className="text-xs tracking-[0.2em] text-zinc-400">KONTAKT</p>
-          <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl">Lassen Sie uns Ihr Vorhaben besprechen.</h2>
+          <GoldHeading text="Lassen Sie uns Ihr Vorhaben besprechen." className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl" />
           <p className="mt-4 text-zinc-300">Erzählen Sie uns kurz, was Sie brauchen. Im Chat geben Sie Name und E-Mail an; Ihre gewählte Leistung wird mit der Nachricht übermittelt.</p>
           <a
             href="mailto:jonyngo@jlsolutions.info"
