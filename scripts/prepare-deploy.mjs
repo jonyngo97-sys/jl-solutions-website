@@ -31,7 +31,6 @@ let bundle = '';
 for (const file of scripts) bundle += await readFile(join('dist/assets', file), 'utf8');
 for (const needle of [
   'Handwerk und Gestaltung.',
-  'im Angebot',
   'Kosten und Ablauf klären wir im Angebot.',
   'Kleinunternehmer gemäß § 19 UStG',
   'jonyngo@jlsolutions.info',
@@ -41,6 +40,7 @@ for (const needle of [
   if (!bundle.includes(needle)) throw new Error(`Der Build enthält nicht: ${needle}`);
 }
 if (bundle.includes('€')) throw new Error('Der Build enthält ein Eurozeichen.');
+if (bundle.includes('Noch keine Leistung gewählt.')) throw new Error('Der Preisrechner ist noch im Build.');
 
 run(process.execPath, ['--check', 'dist/chat.js']);
 console.log('React-Build nach dist/ geschrieben. Rechtsseiten sind als eigene HTML-Dateien erreichbar.');

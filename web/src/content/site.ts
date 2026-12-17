@@ -73,7 +73,7 @@ export const faqs = [
   },
   {
     q: 'Wie stelle ich eine Anfrage?',
-    a: 'Wählen Sie die Leistungen aus und senden Sie die Anfrage. Der Chat übernimmt die Auswahl. Tragen Sie Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht ein; wir antworten persönlich.'
+    a: 'Schreiben Sie uns im Chat oder per E-Mail. Tragen Sie Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht ein; wir antworten persönlich.'
   }
 ]
 

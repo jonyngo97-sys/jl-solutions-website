@@ -8,7 +8,6 @@ const links = [
   { label: 'Leistungen', hash: '#leistungen' },
   { label: 'Arbeiten', hash: '#galerie' },
   { label: 'Ablauf', hash: '#ablauf' },
-  { label: 'Anfrage', hash: '#angebot' },
   { label: 'Kontakt', hash: '#kontakt' }
 ]
 

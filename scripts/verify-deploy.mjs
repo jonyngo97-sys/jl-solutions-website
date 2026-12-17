@@ -42,7 +42,7 @@ async function verify() {
     const bytes = new Uint8Array(await asset.arrayBuffer());
     if (bytes.length < 500) return false;
   }
-  return script.includes('im Angebot') && index.includes('lang="de"');
+  return script.includes('Kleinunternehmer gemäß § 19 UStG') && !script.includes('Noch keine Leistung gewählt.') && index.includes('lang="de"');
 }
 
 for (let attempt = 1; attempt <= 18; attempt++) {
