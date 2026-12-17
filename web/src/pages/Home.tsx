@@ -1,0 +1,317 @@
+import { useMemo, useState } from 'react'
+import Aurora from '@/components/Aurora'
+import BlurText from '@/components/BlurText'
+import CircularGallery from '@/components/CircularGallery'
+import ClickSpark from '@/components/ClickSpark'
+import FadeContent from '@/components/FadeContent'
+import Magnet from '@/components/Magnet'
+import ScrollReveal from '@/components/ScrollReveal'
+import ScrollVelocity from '@/components/ScrollVelocity'
+import ShinyText from '@/components/ShinyText'
+import SpotlightCard from '@/components/SpotlightCard'
+import SplitText from '@/components/SplitText'
+import Stepper, { Step } from '@/components/Stepper'
+import { faqs, gallery, materials, quoteNote, quoted, services, steps, vatNote } from '@/content/site'
+import { openEnquiry, useReducedMotion } from '@/motion'
+
+export default function Home() {
+  const reduced = useReducedMotion()
+  const [picked, setPicked] = useState<string[]>([])
+  const chosen = services.filter(service => picked.includes(service.key))
+  const note = chosen.length
+    ? `Ich interessiere mich für: ${chosen.map(service => service.title).join(', ')}. ${quoteNote}`
+    : quoteNote
+  const serviceKey = chosen.length === 1 ? chosen[0].key : 'all'
+  const mailto = useMemo(() => {
+    const subject = 'JL Solutions – Anfrage'
+    return `mailto:jonyngo@jlsolutions.info?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(note)}`
+  }, [note])
+
+  return (
+    <main>
+      <section id="start" className="relative flex min-h-[100svh] items-end overflow-hidden px-5 pb-16 pt-28 sm:items-center sm:px-10">
+        {reduced ? (
+          <img
+            src="/assets/jl-workshop-engraving.webp"
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        ) : (
+          <div className="absolute inset-0">
+            <Aurora />
+          </div>
+        )}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-[#050505]" />
+        <div className="relative z-10 mx-auto w-full max-w-6xl">
+          <p className="mb-5 text-xs font-medium tracking-[0.22em] text-white/80">JL SOLUTIONS · BERLIN</p>
+          {reduced ? (
+            <h1 className="max-w-4xl text-5xl font-semibold leading-[0.95] tracking-tight sm:text-7xl">
+              Handwerk und Gestaltung.
+              <span className="mt-2 block">Aus Berlin.</span>
+            </h1>
+          ) : (
+            <>
+              <SplitText
+                text="Handwerk und Gestaltung."
+                tag="h1"
+                effect="rise"
+                splitType="words"
+                color="#ffffff"
+                className="max-w-4xl text-5xl font-semibold leading-[0.95] tracking-tight text-white sm:text-7xl"
+              />
+              <ShinyText
+                text="Aus Berlin."
+                className="mt-2 block text-5xl font-semibold leading-[0.95] tracking-tight sm:text-7xl"
+                color="#f4f4f5"
+                shineColor="#7cff67"
+                speed={3}
+              />
+            </>
+          )}
+          <div className="mt-6 max-w-xl text-lg text-zinc-200">
+            {reduced ? (
+              <p>Lasergravur, Eventdekoration, Foto & Film und digitale Lösungen für Ihr Projekt.</p>
+            ) : (
+              <BlurText
+                text="Lasergravur, Eventdekoration, Foto & Film und digitale Lösungen für Ihr Projekt."
+                animateBy="words"
+                effect="blur"
+                trigger="load"
+                delay={40}
+                stepDuration={0.28}
+              />
+            )}
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ClickSpark sparkColor={['#7cff67', '#ffffff']} shape="star">
+              <Magnet magnetStrength={0.25} maxOffset={10}>
+                <a
+                  href="#leistungen"
+                  className="inline-flex min-h-12 items-center rounded-full bg-white px-6 text-sm font-semibold text-black"
+                >
+                  Leistungen entdecken
+                </a>
+              </Magnet>
+            </ClickSpark>
+            <a
+              href="#kontakt"
+              data-enquiry="all"
+              onClick={event => openEnquiry(event, 'all', '')}
+              className="inline-flex min-h-12 items-center rounded-full border border-white/30 px-6 text-sm font-semibold text-white"
+            >
+              Projekt besprechen
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Leistungen im Überblick" className="border-y border-white/10 py-6">
+        {reduced ? (
+          <p className="px-5 text-center text-2xl font-semibold tracking-tight sm:text-4xl">
+            Laser & Cut · Events & Decor · Photo & Film · Smart QR · Growth AI
+          </p>
+        ) : (
+          <ScrollVelocity
+            texts={['Laser & Cut · Events & Decor · Photo & Film · ', 'Smart QR · Growth AI · Berlin · ']}
+            velocity={40}
+            numCopies={6}
+            className="text-zinc-100"
+          />
+        )}
+      </section>
+
+      <section id="leistungen" className="mx-auto max-w-6xl px-5 py-20">
+        <FadeContent>
+          <p className="text-xs tracking-[0.2em] text-zinc-400">LEISTUNGEN</p>
+          <div className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">
+            {reduced ? (
+              <h2>Vier Geschäftsbereiche. Ein Partner in Berlin.</h2>
+            ) : (
+              <ScrollReveal splitBy="words" effect="rise" textClassName="text-4xl font-semibold tracking-tight sm:text-6xl">
+                Vier Geschäftsbereiche. Ein Partner in Berlin.
+              </ScrollReveal>
+            )}
+          </div>
+          <p className="mt-4 max-w-xl text-zinc-300">Persönlich abgestimmt – von der ersten Idee bis zum fertigen Ergebnis.</p>
+        </FadeContent>
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
+          {services.map(service => (
+            <SpotlightCard key={service.key} className="overflow-hidden rounded-3xl">
+              {service.image ? (
+                <img src={service.image} alt={service.alt} className="h-52 w-full object-cover" />
+              ) : null}
+              <div className="p-6">
+                <p className="text-xs tracking-[0.16em] text-zinc-400">{service.num} / 04</p>
+                <h3 className="mt-2 text-2xl font-semibold">{service.title}</h3>
+                <p className="mt-1 text-sm text-[#b9ffa8]">{service.line}</p>
+                <p className="mt-3 text-zinc-300">{service.body}</p>
+              </div>
+            </SpotlightCard>
+          ))}
+        </div>
+      </section>
+
+      <section id="galerie" className="py-8">
+        <div className="mx-auto max-w-6xl px-5">
+          <p className="text-xs tracking-[0.2em] text-zinc-400">PHOTO & FILM</p>
+          <h2 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">Arbeit aus der Werkstatt.</h2>
+        </div>
+        {reduced ? (
+          <div className="mt-8 flex gap-4 overflow-x-auto px-5 pb-4 snap-x snap-mandatory">
+            {gallery.map(item => (
+              <figure key={item.image} className="w-[78vw] max-w-sm shrink-0 snap-center">
+                <img src={item.image} alt={item.alt} className="h-72 w-full rounded-3xl object-cover" />
+                <figcaption className="mt-2 text-sm text-zinc-300">{item.text}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <div className="mt-4 h-[70vh] min-h-[420px]">
+            <CircularGallery items={gallery} bend={2} textColor="#ffffff" showTitles />
+          </div>
+        )}
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-16" aria-label="Materialien">
+        <h2 className="text-3xl font-semibold tracking-tight sm:text-5xl">Materialien zum Anfassen.</h2>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {materials.map(material => (
+            <SpotlightCard key={material.title} className="overflow-hidden rounded-3xl">
+              <img src={material.image} alt={`${material.title} als hochwertiges Material`} className="h-36 w-full object-cover" />
+              <div className="p-4">
+                <h3 className="font-semibold">{material.title}</h3>
+                <p className="mt-1 text-sm text-zinc-400">{material.line}</p>
+              </div>
+            </SpotlightCard>
+          ))}
+        </div>
+      </section>
+
+      <section id="ablauf" className="mx-auto max-w-3xl px-5 py-16">
+        <p className="text-xs tracking-[0.2em] text-zinc-400">JL SOLUTIONS · BERLIN</p>
+        <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl">Eine Idee reicht für den Anfang.</h2>
+        <div className="mt-8">
+          <Stepper
+            width="100%"
+            theme="dark"
+            accentColor="#7cff67"
+            backButtonText="Zurück"
+            nextButtonText="Weiter"
+            completeButtonText="Fertig"
+            initialStep={1}
+          >
+            {steps.map(step => (
+              <Step key={step.title}>
+                <h3 className="text-2xl font-semibold">{step.title}</h3>
+                <p className="mt-2 text-zinc-300">{step.body}</p>
+              </Step>
+            ))}
+          </Stepper>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-5 py-8">
+        <h2 className="text-3xl font-semibold tracking-tight">Ihr Einstieg, kurz erklärt.</h2>
+        <div className="mt-6 divide-y divide-white/10 border-y border-white/10">
+          {faqs.map(item => (
+            <details key={item.q} className="py-4">
+              <summary className="cursor-pointer text-lg font-medium">{item.q}</summary>
+              <p className="mt-2 text-zinc-300">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section id="angebot" className="mx-auto max-w-6xl px-5 py-16">
+        <p className="text-xs tracking-[0.2em] text-zinc-400">ANFRAGE</p>
+        <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl">Welches Angebot passt zu mir?</h2>
+        <p className="mt-4 text-zinc-300">{quoteNote}</p>
+        <div className="mt-8 grid gap-4 lg:grid-cols-[1.4fr_0.8fr]">
+          <div className="grid gap-3 sm:grid-cols-2">
+            {services.map(service => {
+              const on = picked.includes(service.key)
+              return (
+                <SpotlightCard key={service.key} className="rounded-3xl">
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() =>
+                      setPicked(current =>
+                        current.includes(service.key)
+                          ? current.filter(key => key !== service.key)
+                          : [...current, service.key]
+                      )
+                    }
+                    className="w-full p-5 text-left"
+                  >
+                    <span className="text-xs text-zinc-400">{service.num}</span>
+                    <b className="mt-2 block text-xl">{service.title}</b>
+                    <small className="mt-1 block text-zinc-400">{service.line}</small>
+                    <em className="mt-4 block text-sm not-italic text-[#b9ffa8]">{quoted}</em>
+                    {on ? <span className="mt-3 inline-block text-xs tracking-wide text-white">Ausgewählt</span> : null}
+                  </button>
+                </SpotlightCard>
+              )
+            })}
+          </div>
+          <SpotlightCard className="rounded-3xl p-6">
+            <h3 className="text-xl font-semibold">Ihre Auswahl</h3>
+            <ul className="mt-4 space-y-2 text-sm" aria-live="polite">
+              {chosen.length === 0 ? (
+                <li>Noch keine Leistung gewählt.</li>
+              ) : (
+                chosen.map(service => (
+                  <li key={service.key} className="flex justify-between gap-4">
+                    <span>{service.title}</span>
+                    <em className="not-italic text-[#b9ffa8]">{quoted}</em>
+                  </li>
+                ))
+              )}
+            </ul>
+            <p className="mt-6 flex items-baseline justify-between border-t border-white/10 pt-4">
+              <span>Preis</span>
+              <strong>{quoted}</strong>
+            </p>
+            <p className="mt-3 text-sm text-zinc-400">{vatNote}</p>
+            <a
+              href={mailto}
+              data-enquiry={serviceKey}
+              data-offer-note={note}
+              onClick={event => openEnquiry(event, serviceKey, note)}
+              className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-white px-5 text-sm font-semibold text-black"
+            >
+              Anfrage senden
+            </a>
+          </SpotlightCard>
+        </div>
+      </section>
+
+      <section id="kontakt" className="mx-auto grid max-w-6xl gap-8 px-5 py-16 md:grid-cols-2">
+        <div>
+          <p className="text-xs tracking-[0.2em] text-zinc-400">KONTAKT</p>
+          <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl">Lassen Sie uns Ihr Vorhaben besprechen.</h2>
+          <p className="mt-4 text-zinc-300">Erzählen Sie uns kurz, was Sie brauchen. Im Chat geben Sie Name und E-Mail an; Ihre gewählte Leistung wird mit der Nachricht übermittelt.</p>
+          <a
+            href="mailto:jonyngo@jlsolutions.info"
+            data-enquiry="all"
+            onClick={event => openEnquiry(event, 'all', '')}
+            className="mt-6 inline-flex min-h-12 items-center rounded-full bg-white px-6 text-sm font-semibold text-black"
+          >
+            Persönlich beraten lassen
+          </a>
+        </div>
+        <SpotlightCard className="rounded-3xl p-6">
+          <h3 className="text-2xl font-semibold">JL Solutions</h3>
+          <p className="mt-4 text-sm text-zinc-400">STANDORT</p>
+          <p>Dong Xuan Center<br />Herzbergstraße 128<br />Halle 1, Raum 113<br />10365 Berlin</p>
+          <p className="mt-4 text-sm text-zinc-400">GESCHÄFTSFÜHRER</p>
+          <p>Jony Ngo</p>
+          <p className="mt-4 text-sm text-zinc-400">TELEFON / WHATSAPP</p>
+          <p><a href="tel:+4915233953121">+49 152 33953121</a></p>
+          <p className="mt-4 text-sm text-zinc-400">E-MAIL</p>
+          <p><a href="mailto:jonyngo@jlsolutions.info">jonyngo@jlsolutions.info</a></p>
+        </SpotlightCard>
+      </section>
+    </main>
+  )
+}

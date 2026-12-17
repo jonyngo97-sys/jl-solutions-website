@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #050505; color: #f4f4f5; font-family: var(--font-sans); }
+#root { min-height: 100svh; }
+section[id] { scroll-margin-top: 6.5rem; }
+
+.legal-copy h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 0.95; letter-spacing: -0.04em; margin: 0; }
+.legal-copy h2 { font-size: 1.35rem; margin: 2.2rem 0 0.7rem; letter-spacing: -0.02em; }
+.legal-copy h3 { font-size: 1.05rem; margin: 1.4rem 0 0.4rem; }
+.legal-copy p, .legal-copy li { color: #d4d4d8; line-height: 1.7; }
+.legal-copy a { color: #c4b5fd; }
+.legal-copy ul { padding-left: 1.2rem; }
+.legal-copy .eyebrow { letter-spacing: 0.16em; font-size: 0.75rem; color: #a1a1aa; }
+.legal-copy .legal-box { display: grid; gap: 0.8rem; }
+.legal-copy .legal-meta { color: #a1a1aa; font-size: 0.9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
