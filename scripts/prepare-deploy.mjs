@@ -1,29 +1,46 @@
-import { cp, mkdir, readdir, rm, access, readFile } from 'node:fs/promises';
-import { extname, join } from 'node:path';
+import { cp, mkdir, readdir, readFile, access } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
-import { prepareStockPhotos } from './stock-photos.mjs';
+import { join } from 'node:path';
 
-const allowed = new Set(['.html','.css','.js','.png','.jpg','.jpeg','.webp','.svg','.ico','.avif','.woff','.woff2']);
-await rm('dist',{recursive:true,force:true});
-await mkdir('dist',{recursive:true});
-async function copyPublic(source,target) {
-  await mkdir(target,{recursive:true});
-  for(const entry of await readdir(source,{withFileTypes:true})) {
-    if(entry.isFile() && allowed.has(extname(entry.name))) await cp(join(source,entry.name),join(target,entry.name));
-    // Only explicit public subdirectories are published. No Git metadata,
-    // workflows, environment files, scripts or documentation enter dist.
-    if(source==='.' && entry.isDirectory() && ['assets','en','vi'].includes(entry.name)) await copyPublic(entry.name,join(target,entry.name));
-  }
+function run(command, args, cwd) {
+  const result = spawnSync(command, args, { cwd, stdio: 'inherit' });
+  if (result.status !== 0) process.exit(result.status || 1);
 }
-await copyPublic('.','dist');
-await prepareStockPhotos();
-const pages=['','en/','vi/'].flatMap(prefix=>['index.html','gravur.html','smart-qr.html','growth-ai.html','events.html','photo-film.html','digital.html'].map(file=>prefix+file));
-for(const file of [...pages,'chat.js','script.js','experience.js','studio-motion.js','styles.css','umbrella.css','studio.css','datenschutz.html']) await access(join('dist',file));
-for(const page of pages) {
-  if(!(await readFile(join('dist',page),'utf8')).includes('src="/chat.js"')) throw new Error(`${page}: Chat-Einbindung fehlt.`);
+
+run('npm', ['ci'], 'web');
+run('npm', ['run', 'build'], 'web');
+
+const routes = ['impressum', 'datenschutz', 'nutzungsbedingungen'];
+for (const route of routes) {
+  await mkdir(join('dist', route), { recursive: true });
+  await cp('dist/index.html', `dist/${route}.html`);
+  await cp('dist/index.html', join('dist', route, 'index.html'));
 }
-for(const file of ['chat.js','script.js','experience.js']) {
-  const result=spawnSync(process.execPath,['--check',join('dist',file)],{stdio:'inherit'});
-  if(result.status!==0)process.exit(result.status||1);
+
+await access('dist/index.html');
+await access('dist/chat.js');
+await access('dist/assets/jl-workshop-engraving.webp');
+await access('dist/assets/jl-icon.png');
+
+const index = await readFile('dist/index.html', 'utf8');
+if (!index.includes('src="/chat.js"')) throw new Error('dist/index.html bindet chat.js nicht ein.');
+if (!index.includes('lang="de"')) throw new Error('dist/index.html ist nicht auf Deutsch.');
+
+const scripts = (await readdir('dist/assets')).filter(name => name.endsWith('.js'));
+let bundle = '';
+for (const file of scripts) bundle += await readFile(join('dist/assets', file), 'utf8');
+for (const needle of [
+  'Handwerk und Gestaltung.',
+  'Kosten und Ablauf klären wir im Angebot.',
+  'Kleinunternehmer gemäß § 19 UStG',
+  'jonyngo@jlsolutions.info',
+  'jl:enquiry',
+  'Jony Ngo'
+]) {
+  if (!bundle.includes(needle)) throw new Error(`Der Build enthält nicht: ${needle}`);
 }
-console.log('21 mehrsprachige Seiten inklusive Produktseiten und Chat für die Veröffentlichung vorbereitet.');
+if (bundle.includes('€')) throw new Error('Der Build enthält ein Eurozeichen.');
+if (bundle.includes('Noch keine Leistung gewählt.')) throw new Error('Der Preisrechner ist noch im Build.');
+
+run(process.execPath, ['--check', 'dist/chat.js']);
+console.log('React-Build nach dist/ geschrieben. Rechtsseiten sind als eigene HTML-Dateien erreichbar.');

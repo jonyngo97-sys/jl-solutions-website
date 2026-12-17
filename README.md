@@ -42,8 +42,10 @@ Cloudflare-Build-Variablen sind keine GitHub-Actions-Secrets.
 
 ## Prüfung
 
-Nur öffentliche HTML-, CSS-, JavaScript-, Bild- und Schriftdateien werden
-paketiert. Git-Metadaten, Workflows und Hilfsskripte werden nicht veröffentlicht.
+`node scripts/prepare-deploy.mjs` installiert `web/`, baut die Vite-App und
+schreibt das Ergebnis nach `dist/`. Veröffentlicht werden diese statischen
+Dateien, der Chat und die Rechtsseiten. Git-Metadaten, Workflows und
+Hilfsskripte werden nicht veröffentlicht.
 Nach der Veröffentlichung prüft GitHub die Einbindung auf jlsolutions.info und den
 exakten Inhalt der ausgelieferten chat.js. Bis zu einer erfolgreichen Live-Prüfung
 wird das Deployment nicht als bestätigt gemeldet.
