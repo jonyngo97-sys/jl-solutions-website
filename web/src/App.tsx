@@ -6,6 +6,7 @@ import Legal from '@/pages/Legal'
 
 const links = [
   { label: 'Leistungen', hash: '#leistungen' },
+  { label: 'Laser & Cut', hash: '#laser-cut' },
   { label: 'Photo & Film', hash: '#photo-film' },
   { label: 'Arbeiten', hash: '#galerie' },
   { label: 'Ablauf', hash: '#ablauf' },

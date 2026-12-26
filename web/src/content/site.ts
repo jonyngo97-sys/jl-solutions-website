@@ -5,8 +5,9 @@ export const services = [
     title: 'Laser & Cut',
     line: 'Gravuren · Zuschnitte · Schilder',
     body: 'Individuelle Gravuren, Zuschnitte, Schilder und personalisierte Produkte.',
-    image: '/assets/jl-hero-products.webp',
-    alt: 'Personalisierte Produkte von JL Solutions'
+    image: '/assets/laser-sushi-house-slate.webp',
+    alt: 'Lasergravierter Schiefer-Untersetzer für Sushi House mit Logo und QR-Code',
+    imagePosition: 'center 74%'
   },
   {
     key: 'events',
@@ -139,23 +140,59 @@ export const photoFilmGallery = [
   }
 ] as const
 
+export const laserPhotos = [
+  {
+    image: '/assets/laser-sushi-house-slate.webp',
+    text: 'Sushi House',
+    alt: 'Lasergravierter Schiefer-Untersetzer für Sushi House mit Logo und QR-Code',
+    position: 'center 58%'
+  },
+  {
+    image: '/assets/laser-linh-ornament.webp',
+    text: 'Holzornament',
+    alt: 'Lasergeschnittener und gravierter Holz-Christbaumschmuck mit dem Namen Linh',
+    position: 'center 62%'
+  },
+  {
+    image: '/assets/laser-family-reindeer.webp',
+    text: 'Familienfiguren',
+    alt: 'Personalisierte lasergeschnittene Holz-Rentiere mit Familiennamen',
+    position: 'center 68%'
+  }
+] as const
+
+export const laserVideos = [
+  {
+    video: '/assets/laser-engrave-wrenches.mp4',
+    poster: '/assets/laser-engrave-wrenches-poster.webp',
+    text: 'Lasergravur',
+    alt: 'Lasergravur von Schraubenschlüsseln in der Werkstatt',
+    position: 'center center'
+  },
+  {
+    video: '/assets/laser-engrave-reindeer.mp4',
+    poster: '/assets/laser-engrave-reindeer-poster.webp',
+    text: 'Laserzuschnitt',
+    alt: 'Laserzuschnitt personalisierter Holz-Rentiere in der Werkstatt',
+    position: 'center 55%'
+  }
+] as const
+
 export const gallery = [
-  { image: '/assets/jl-workshop-engraving.webp', text: 'Gravur', alt: 'Lasergravurmaschine bei der Arbeit' },
-  { image: '/assets/jl-hero-products.webp', text: 'Produkte', alt: 'Personalisierte Produkte von JL Solutions' },
-  { image: '/assets/jl-smart-qr-showcase.webp', text: 'Smart QR', alt: 'Restauranttisch mit QR-Menü' },
-  { image: '/assets/material-slate.webp', text: 'Schiefer', alt: 'Schiefer als hochwertiges Material' },
-  { image: '/assets/material-wood.webp', text: 'Massivholz', alt: 'Massivholz als hochwertiges Material' },
-  { image: '/assets/material-bamboo.webp', text: 'Bambus', alt: 'Bambus als hochwertiges Material' },
-  { image: '/assets/material-metal.webp', text: 'Metall', alt: 'Metall als hochwertiges Material' },
-  { image: '/assets/material-cork.webp', text: 'Kork', alt: 'Kork als hochwertiges Material' }
+  { image: '/assets/laser-sushi-house-slate.webp', text: 'Sushi House', alt: 'Lasergravierter Schiefer-Untersetzer für Sushi House mit Logo und QR-Code' },
+  { image: '/assets/laser-linh-ornament.webp', text: 'Holzornament', alt: 'Lasergeschnittener und gravierter Holz-Christbaumschmuck mit dem Namen Linh' },
+  { image: '/assets/laser-family-reindeer.webp', text: 'Familienfiguren', alt: 'Personalisierte lasergeschnittene Holz-Rentiere mit Familiennamen' },
+  { image: '/assets/laser-engrave-wrenches-poster.webp', text: 'Lasergravur', alt: 'Lasergravur von Schraubenschlüsseln in der Werkstatt' },
+  { image: '/assets/laser-engrave-reindeer-poster.webp', text: 'Laserzuschnitt', alt: 'Laserzuschnitt personalisierter Holz-Rentiere in der Werkstatt' },
+  { image: '/assets/jl-smart-qr-showcase.webp', text: 'Smart QR', alt: 'Restauranttisch mit QR-Menü' }
 ]
 
 export const materials = [
-  { image: '/assets/material-slate.webp', title: 'Schiefer', line: 'Natürlich · markant · hitzebeständig' },
-  { image: '/assets/material-wood.webp', title: 'Massivholz', line: 'Warm · hochwertig · individuell' },
-  { image: '/assets/material-bamboo.webp', title: 'Bambus', line: 'Leicht · nachhaltig · modern' },
-  { image: '/assets/material-metal.webp', title: 'Metall', line: 'Präzise · robust · elegant' },
-  { image: '/assets/material-cork.webp', title: 'Kork', line: 'Natürlich · leicht · vielseitig' }
+  { image: '/assets/laser-sushi-house-slate.webp', title: 'Schiefer', line: 'Sushi House · Logo · QR-Code', alt: 'Lasergravierter Schiefer-Untersetzer für Sushi House' },
+  { image: '/assets/laser-linh-ornament.webp', title: 'Massivholz', line: 'Christbaumschmuck · Name · Schneeflocken', alt: 'Lasergeschnittener Holz-Christbaumschmuck mit dem Namen Linh' },
+  { image: '/assets/laser-family-reindeer.webp', title: 'Holzfiguren', line: 'Personalisiert · lasergeschnitten · graviert', alt: 'Personalisierte lasergeschnittene Holz-Rentiere' },
+  { image: '/assets/laser-engrave-wrenches-poster.webp', title: 'Lasergravur', line: 'Werkstatt · Metall · Präzision', alt: 'Lasergravur von Schraubenschlüsseln in der Werkstatt' },
+  { image: '/assets/laser-engrave-reindeer-poster.webp', title: 'Laserzuschnitt', line: 'Holz · Figuren · Serienfertigung', alt: 'Laserzuschnitt personalisierter Holz-Rentiere' }
 ]
 
 export const steps = [

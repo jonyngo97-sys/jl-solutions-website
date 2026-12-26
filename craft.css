@@ -1032,7 +1032,10 @@ footer a:hover { color: var(--craft-gold-soft); }
   transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transition: transform .45s var(--craft-ease);
 }
-.film-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.film-card img,
+.film-card video { width: 100%; height: 100%; object-fit: cover; display: block; }
+body[data-product="gravur"] .engraving-hero img { object-position: center 62%; }
+body[data-product="gravur"] .material-slide img { object-position: center 58%; }
 .film-card figcaption {
   position: absolute;
   left: 0; right: 0; bottom: 0;
@@ -1049,7 +1052,8 @@ footer a:hover { color: var(--craft-gold-soft); }
   .film-card { flex-basis: min(34vw, 460px); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .film-card:hover img { transform: scale(1.04); transition: transform .8s var(--craft-ease); }
+  .film-card:hover img,
+  .film-card:hover video { transform: scale(1.04); transition: transform .8s var(--craft-ease); }
 }
 @media (prefers-reduced-motion: reduce) {
   .film-card { transform: none; transition: none; }

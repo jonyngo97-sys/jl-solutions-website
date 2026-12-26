@@ -3,6 +3,12 @@
 (() => {
   'use strict';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    document.querySelectorAll('.film-card video').forEach(video => {
+      video.removeAttribute('autoplay');
+      video.pause();
+    });
+  }
 
   const header = document.querySelector('.header, .legal-header');
   if (header) {

@@ -30,20 +30,34 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   assert.equal(combined.includes('€'), false);
   for (const image of [
     'jl-workshop-engraving.webp',
-    'jl-hero-products.webp',
     'jl-smart-qr-showcase.webp',
-    'material-slate.webp',
+    'laser-sushi-house-slate.webp',
+    'laser-linh-ornament.webp',
+    'laser-family-reindeer.webp',
+    'laser-engrave-wrenches.mp4',
+    'laser-engrave-reindeer.mp4',
     'photo-vue-bistro-dark-hero.webp',
     'photo-phodo-dark-hero.webp',
     'photo-lac-atelier-drinks.webp'
   ]) {
     assert.match(combined, new RegExp(image));
   }
+  const laserCard = site.split("key: 'gravur'")[1].split("key: 'events'")[0];
+  assert.match(laserCard, /laser-sushi-house-slate\.webp/);
+  assert.equal(laserCard.includes('jl-hero-products'), false);
+  assert.equal(laserCard.includes('jl-workshop-engraving'), false);
   const photoFilmCard = site.split("key: 'photo-film'")[1].split("key: 'digital'")[0];
   assert.match(photoFilmCard, /photo-vue-bistro-dark-hero\.webp/);
   assert.equal(photoFilmCard.includes('jl-workshop-engraving'), false);
+  assert.equal(photoFilmCard.includes('laser-'), false);
+  assert.match(home, /id="laser-cut"/);
+  assert.match(home, /laserPhotos/);
+  assert.match(home, /laserVideos/);
   assert.match(home, /id="photo-film"/);
   assert.match(home, /photoFilmGallery/);
+  const photoFilmSection = home.split('id="photo-film"')[1].split('id="galerie"')[0];
+  assert.equal(photoFilmSection.includes('laser-'), false);
+  assert.equal(photoFilmSection.includes('jl-workshop-engraving'), false);
 });
 
 test('homepage is assembled from the free React Bits components', async () => {

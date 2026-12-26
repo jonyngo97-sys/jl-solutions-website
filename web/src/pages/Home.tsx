@@ -10,7 +10,7 @@ import ShinyText from '@/components/ShinyText'
 import SpotlightCard from '@/components/SpotlightCard'
 import SplitText from '@/components/SplitText'
 import Stepper, { Step } from '@/components/Stepper'
-import { faqs, gallery, materials, photoFilmGallery, quoteNote, services, steps, vatNote } from '@/content/site'
+import { faqs, gallery, laserPhotos, laserVideos, materials, photoFilmGallery, quoteNote, services, steps, vatNote } from '@/content/site'
 import { openEnquiry, useReducedMotion } from '@/motion'
 
 const consultNote = 'Ich möchte ein kostenloses Erstgespräch buchen.'
@@ -202,6 +202,65 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="laser-cut" className="mx-auto max-w-6xl px-5 py-16">
+        <FadeContent>
+          <p className="text-xs tracking-[0.2em] text-zinc-400">LASER &amp; CUT</p>
+          <GoldHeading
+            text="Echte Laserarbeiten aus der Werkstatt."
+            className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl"
+          />
+          <p className="mt-4 max-w-xl text-zinc-300">
+            Gravuren, Zuschnitte und personalisierte Stücke: Schiefer, Holz und laufende Laserarbeit.
+          </p>
+        </FadeContent>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {laserPhotos.map(item => (
+            <figure key={item.image} className="overflow-hidden rounded-3xl bg-[#111]">
+              <img
+                src={item.image}
+                alt={item.alt}
+                className="aspect-[3/4] w-full object-cover"
+                style={{ objectPosition: item.position }}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="px-4 py-3 text-sm text-zinc-300">{item.text}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {laserVideos.map(item => (
+            <figure key={item.video} className="overflow-hidden rounded-3xl bg-[#111]">
+              {reduced ? (
+                <img
+                  src={item.poster}
+                  alt={item.alt}
+                  className="aspect-[3/4] w-full object-cover"
+                  style={{ objectPosition: item.position }}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <video
+                  className="aspect-[3/4] w-full object-cover"
+                  style={{ objectPosition: item.position }}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  poster={item.poster}
+                  preload="metadata"
+                  aria-label={item.alt}
+                >
+                  <source src={item.video} type="video/mp4" />
+                </video>
+              )}
+              <figcaption className="px-4 py-3 text-sm text-zinc-300">{item.text}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
       <section id="photo-film" className="mx-auto max-w-6xl px-5 py-16">
         <FadeContent>
           <p className="text-xs tracking-[0.2em] text-zinc-400">PHOTO &amp; FILM</p>
@@ -267,11 +326,11 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-16" aria-label="Materialien">
-        <GoldHeading text="Materialien zum Anfassen." className="text-3xl font-semibold tracking-tight sm:text-5xl" />
+        <GoldHeading text="Echte Laserarbeiten." className="text-3xl font-semibold tracking-tight sm:text-5xl" />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {materials.map(material => (
             <SpotlightCard key={material.title} className="overflow-hidden rounded-3xl">
-              <img src={material.image} alt={`${material.title} als hochwertiges Material`} className="h-36 w-full object-cover" />
+              <img src={material.image} alt={material.alt} className="h-36 w-full object-cover" />
               <div className="p-4">
                 <h3 className="font-semibold">{material.title}</h3>
                 <p className="mt-1 text-sm text-zinc-400">{material.line}</p>
