@@ -23,8 +23,9 @@ export const services = [
     title: 'Photo & Film',
     line: 'Fotografie · Videografie · Content',
     body: 'Fotografie, Videografie und visuelle Inhalte für Menschen, Marken und Veranstaltungen.',
-    image: '/assets/jl-workshop-engraving.webp',
-    alt: 'Lasergravurmaschine bei der Arbeit'
+    image: '/assets/photo-vue-bistro-dark-hero.webp',
+    alt: 'Dunkles Food-Foto eines angerichteten Tellers im Vue Bistro',
+    imagePosition: 'center 48%'
   },
   {
     key: 'digital',
@@ -34,6 +35,107 @@ export const services = [
     body: 'Smart QR, digitale Speisekarten und Growth AI für Ihr Marketing.',
     image: '/assets/jl-smart-qr-showcase.webp',
     alt: 'Restauranttisch mit QR-Menü'
+  }
+] as const
+
+export const photoFilmGallery = [
+  {
+    image: '/assets/photo-vue-bistro-dark-hero.webp',
+    text: 'Vue Bistro',
+    alt: 'Angerichteter Teller auf dunklem Untergrund im Vue Bistro',
+    position: 'center center',
+    wide: true
+  },
+  {
+    image: '/assets/photo-phodo-dark-hero.webp',
+    text: 'Phở Dô',
+    alt: 'Knusprige Speisen mit Orange und Beeren bei Phở Dô',
+    position: 'center center',
+    wide: true
+  },
+  {
+    image: '/assets/photo-beruang-dark-moody.webp',
+    text: 'Warung Beruang',
+    alt: 'Gegrillte Garnelen auf Bananenblatt bei Warung Beruang',
+    position: 'center 55%'
+  },
+  {
+    image: '/assets/photo-vue-bistro-dish-moody.webp',
+    text: 'Vue Bistro',
+    alt: 'Warme Speisen und Spiegelei im Vue Bistro',
+    position: 'center 42%'
+  },
+  {
+    image: '/assets/photo-weidaojia-dark-moody.webp',
+    text: 'WeiDaoJia',
+    alt: 'Würziges Gericht mit Chili und Koriander bei WeiDaoJia',
+    position: 'center 40%'
+  },
+  {
+    image: '/assets/photo-vue-bistro-bar.webp',
+    text: 'Vue Bistro',
+    alt: 'Bunte Cocktails an der Bar im Vue Bistro',
+    position: 'center 42%'
+  },
+  {
+    image: '/assets/photo-vue-bistro-interior.webp',
+    text: 'Vue Bistro',
+    alt: 'Warmes Bar-Interieur mit Hockern im Vue Bistro',
+    position: 'center 45%'
+  },
+  {
+    image: '/assets/photo-phodo-ambiance.webp',
+    text: 'Phở Dô',
+    alt: 'Restaurantambiente mit Laternen und Neon bei Phở Dô',
+    position: 'center 38%'
+  },
+  {
+    image: '/assets/photo-lac-atelier-cafe-hero.webp',
+    text: 'Lạc Atelier',
+    alt: 'Dessert, Eiskaffee und Limonade im Lạc Atelier Cafe',
+    position: 'center 62%'
+  },
+  {
+    image: '/assets/photo-lac-atelier-drinks.webp',
+    text: 'Lạc Atelier',
+    alt: 'Eiskaffee mit Sahne im Lạc Atelier Cafe',
+    position: 'center 48%'
+  },
+  {
+    image: '/assets/photo-lac-atelier-pastry.webp',
+    text: 'Lạc Atelier',
+    alt: 'Zitronenlimonade und Matcha im Lạc Atelier Cafe',
+    position: 'center 50%'
+  },
+  {
+    image: '/assets/photo-beruang-ambiance.webp',
+    text: 'Warung Beruang',
+    alt: 'Küchenblick unter dem Schild von Warung Beruang',
+    position: 'center 42%'
+  },
+  {
+    image: '/assets/photo-beruang-bright-dishes.webp',
+    text: 'Warung Beruang',
+    alt: 'Indonesische Gerichte auf grünen Tellern bei Warung Beruang',
+    position: 'center 40%'
+  },
+  {
+    image: '/assets/photo-beruang-food-detail.webp',
+    text: 'Warung Beruang',
+    alt: 'Burger auf Bananenblatt bei Warung Beruang',
+    position: 'center 48%'
+  },
+  {
+    image: '/assets/photo-phodo-bright-dishes.webp',
+    text: 'Phở Dô',
+    alt: 'Phở, Salat und Frühlingsrollen bei Phở Dô',
+    position: 'center 45%'
+  },
+  {
+    image: '/assets/photo-weidaojia-bright-dishes.webp',
+    text: 'WeiDaoJia',
+    alt: 'Gedämpfte Teigtaschen in Bambuskörben bei WeiDaoJia',
+    position: 'center 42%'
   }
 ] as const
 

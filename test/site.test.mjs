@@ -32,10 +32,18 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
     'jl-workshop-engraving.webp',
     'jl-hero-products.webp',
     'jl-smart-qr-showcase.webp',
-    'material-slate.webp'
+    'material-slate.webp',
+    'photo-vue-bistro-dark-hero.webp',
+    'photo-phodo-dark-hero.webp',
+    'photo-lac-atelier-drinks.webp'
   ]) {
     assert.match(combined, new RegExp(image));
   }
+  const photoFilmCard = site.split("key: 'photo-film'")[1].split("key: 'digital'")[0];
+  assert.match(photoFilmCard, /photo-vue-bistro-dark-hero\.webp/);
+  assert.equal(photoFilmCard.includes('jl-workshop-engraving'), false);
+  assert.match(home, /id="photo-film"/);
+  assert.match(home, /photoFilmGallery/);
 });
 
 test('homepage is assembled from the free React Bits components', async () => {

@@ -10,7 +10,7 @@ import ShinyText from '@/components/ShinyText'
 import SpotlightCard from '@/components/SpotlightCard'
 import SplitText from '@/components/SplitText'
 import Stepper, { Step } from '@/components/Stepper'
-import { faqs, gallery, materials, quoteNote, services, steps, vatNote } from '@/content/site'
+import { faqs, gallery, materials, photoFilmGallery, quoteNote, services, steps, vatNote } from '@/content/site'
 import { openEnquiry, useReducedMotion } from '@/motion'
 
 const consultNote = 'Ich möchte ein kostenloses Erstgespräch buchen.'
@@ -178,7 +178,12 @@ export default function Home() {
           {services.map(service => (
             <SpotlightCard key={service.key} className="overflow-hidden rounded-3xl">
               {service.image ? (
-                <img src={service.image} alt={service.alt} className="h-52 w-full object-cover" />
+                <img
+                  src={service.image}
+                  alt={service.alt}
+                  className="h-52 w-full object-cover"
+                  style={'imagePosition' in service ? { objectPosition: service.imagePosition } : undefined}
+                />
               ) : (
                 <div className="flex h-52 flex-col justify-end bg-[#140c08] px-6 pb-6">
                   <GoldText text={service.line} className="block max-w-sm text-3xl font-semibold leading-tight" />
@@ -193,6 +198,49 @@ export default function Home() {
                 <p className="mt-3 text-zinc-300">{service.body}</p>
               </div>
             </SpotlightCard>
+          ))}
+        </div>
+      </section>
+
+      <section id="photo-film" className="mx-auto max-w-6xl px-5 py-16">
+        <FadeContent>
+          <p className="text-xs tracking-[0.2em] text-zinc-400">PHOTO &amp; FILM</p>
+          <GoldHeading
+            text="Gastronomie-Fotografie aus Berlin."
+            className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl"
+          />
+          <p className="mt-4 max-w-xl text-zinc-300">
+            Echte Aufnahmen aus Berliner Restaurants und Cafés: Gerichte, Drinks und Ambiente.
+          </p>
+        </FadeContent>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {photoFilmGallery.filter(item => 'wide' in item && item.wide).map(item => (
+            <figure key={item.image} className="overflow-hidden rounded-3xl bg-[#111]">
+              <img
+                src={item.image}
+                alt={item.alt}
+                className="aspect-[3/2] w-full object-cover"
+                style={{ objectPosition: item.position }}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="px-4 py-3 text-sm text-zinc-300">{item.text}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {photoFilmGallery.filter(item => !('wide' in item && item.wide)).map(item => (
+            <figure key={item.image} className="overflow-hidden rounded-3xl bg-[#111]">
+              <img
+                src={item.image}
+                alt={item.alt}
+                className="aspect-[3/4] w-full object-cover"
+                style={{ objectPosition: item.position }}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="px-4 py-3 text-sm text-zinc-300">{item.text}</figcaption>
+            </figure>
           ))}
         </div>
       </section>

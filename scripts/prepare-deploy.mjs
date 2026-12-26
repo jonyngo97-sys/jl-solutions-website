@@ -20,6 +20,8 @@ for (const route of routes) {
 await access('dist/index.html');
 await access('dist/chat.js');
 await access('dist/assets/jl-workshop-engraving.webp');
+await access('dist/assets/photo-vue-bistro-dark-hero.webp');
+await access('dist/assets/photo-phodo-dark-hero.webp');
 await access('dist/assets/jl-icon.png');
 
 const index = await readFile('dist/index.html', 'utf8');

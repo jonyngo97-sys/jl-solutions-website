@@ -5,7 +5,7 @@ All photographs are illustrative, not JL Solutions reference projects. Pexels li
 - berlin: https://www.pexels.com/photo/berlin-skyline-with-tv-tower-at-sunset-28711733/
 - laser: https://www.pexels.com/photo/close-up-of-an-engraving-machine-17260646/
 - events: https://www.pexels.com/photo/table-decorated-with-flowers-16120245/
-- photo-film: https://www.pexels.com/photo/a-photographer-taking-pictures-10978726/
+- photo-film: replaced with Jony Ngo’s own restaurant and café photography from Berlin clients (Warung Beruang, Phở Dô, Lạc Atelier Cafe, Vue Bistro, WeiDaoJia). These files live in `web/public/assets/photo-*.webp`.
 - digital: https://www.pexels.com/photo/a-person-using-laptop-7947638/
 - wood: https://www.pexels.com/photo/brown-wooden-surface-7599715/
 - slate: https://www.pexels.com/photo/grey-stone-lot-383559/
