@@ -138,7 +138,15 @@ test('homepage section links keep the English and Vietnamese locale', async () =
   const home = await read('web/src/pages/Home.tsx');
   const locale = await read('web/src/locale.ts');
   assert.match(locale, /locale === 'de' \? '\/' : `\/\$\{locale\}\/`/);
+  assert.match(locale, /export function localePath/);
   assert.match(app, /href: homePath\(locale, link\.hash\)/);
+  assert.match(app, /localePath\(code, pathname, hash\)/);
+  assert.match(app, /lang-switch-compact/);
+  assert.match(app, /accessory=/);
+  assert.match(app, /menuExtra=/);
+  const css = await read('web/src/index.css');
+  assert.match(css, /min-width:\s*40px/);
+  assert.match(css, /min-height:\s*40px/);
   assert.equal(app.includes('home ? link.hash'), false);
   assert.match(home, /homePath\(locale, '#leistungen'\)/);
   assert.match(home, /homePath\(locale, '#kontakt'\)/);

@@ -49,6 +49,8 @@ export interface PillNavProps {
   ariaLabel?: string;
   className?: string;
   style?: CSSProperties;
+  accessory?: ReactNode;
+  menuExtra?: ReactNode;
 }
 
 interface LinkProps {
@@ -248,7 +250,9 @@ const PillNav = ({
   onMenuToggle,
   ariaLabel = 'Main',
   className = '',
-  style
+  style,
+  accessory,
+  menuExtra
 }: PillNavProps) => {
   const LinkComponent = LinkComponentProp as unknown as React.FC<Record<string, unknown>>;
   const panelId = useId();
@@ -886,6 +890,8 @@ const PillNav = ({
         </div>
       )}
 
+      {collapsed && accessory ? <div className="relative z-[3] ml-auto mr-1 flex items-center">{accessory}</div> : null}
+
       {collapsed && (
         <button
           ref={toggleRef}
@@ -926,6 +932,7 @@ const PillNav = ({
               </li>
             ))}
           </ul>
+          {menuExtra ? <div className="px-2 pb-2 pt-3">{menuExtra}</div> : null}
           <span className={RIM} />
         </div>
       )}

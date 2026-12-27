@@ -2,18 +2,28 @@ import { useEffect, type ReactNode } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import PillNav from '@/components/PillNav'
 import { copyFor } from '@/content/copy'
-import { homePath, localeFromPath, locales } from '@/locale'
+import { homePath, localeFromPath, localePath, locales } from '@/locale'
 import Home from '@/pages/Home'
 import Legal from '@/pages/Legal'
 
-function LanguageSwitch({ locale }: { locale: ReturnType<typeof localeFromPath> }) {
+function LanguageSwitch({
+  locale,
+  pathname,
+  hash,
+  compact = false
+}: {
+  locale: ReturnType<typeof localeFromPath>
+  pathname: string
+  hash: string
+  compact?: boolean
+}) {
   const copy = copyFor(locale)
   return (
-    <nav className="lang-switch" aria-label={copy.languageAria}>
+    <nav className={compact ? 'lang-switch lang-switch-compact' : 'lang-switch'} aria-label={copy.languageAria}>
       {locales.map(code => (
         <a
           key={code}
-          href={homePath(code)}
+          href={localePath(code, pathname, hash)}
           hrefLang={code}
           lang={code}
           aria-current={code === locale ? 'page' : undefined}
@@ -56,9 +66,15 @@ function Frame({ children }: { children: ReactNode }) {
               label: link.label,
               href: homePath(locale, link.hash)
             }))}
+            accessory={
+              <LanguageSwitch locale={locale} pathname={location.pathname} hash={location.hash} compact />
+            }
+            menuExtra={
+              <LanguageSwitch locale={locale} pathname={location.pathname} hash={location.hash} compact />
+            }
           />
           <div className="absolute right-3 top-3 hidden sm:right-5 sm:top-5 lg:block">
-            <LanguageSwitch locale={locale} />
+            <LanguageSwitch locale={locale} pathname={location.pathname} hash={location.hash} />
           </div>
         </div>
       </header>
@@ -75,7 +91,7 @@ function Frame({ children }: { children: ReactNode }) {
                 Instagram · @jl_solutions.de
               </a>
               <a className="footer-link" href="mailto:jonyngo@jlsolutions.info">jonyngo@jlsolutions.info</a>
-              <LanguageSwitch locale={locale} />
+              <LanguageSwitch locale={locale} pathname={location.pathname} hash={location.hash} />
             </div>
           </div>
           <div className="flex flex-col gap-4 border-t border-[#e0a045]/15 pt-5 sm:flex-row sm:items-center sm:justify-between">
@@ -108,6 +124,17 @@ export default function App() {
           <Route path="/datenschutz.html" element={<Legal page="datenschutz" />} />
           <Route path="/nutzungsbedingungen" element={<Legal page="nutzungsbedingungen" />} />
           <Route path="/nutzungsbedingungen.html" element={<Legal page="nutzungsbedingungen" />} />
+          {['smart-qr', 'growth-ai', 'digital', 'photo-film', 'events', 'gravur'].flatMap(route => [
+            <Route key={route} path={`/${route}`} element={<Home />} />,
+            <Route key={`en-${route}`} path={`/en/${route}`} element={<Home />} />,
+            <Route key={`vi-${route}`} path={`/vi/${route}`} element={<Home />} />
+          ])}
+          {['impressum', 'datenschutz', 'nutzungsbedingungen'].flatMap(route => [
+            <Route key={`en-${route}`} path={`/en/${route}`} element={<Legal page={route} />} />,
+            <Route key={`en-${route}-html`} path={`/en/${route}.html`} element={<Legal page={route} />} />,
+            <Route key={`vi-${route}`} path={`/vi/${route}`} element={<Legal page={route} />} />,
+            <Route key={`vi-${route}-html`} path={`/vi/${route}.html`} element={<Legal page={route} />} />
+          ])}
         </Routes>
       </Frame>
     </BrowserRouter>
