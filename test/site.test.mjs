@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 
@@ -129,6 +129,8 @@ test('Digital copy is benefit-driven in German, English and Vietnamese', async (
   assert.match(await read('smart-qr.html'), /smartqr-guest-mobile-hero\.webp/);
   assert.match(await read('growth-ai.html'), /growth-ai-dashboard\.webp/);
   assert.match(await read('digital.html'), /smartqr-guest-desktop\.webp/);
+  await assert.rejects(() => access(new URL('../assets/jl-smart-qr-showcase.webp', import.meta.url)));
+  await assert.rejects(() => access(new URL('../web/public/assets/jl-smart-qr-showcase.webp', import.meta.url)));
 });
 
 test('homepage section links keep the English and Vietnamese locale', async () => {

@@ -36,6 +36,8 @@ async function verify() {
     const body = await page.text();
     if (!body.includes('src="/chat.js"')) return false;
   }
+  const retired = await load('assets/jl-smart-qr-showcase.webp');
+  if (retired.ok) return false;
   for (const image of ['jl-workshop-engraving.webp', 'jl-hero-products.webp', 'growth-ai-dashboard.webp', 'smartqr-guest-mobile-hero.webp', 'smartqr-admin-qr.webp', 'jl-icon.png']) {
     const asset = await load(`assets/${image}`);
     if (!asset.ok) return false;
