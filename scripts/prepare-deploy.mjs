@@ -37,6 +37,22 @@ for (const [folder, lang] of localizedHomes) {
   await writeFile(`dist/${folder}.html`, localized);
 }
 
+const productRoutes = ['smart-qr', 'growth-ai', 'digital', 'photo-film', 'events', 'gravur'];
+const localizedRoutes = ['impressum', 'datenschutz', 'nutzungsbedingungen', ...productRoutes];
+for (const route of productRoutes) {
+  await mkdir(join('dist', route), { recursive: true });
+  await cp('dist/index.html', `dist/${route}.html`);
+  await cp('dist/index.html', join('dist', route, 'index.html'));
+}
+for (const [folder, lang] of localizedHomes) {
+  const localized = (await readFile('dist/index.html', 'utf8')).replace('lang="de"', `lang="${lang}"`);
+  for (const route of localizedRoutes) {
+    await mkdir(join('dist', folder, route), { recursive: true });
+    await writeFile(join('dist', folder, `${route}.html`), localized);
+    await writeFile(join('dist', folder, route, 'index.html'), localized);
+  }
+}
+
 await access('dist/index.html');
 await access('dist/chat.js');
 await access('dist/assets/jl-workshop-engraving.webp');
