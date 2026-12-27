@@ -428,6 +428,8 @@ body:not(.editorial-home) .eyebrow:before {
 }
 .product-photo img { object-position: center 42%; }
 body[data-product="photo-film"] .photo-layout .stock-feature img { object-position: center 48%; }
+body[data-product="events"] .photo-layout .stock-feature img,
+.editorial-home #studio-events .ed-service-image img { object-position: 66% 40%; }
 body[data-product="photo-film"] .film-card img { object-position: center 45%; }
 
 .category-list {

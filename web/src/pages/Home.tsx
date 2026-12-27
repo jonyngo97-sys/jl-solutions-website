@@ -177,18 +177,18 @@ export default function Home() {
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           {services.map(service => (
             <SpotlightCard key={service.key} className="overflow-hidden rounded-3xl">
-              {service.image ? (
-                <img
-                  src={service.image}
-                  alt={service.alt}
-                  className={service.key === 'gravur' ? 'aspect-[16/9] w-full object-cover md:aspect-auto md:h-52' : 'h-52 w-full object-cover'}
-                  style={'imagePosition' in service ? { objectPosition: service.imagePosition } : undefined}
-                />
-              ) : (
-                <div className="flex h-52 flex-col justify-end bg-[#140c08] px-6 pb-6">
-                  <GoldText text={service.line} className="block max-w-sm text-3xl font-semibold leading-tight" />
-                </div>
-              )}
+              <img
+                src={service.image}
+                alt={service.alt}
+                className={
+                  service.key === 'gravur'
+                    ? 'aspect-[16/9] w-full object-cover md:aspect-auto md:h-52'
+                    : service.key === 'events'
+                      ? 'aspect-[4/3] w-full object-cover md:aspect-auto md:h-64'
+                      : 'h-52 w-full object-cover'
+                }
+                style={'imagePosition' in service ? { objectPosition: service.imagePosition } : undefined}
+              />
               <div className="p-6">
                 <p className="text-xs tracking-[0.16em] text-zinc-400">{service.num} / 04</p>
                 <h3 className="mt-2 text-2xl font-semibold">

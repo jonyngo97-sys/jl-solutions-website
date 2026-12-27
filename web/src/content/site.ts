@@ -15,8 +15,9 @@ export const services = [
     title: 'Events & Decor',
     line: 'Hochzeiten · Feiern · Firmen',
     body: 'Individuelle Dekoration und Planung für Hochzeiten, Feiern und Firmenveranstaltungen.',
-    image: '',
-    alt: ''
+    image: '/assets/event-wedding-couple.webp',
+    alt: 'Brautpaar unter den Steinbögen bei einer Hochzeit',
+    imagePosition: '66% 40%'
   },
   {
     key: 'photo-film',
