@@ -69,6 +69,9 @@ export type Copy = {
   footerTagline: string
   footerLegal: string
   lightboxClose: string
+  lightboxPrev: string
+  lightboxNext: string
+  instagramLabel: string
   languageAria: string
 }
 
@@ -200,6 +203,9 @@ const de: Copy = {
   footerTagline: 'Handwerk, Gestaltung und digitale Lösungen aus Berlin.',
   footerLegal: 'Rechtliches',
   lightboxClose: 'Vorschau schließen',
+  lightboxPrev: 'Vorheriges Bild',
+  lightboxNext: 'Nächstes Bild',
+  instagramLabel: 'INSTAGRAM',
   languageAria: 'Sprache wählen'
 }
 
@@ -331,6 +337,9 @@ const en: Copy = {
   footerTagline: 'Craft, design and digital solutions from Berlin.',
   footerLegal: 'Legal',
   lightboxClose: 'Close preview',
+  lightboxPrev: 'Previous image',
+  lightboxNext: 'Next image',
+  instagramLabel: 'INSTAGRAM',
   languageAria: 'Choose language'
 }
 
@@ -462,6 +471,9 @@ const vi: Copy = {
   footerTagline: 'Chế tác, thiết kế và giải pháp số từ Berlin.',
   footerLegal: 'Pháp lý',
   lightboxClose: 'Đóng xem trước',
+  lightboxPrev: 'Ảnh trước',
+  lightboxNext: 'Ảnh tiếp theo',
+  instagramLabel: 'INSTAGRAM',
   languageAria: 'Chọn ngôn ngữ'
 }
 

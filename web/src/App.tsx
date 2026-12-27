@@ -2,7 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import PillNav from '@/components/PillNav'
 import { copyFor } from '@/content/copy'
-import { homePath, isHomePath, localeFromPath, locales } from '@/locale'
+import { homePath, localeFromPath, locales } from '@/locale'
 import Home from '@/pages/Home'
 import Legal from '@/pages/Legal'
 
@@ -29,7 +29,6 @@ function Frame({ children }: { children: ReactNode }) {
   const location = useLocation()
   const locale = localeFromPath(location.pathname)
   const copy = copyFor(locale)
-  const home = isHomePath(location.pathname)
 
   useEffect(() => {
     document.documentElement.lang = locale
@@ -55,7 +54,7 @@ function Frame({ children }: { children: ReactNode }) {
             ariaLabel={copy.navAria}
             items={copy.nav.map(link => ({
               label: link.label,
-              href: home ? link.hash : homePath(locale, link.hash)
+              href: homePath(locale, link.hash)
             }))}
           />
           <div className="absolute right-3 top-3 hidden sm:right-5 sm:top-5 lg:block">
@@ -64,16 +63,22 @@ function Frame({ children }: { children: ReactNode }) {
         </div>
       </header>
       {children}
-      <footer className="border-t border-white/10 px-5 py-12 pb-24 text-sm text-zinc-400">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <footer className="site-footer px-5 py-14 pb-24 text-sm text-zinc-400">
+        <div className="mx-auto flex max-w-6xl flex-col gap-8">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="text-base font-medium text-zinc-200">JL Solutions · Berlin</p>
-              <p className="mt-1">{copy.footerTagline}</p>
+              <p className="text-lg font-medium tracking-tight text-[#f7f1e8]">JL Solutions · Berlin</p>
+              <p className="mt-2 max-w-md leading-relaxed">{copy.footerTagline}</p>
             </div>
-            <LanguageSwitch locale={locale} />
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+              <a className="footer-link" href="https://www.instagram.com/jl_solutions.de/" rel="noreferrer" target="_blank">
+                Instagram · @jl_solutions.de
+              </a>
+              <a className="footer-link" href="mailto:jonyngo@jlsolutions.info">jonyngo@jlsolutions.info</a>
+              <LanguageSwitch locale={locale} />
+            </div>
           </div>
-          <div className="flex flex-col gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 border-t border-[#e0a045]/15 pt-5 sm:flex-row sm:items-center sm:justify-between">
             <p>© 2026 JL Solutions · Berlin</p>
             <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label={copy.footerLegal}>
               <a href="/impressum.html">Impressum</a>

@@ -14,7 +14,7 @@ import SplitText from '@/components/SplitText'
 import Stepper, { Step } from '@/components/Stepper'
 import { copyFor } from '@/content/copy'
 import { gallery, laserPhotos, laserVideos, materials, photoFilmGallery, quoteNote, services, steps, vatNote } from '@/content/site'
-import { localeFromPath } from '@/locale'
+import { homePath, localeFromPath } from '@/locale'
 import { openEnquiry, useReducedMotion } from '@/motion'
 
 const goldText = '#f7f1e8'
@@ -49,7 +49,25 @@ export default function Home() {
   const locale = localeFromPath(useLocation().pathname)
   const copy = copyFor(locale)
   const [processStep, setProcessStep] = useState(1)
-  const [lightbox, setLightbox] = useState<LightboxItem | null>(null)
+  const [lightbox, setLightbox] = useState<{ items: LightboxItem[]; index: number } | null>(null)
+  const laserItems: LightboxItem[] = [
+    ...laserPhotos.map(item => ({
+      src: item.image,
+      alt: item.alt,
+      caption: copy.laserCaptions[item.text] || item.text
+    })),
+    ...laserVideos.map(item => ({
+      src: item.poster,
+      alt: item.alt,
+      caption: copy.laserCaptions[item.text] || item.text,
+      video: item.video
+    }))
+  ]
+  const photoItems: LightboxItem[] = photoFilmGallery.map(item => ({
+    src: item.image,
+    alt: item.alt,
+    caption: item.text
+  }))
   const processSteps = locale === 'de' ? steps : [
     { title: locale === 'en' ? 'Discuss' : 'Trao đổi', body: locale === 'en' ? 'You tell us what you have in mind.' : 'Bạn kể cho chúng tôi dự định của mình.' },
     { title: locale === 'en' ? 'Create' : 'Thiết kế', body: locale === 'en' ? 'We agree the solution with you.' : 'Chúng tôi thống nhất giải pháp cùng bạn.' },
@@ -124,13 +142,13 @@ export default function Home() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <ClickSpark sparkColor={['#e0a045', '#fff6e8']} shape="star" className="w-full sm:w-auto">
                 <Magnet magnetStrength={0.25} maxOffset={10} wrapperClassName="w-full sm:w-auto">
-                  <a href="#leistungen" className="btn-gold w-full sm:w-auto">
+                  <a href={homePath(locale, '#leistungen')} className="btn-gold w-full sm:w-auto">
                     {copy.heroPrimary}
                   </a>
                 </Magnet>
               </ClickSpark>
               <a
-                href="#kontakt"
+                href={homePath(locale, '#kontakt')}
                 data-enquiry="all"
                 onClick={event => openEnquiry(event, 'all', '')}
                 className="btn-ghost w-full sm:w-auto"
@@ -190,7 +208,7 @@ export default function Home() {
           />
           <p className="mt-4 max-w-xl text-zinc-300">{copy.servicesLead}</p>
         </FadeContent>
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <FadeContent className="mt-10 grid gap-5 md:grid-cols-2" stagger={0.08} duration={0.7} blur={8}>
           {services.map(service => {
             const text = copy.services[service.key]
             return (
@@ -220,7 +238,7 @@ export default function Home() {
               </SpotlightCard>
             )
           })}
-        </div>
+        </FadeContent>
       </section>
 
       <div className="section-rule" />
@@ -234,13 +252,13 @@ export default function Home() {
           />
           <p className="mt-4 max-w-xl text-zinc-300">{copy.laserLead}</p>
         </FadeContent>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {laserPhotos.map(item => (
+        <FadeContent className="mt-8 grid gap-4 md:grid-cols-3" stagger={0.07} duration={0.65} blur={6}>
+          {laserPhotos.map((item, index) => (
             <figure key={item.image} className="gallery-card">
               <button
                 type="button"
                 className="block w-full text-left"
-                onClick={() => setLightbox({ src: item.image, alt: item.alt, caption: copy.laserCaptions[item.text] || item.text })}
+                onClick={() => setLightbox({ items: laserItems, index })}
               >
                 <img
                   src={item.image}
@@ -254,9 +272,9 @@ export default function Home() {
               <figcaption className="gallery-caption">{copy.laserCaptions[item.text] || item.text}</figcaption>
             </figure>
           ))}
-        </div>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {laserVideos.map(item => (
+        </FadeContent>
+        <FadeContent className="mt-4 grid gap-4 sm:grid-cols-2" stagger={0.08} duration={0.65} blur={6}>
+          {laserVideos.map((item, index) => (
             <figure key={item.video} className="gallery-card relative">
               <span className="video-badge">{copy.videoBadge}</span>
               {reduced ? (
@@ -288,14 +306,14 @@ export default function Home() {
                 <button
                   type="button"
                   className="text-xs tracking-[0.12em] text-[#e0a045]"
-                  onClick={() => setLightbox({ src: item.poster, alt: item.alt, caption: copy.laserCaptions[item.text] || item.text, video: item.video })}
+                  onClick={() => setLightbox({ items: laserItems, index: laserPhotos.length + index })}
                 >
                   {copy.videoBadge}
                 </button>
               </figcaption>
             </figure>
           ))}
-        </div>
+        </FadeContent>
       </section>
 
       <div className="section-rule" />
@@ -309,13 +327,13 @@ export default function Home() {
           />
           <p className="mt-4 max-w-xl text-zinc-300">{copy.photoLead}</p>
         </FadeContent>
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
+        <FadeContent className="mt-8 grid gap-4 md:grid-cols-2" stagger={0.08} duration={0.65} blur={6}>
           {photoFilmGallery.filter(item => 'wide' in item && item.wide).map(item => (
             <figure key={item.image} className="gallery-card">
               <button
                 type="button"
                 className="block w-full"
-                onClick={() => setLightbox({ src: item.image, alt: item.alt, caption: item.text })}
+                onClick={() => setLightbox({ items: photoItems, index: photoItems.findIndex(entry => entry.src === item.image) })}
               >
                 <img
                   src={item.image}
@@ -329,14 +347,14 @@ export default function Home() {
               <figcaption className="gallery-caption">{item.text}</figcaption>
             </figure>
           ))}
-        </div>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        </FadeContent>
+        <FadeContent className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" stagger={0.05} duration={0.6} blur={6}>
           {photoFilmGallery.filter(item => !('wide' in item && item.wide)).map(item => (
             <figure key={item.image} className="gallery-card">
               <button
                 type="button"
                 className="block w-full"
-                onClick={() => setLightbox({ src: item.image, alt: item.alt, caption: item.text })}
+                onClick={() => setLightbox({ items: photoItems, index: photoItems.findIndex(entry => entry.src === item.image) })}
               >
                 <img
                   src={item.image}
@@ -350,7 +368,7 @@ export default function Home() {
               <figcaption className="gallery-caption">{item.text}</figcaption>
             </figure>
           ))}
-        </div>
+        </FadeContent>
       </section>
 
       <div className="section-rule" />
@@ -442,10 +460,19 @@ export default function Home() {
 
       <div className="section-rule" />
 
-      <section id="ablauf" className="mx-auto max-w-3xl px-5 py-16 sm:py-20">
+      <section id="ablauf" className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
         <p className="text-xs tracking-[0.22em] text-zinc-400">{copy.processEyebrow}</p>
-        <GoldHeading text={copy.processTitle} className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl" />
-        <div className="mt-8">
+        <GoldHeading text={copy.processTitle} className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl" />
+        <ol className="process-grid mt-10">
+          {processSteps.map((step, index) => (
+            <li key={step.title} className="process-card">
+              <span className="process-num">{String(index + 1).padStart(2, '0')}</span>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="process-stepper mt-8">
           <Stepper
             width="100%"
             theme="dark"
@@ -469,8 +496,9 @@ export default function Home() {
               }
             }}
           >
-            {processSteps.map(step => (
+            {processSteps.map((step, index) => (
               <Step key={step.title}>
+                <p className="process-step-kicker">{String(index + 1).padStart(2, '0')}</p>
                 <h3 className="text-2xl font-semibold">{step.title}</h3>
                 <p className="mt-2 text-zinc-300">{step.body}</p>
               </Step>
@@ -488,7 +516,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-5 py-8">
+      <section className="mx-auto max-w-6xl px-5 py-8">
         <GoldHeading text={copy.faqTitle} className="text-3xl font-semibold tracking-tight" />
         <div className="mt-6 divide-y divide-white/10 border-y border-white/10">
           {copy.faqs.map(item => (
@@ -500,35 +528,52 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="kontakt" className="mx-auto grid max-w-6xl gap-8 px-5 py-16 sm:py-20 md:grid-cols-2">
+      <section id="kontakt" className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-16 sm:py-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
         <div>
           <p className="text-xs tracking-[0.22em] text-zinc-400">{copy.contactEyebrow}</p>
           <GoldHeading text={copy.contactTitle} className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl" />
-          <p className="mt-4 text-zinc-300">{copy.contactLead}</p>
+          <p className="mt-4 max-w-xl text-zinc-300">{copy.contactLead}</p>
           <p className="mt-4 text-sm text-zinc-400">{locale === 'de' ? <>{quoteNote}</> : copy.quoteNote}</p>
           <p className="mt-2 text-sm text-zinc-400">{locale === 'de' ? <>{vatNote}</> : copy.vatNote}</p>
-          <a
-            href="mailto:jonyngo@jlsolutions.info"
-            data-enquiry="all"
-            onClick={event => openEnquiry(event, 'all', '')}
-            className="btn-gold mt-6"
-          >
-            {copy.contactCta}
-          </a>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a
+              href="mailto:jonyngo@jlsolutions.info"
+              data-enquiry="all"
+              onClick={event => openEnquiry(event, 'all', '')}
+              className="btn-gold"
+            >
+              {copy.contactCta}
+            </a>
+            <a href="tel:+4915233953121" className="btn-ghost">
+              +49 152 33953121
+            </a>
+          </div>
         </div>
-        <SpotlightCard className="rounded-3xl p-6 sm:p-7" spotlightColor="#e0a045">
-          <h3 className="text-2xl font-semibold">JL Solutions</h3>
-          <p className="mt-4 text-sm tracking-[0.14em] text-zinc-400">{copy.locationLabel}</p>
-          <p>Dong Xuan Center<br />Herzbergstraße 128<br />Halle 1, Raum 113<br />10365 Berlin</p>
-          <p className="mt-4 text-sm tracking-[0.14em] text-zinc-400">{copy.ownerLabel}</p>
-          <p>Jony Ngo</p>
-          <p className="mt-4 text-sm tracking-[0.14em] text-zinc-400">{copy.phoneLabel}</p>
-          <p><a href="tel:+4915233953121">+49 152 33953121</a></p>
-          <p className="mt-4 text-sm tracking-[0.14em] text-zinc-400">{copy.emailLabel}</p>
-          <p><a href="mailto:jonyngo@jlsolutions.info">jonyngo@jlsolutions.info</a></p>
+        <SpotlightCard className="contact-card rounded-3xl p-6 sm:p-8" spotlightColor="#e0a045" borderGlow={0.7}>
+          <h3 className="text-2xl font-semibold tracking-tight">JL Solutions · Berlin</h3>
+          <p className="mt-5 text-sm tracking-[0.14em] text-[#e0a045]">{copy.locationLabel}</p>
+          <p className="mt-1 leading-relaxed">Dong Xuan Center<br />Herzbergstraße 128<br />Halle 1, Raum 113<br />10365 Berlin</p>
+          <p className="mt-5 text-sm tracking-[0.14em] text-[#e0a045]">{copy.ownerLabel}</p>
+          <p className="mt-1">Jony Ngo</p>
+          <p className="mt-5 text-sm tracking-[0.14em] text-[#e0a045]">{copy.phoneLabel}</p>
+          <p className="mt-1"><a href="tel:+4915233953121">+49 152 33953121</a></p>
+          <p className="mt-5 text-sm tracking-[0.14em] text-[#e0a045]">{copy.emailLabel}</p>
+          <p className="mt-1"><a href="mailto:jonyngo@jlsolutions.info">jonyngo@jlsolutions.info</a></p>
+          <p className="mt-5 text-sm tracking-[0.14em] text-[#e0a045]">{copy.instagramLabel}</p>
+          <p className="mt-1">
+            <a href="https://www.instagram.com/jl_solutions.de/" rel="noreferrer" target="_blank">@jl_solutions.de</a>
+          </p>
         </SpotlightCard>
       </section>
-      <MediaLightbox item={lightbox} closeLabel={copy.lightboxClose} onClose={() => setLightbox(null)} />
+      <MediaLightbox
+        items={lightbox?.items ?? null}
+        index={lightbox?.index ?? 0}
+        closeLabel={copy.lightboxClose}
+        prevLabel={copy.lightboxPrev}
+        nextLabel={copy.lightboxNext}
+        onClose={() => setLightbox(null)}
+        onIndexChange={next => setLightbox(current => current ? { ...current, index: next } : current)}
+      />
     </main>
   )
 }

@@ -9,7 +9,7 @@ export function localeFromPath(pathname: string): Locale {
 }
 
 export function homePath(locale: Locale, hash = '') {
-  const base = locale === 'de' ? '/' : `/${locale}`
+  const base = locale === 'de' ? '/' : `/${locale}/`
   if (!hash) return base
   return `${base}${hash.startsWith('#') ? hash : `#${hash}`}`
 }

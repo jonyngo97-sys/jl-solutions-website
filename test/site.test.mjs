@@ -83,6 +83,29 @@ test('Digital copy is benefit-driven in German, English and Vietnamese', async (
   assert.match(home, /width=\{1905\}/);
 });
 
+test('homepage section links keep the English and Vietnamese locale', async () => {
+  const app = await read('web/src/App.tsx');
+  const home = await read('web/src/pages/Home.tsx');
+  const locale = await read('web/src/locale.ts');
+  assert.match(locale, /locale === 'de' \? '\/' : `\/\$\{locale\}\/`/);
+  assert.match(app, /href: homePath\(locale, link\.hash\)/);
+  assert.equal(app.includes('home ? link.hash'), false);
+  assert.match(home, /homePath\(locale, '#leistungen'\)/);
+  assert.match(home, /homePath\(locale, '#kontakt'\)/);
+  assert.equal(home.includes('href="#leistungen"'), false);
+  assert.equal(home.includes('href="#kontakt"'), false);
+});
+
+test('lightbox traps focus and can browse a gallery', async () => {
+  const lightbox = await read('web/src/components/MediaLightbox.tsx');
+  assert.match(lightbox, /closeRef\.current\?\.focus\(\)/);
+  assert.match(lightbox, /triggerRef\.current\?\.focus\(\)/);
+  assert.match(lightbox, /event\.key !== 'Tab'/);
+  assert.match(lightbox, /ArrowRight/);
+  assert.match(lightbox, /ArrowLeft/);
+  assert.match(lightbox, /index \+ 1\} \/ \{items\.length/);
+});
+
 test('homepage is assembled from the free React Bits components', async () => {
   const home = await read('web/src/pages/Home.tsx');
   for (const component of [
