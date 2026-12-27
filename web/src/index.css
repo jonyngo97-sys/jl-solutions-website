@@ -294,8 +294,7 @@ section[id] { scroll-margin-top: 7.25rem; }
   background: linear-gradient(180deg, rgba(22, 18, 14, 0.92), rgba(10, 9, 8, 0.92));
   padding: 1.25rem 1.3rem 1.35rem;
 }
-.process-num,
-.process-step-kicker {
+.process-num {
   display: block;
   font-size: 0.78rem;
   font-weight: 650;
@@ -310,9 +309,6 @@ section[id] { scroll-margin-top: 7.25rem; }
 .process-card p {
   margin-top: 0.4rem;
   color: #d4d4d8;
-}
-.process-stepper {
-  max-width: none;
 }
 .contact-card {
   border: 1px solid rgba(224, 160, 69, 0.22);
