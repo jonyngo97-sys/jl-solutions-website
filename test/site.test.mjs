@@ -67,6 +67,20 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   const photoFilmSection = home.split('id="photo-film"')[1].split('id="digital"')[0];
   assert.equal(photoFilmSection.includes('laser-'), false);
   assert.equal(photoFilmSection.includes('jl-workshop-engraving'), false);
+  assert.equal(photoFilmCard.includes('Menschen, Marken und Veranstaltungen'), false);
+  assert.match(photoFilmCard, /Restaurants und Cafés/);
+});
+
+test('Digital copy is benefit-driven in German, English and Vietnamese', async () => {
+  const copy = await read('web/src/content/copy.ts');
+  const home = await read('web/src/pages/Home.tsx');
+  assert.equal(home.includes('Die Übersicht für Restaurant Muster'), false);
+  assert.equal(home.includes('Daneben der Smart-QR-Aufsteller'), false);
+  assert.match(copy, /Growth AI bündelt Nachrichten, Kalender und Ergebnisse an einem Ort/);
+  assert.match(copy, /Growth AI brings messages, calendar and results together in one place/);
+  assert.match(copy, /Growth AI gom tin nhắn, lịch và kết quả marketing tại một nơi/);
+  assert.match(copy, /Kosten und Ablauf klären wir im Angebot\./);
+  assert.match(home, /width=\{1905\}/);
 });
 
 test('homepage is assembled from the free React Bits components', async () => {
