@@ -1,53 +1,91 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import PillNav from '@/components/PillNav'
+import { copyFor } from '@/content/copy'
+import { homePath, localeFromPath, locales } from '@/locale'
 import Home from '@/pages/Home'
 import Legal from '@/pages/Legal'
 
-const links = [
-  { label: 'Leistungen', hash: '#leistungen' },
-  { label: 'Laser & Cut', hash: '#laser-cut' },
-  { label: 'Photo & Film', hash: '#photo-film' },
-  { label: 'Digital', hash: '#digital' },
-  { label: 'Arbeiten', hash: '#galerie' },
-  { label: 'Ablauf', hash: '#ablauf' },
-  { label: 'Kontakt', hash: '#kontakt' }
-]
+function LanguageSwitch({ locale }: { locale: ReturnType<typeof localeFromPath> }) {
+  const copy = copyFor(locale)
+  return (
+    <nav className="lang-switch" aria-label={copy.languageAria}>
+      {locales.map(code => (
+        <a
+          key={code}
+          href={homePath(code)}
+          hrefLang={code}
+          lang={code}
+          aria-current={code === locale ? 'page' : undefined}
+        >
+          {code.toUpperCase()}
+        </a>
+      ))}
+    </nav>
+  )
+}
 
 function Frame({ children }: { children: ReactNode }) {
-  const home = useLocation().pathname === '/'
+  const location = useLocation()
+  const locale = localeFromPath(location.pathname)
+  const copy = copyFor(locale)
+
+  useEffect(() => {
+    document.documentElement.lang = locale
+  }, [locale])
+
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:px-5 sm:pt-5">
-        <PillNav
-          logo="/assets/jl-icon.png"
-          logoAlt="JL Solutions"
-          logoHref="/"
-          theme="dark"
-          layout="joined"
-          surface="glass"
-          size="sm"
-          hoverEffect="fill"
-          highlightColor="#5227FF"
-          highlightTextColor="#ffffff"
-          collapse="auto"
-          activeHref="#"
-          ariaLabel="Hauptnavigation"
-          items={links.map(link => ({
-            label: link.label,
-            href: home ? link.hash : `/${link.hash}`
-          }))}
-        />
+      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-5">
+        <div className="mx-auto flex max-w-6xl items-center justify-center gap-3">
+          <PillNav
+            logo="/assets/jl-icon.png"
+            logoAlt="JL Solutions"
+            logoHref={homePath(locale)}
+            theme="dark"
+            layout="joined"
+            surface="glass"
+            size="sm"
+            hoverEffect="fill"
+            highlightColor="#e0a045"
+            highlightTextColor="#1a1208"
+            collapse="auto"
+            activeHref="#"
+            ariaLabel={copy.navAria}
+            items={copy.nav.map(link => ({
+              label: link.label,
+              href: homePath(locale, link.hash)
+            }))}
+          />
+          <div className="absolute right-3 top-3 hidden sm:right-5 sm:top-5 lg:block">
+            <LanguageSwitch locale={locale} />
+          </div>
+        </div>
       </header>
       {children}
-      <footer className="border-t border-white/10 px-5 py-10 text-sm text-zinc-400">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 JL Solutions · Berlin</p>
-          <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Rechtliches">
-            <a href="/impressum.html">Impressum</a>
-            <a href="/datenschutz.html">Datenschutz</a>
-            <a href="/nutzungsbedingungen.html">Nutzungsbedingungen</a>
-          </nav>
+      <footer className="site-footer px-5 py-14 pb-24 text-sm text-zinc-400">
+        <div className="mx-auto flex max-w-6xl flex-col gap-8">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p className="text-lg font-medium tracking-tight text-[#f7f1e8]">JL Solutions · Berlin</p>
+              <p className="mt-2 max-w-md leading-relaxed">{copy.footerTagline}</p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+              <a className="footer-link" href="https://www.instagram.com/jl_solutions.de/" rel="noreferrer" target="_blank">
+                Instagram · @jl_solutions.de
+              </a>
+              <a className="footer-link" href="mailto:jonyngo@jlsolutions.info">jonyngo@jlsolutions.info</a>
+              <LanguageSwitch locale={locale} />
+            </div>
+          </div>
+          <div className="flex flex-col gap-4 border-t border-[#e0a045]/15 pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <p>© 2026 JL Solutions · Berlin</p>
+            <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label={copy.footerLegal}>
+              <a href="/impressum.html">Impressum</a>
+              <a href="/datenschutz.html">Datenschutz</a>
+              <a href="/nutzungsbedingungen.html">Nutzungsbedingungen</a>
+            </nav>
+          </div>
         </div>
       </footer>
     </>
@@ -60,6 +98,10 @@ export default function App() {
       <Frame>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/en" element={<Home />} />
+          <Route path="/en/" element={<Home />} />
+          <Route path="/vi" element={<Home />} />
+          <Route path="/vi/" element={<Home />} />
           <Route path="/impressum" element={<Legal page="impressum" />} />
           <Route path="/impressum.html" element={<Legal page="impressum" />} />
           <Route path="/datenschutz" element={<Legal page="datenschutz" />} />

@@ -67,6 +67,43 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   const photoFilmSection = home.split('id="photo-film"')[1].split('id="digital"')[0];
   assert.equal(photoFilmSection.includes('laser-'), false);
   assert.equal(photoFilmSection.includes('jl-workshop-engraving'), false);
+  assert.equal(photoFilmCard.includes('Menschen, Marken und Veranstaltungen'), false);
+  assert.match(photoFilmCard, /Restaurants und Cafés/);
+});
+
+test('Digital copy is benefit-driven in German, English and Vietnamese', async () => {
+  const copy = await read('web/src/content/copy.ts');
+  const home = await read('web/src/pages/Home.tsx');
+  assert.equal(home.includes('Die Übersicht für Restaurant Muster'), false);
+  assert.equal(home.includes('Daneben der Smart-QR-Aufsteller'), false);
+  assert.match(copy, /Growth AI bündelt Nachrichten, Kalender und Ergebnisse an einem Ort/);
+  assert.match(copy, /Growth AI brings messages, calendar and results together in one place/);
+  assert.match(copy, /Growth AI gom tin nhắn, lịch và kết quả marketing tại một nơi/);
+  assert.match(copy, /Kosten und Ablauf klären wir im Angebot\./);
+  assert.match(home, /width=\{1905\}/);
+});
+
+test('homepage section links keep the English and Vietnamese locale', async () => {
+  const app = await read('web/src/App.tsx');
+  const home = await read('web/src/pages/Home.tsx');
+  const locale = await read('web/src/locale.ts');
+  assert.match(locale, /locale === 'de' \? '\/' : `\/\$\{locale\}\/`/);
+  assert.match(app, /href: homePath\(locale, link\.hash\)/);
+  assert.equal(app.includes('home ? link.hash'), false);
+  assert.match(home, /homePath\(locale, '#leistungen'\)/);
+  assert.match(home, /homePath\(locale, '#kontakt'\)/);
+  assert.equal(home.includes('href="#leistungen"'), false);
+  assert.equal(home.includes('href="#kontakt"'), false);
+});
+
+test('lightbox traps focus and can browse a gallery', async () => {
+  const lightbox = await read('web/src/components/MediaLightbox.tsx');
+  assert.match(lightbox, /closeRef\.current\?\.focus\(\)/);
+  assert.match(lightbox, /triggerRef\.current\?\.focus\(\)/);
+  assert.match(lightbox, /event\.key !== 'Tab'/);
+  assert.match(lightbox, /ArrowRight/);
+  assert.match(lightbox, /ArrowLeft/);
+  assert.match(lightbox, /index \+ 1\} \/ \{items\.length/);
 });
 
 test('homepage is assembled from the free React Bits components', async () => {

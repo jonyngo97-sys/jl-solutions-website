@@ -1,4 +1,4 @@
-import { cp, mkdir, readdir, readFile, access } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, writeFile, access } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 
@@ -15,6 +15,17 @@ for (const route of routes) {
   await mkdir(join('dist', route), { recursive: true });
   await cp('dist/index.html', `dist/${route}.html`);
   await cp('dist/index.html', join('dist', route, 'index.html'));
+}
+
+const localizedHomes = [
+  ['en', 'en'],
+  ['vi', 'vi']
+];
+for (const [folder, lang] of localizedHomes) {
+  await mkdir(join('dist', folder), { recursive: true });
+  const localized = (await readFile('dist/index.html', 'utf8')).replace('lang="de"', `lang="${lang}"`);
+  await writeFile(join('dist', folder, 'index.html'), localized);
+  await writeFile(`dist/${folder}.html`, localized);
 }
 
 await access('dist/index.html');
@@ -39,7 +50,10 @@ let bundle = '';
 for (const file of scripts) bundle += await readFile(join('dist/assets', file), 'utf8');
 for (const needle of [
   'Handwerk und Gestaltung.',
+  'Craft and design.',
+  'Chế tác và thiết kế.',
   'Kosten und Ablauf klären wir im Angebot.',
+  'Growth AI bündelt Nachrichten, Kalender und Ergebnisse an einem Ort.',
   'Kleinunternehmer gemäß § 19 UStG',
   'jonyngo@jlsolutions.info',
   'jl:enquiry',

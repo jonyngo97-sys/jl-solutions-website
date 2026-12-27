@@ -1,20 +1,22 @@
 import { useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import Aurora from '@/components/Aurora'
 import BlurText from '@/components/BlurText'
 import CircularGallery from '@/components/CircularGallery'
 import ClickSpark from '@/components/ClickSpark'
 import FadeContent from '@/components/FadeContent'
 import Magnet from '@/components/Magnet'
+import MediaLightbox, { type LightboxItem } from '@/components/MediaLightbox'
 import ScrollVelocity from '@/components/ScrollVelocity'
 import ShinyText from '@/components/ShinyText'
 import SpotlightCard from '@/components/SpotlightCard'
 import SplitText from '@/components/SplitText'
 import Stepper, { Step } from '@/components/Stepper'
-import { faqs, gallery, laserPhotos, laserVideos, materials, photoFilmGallery, quoteNote, services, steps, vatNote } from '@/content/site'
+import { copyFor } from '@/content/copy'
+import { gallery, laserPhotos, laserVideos, materials, photoFilmGallery, quoteNote, services, steps, vatNote } from '@/content/site'
+import { homePath, localeFromPath } from '@/locale'
 import { openEnquiry, useReducedMotion } from '@/motion'
 
-const consultNote = 'Ich möchte ein kostenloses Erstgespräch buchen.'
-const consultSubject = 'JL Solutions – Erstgespräch'
 const goldText = '#f7f1e8'
 const goldShine = '#e0a045'
 
@@ -44,11 +46,37 @@ function GoldHeading({ text, className }: { text: string; className: string }) {
 
 export default function Home() {
   const reduced = useReducedMotion()
+  const locale = localeFromPath(useLocation().pathname)
+  const copy = copyFor(locale)
   const [processStep, setProcessStep] = useState(1)
+  const [lightbox, setLightbox] = useState<{ items: LightboxItem[]; index: number } | null>(null)
+  const laserItems: LightboxItem[] = [
+    ...laserPhotos.map(item => ({
+      src: item.image,
+      alt: item.alt,
+      caption: copy.laserCaptions[item.text] || item.text
+    })),
+    ...laserVideos.map(item => ({
+      src: item.poster,
+      alt: item.alt,
+      caption: copy.laserCaptions[item.text] || item.text,
+      video: item.video
+    }))
+  ]
+  const photoItems: LightboxItem[] = photoFilmGallery.map(item => ({
+    src: item.image,
+    alt: item.alt,
+    caption: item.text
+  }))
+  const processSteps = locale === 'de' ? steps : [
+    { title: locale === 'en' ? 'Discuss' : 'Trao đổi', body: locale === 'en' ? 'You tell us what you have in mind.' : 'Bạn kể cho chúng tôi dự định của mình.' },
+    { title: locale === 'en' ? 'Create' : 'Thiết kế', body: locale === 'en' ? 'We agree the solution with you.' : 'Chúng tôi thống nhất giải pháp cùng bạn.' },
+    { title: locale === 'en' ? 'Get started' : 'Bắt đầu', body: locale === 'en' ? 'You use your product in daily work.' : 'Bạn đưa sản phẩm vào sử dụng hằng ngày.' }
+  ]
 
   return (
     <main>
-      <section id="start" className="relative flex min-h-[100svh] items-end overflow-hidden px-5 pb-16 pt-28 lg:items-center sm:px-10">
+      <section id="start" className="relative flex min-h-[100svh] items-end overflow-hidden px-5 pb-14 pt-28 lg:items-center sm:px-10">
         {reduced ? (
           <img
             src="/assets/jl-workshop-engraving.webp"
@@ -58,49 +86,51 @@ export default function Home() {
         ) : (
           <div className="absolute inset-0">
             <Aurora
-              colorStops={['#140c08', '#c47a32', '#f2d08a', '#8c3e22']}
-              amplitude={0.9}
-              blend={0.45}
-              brightness={0.72}
-              glow={0.4}
+              colorStops={['#120c08', '#a86528', '#e8c27a', '#6e301c']}
+              amplitude={0.72}
+              blend={0.38}
+              brightness={0.58}
+              glow={0.28}
             />
           </div>
         )}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-black/10 to-[#050505]" />
-        <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-black/18 to-[#050505]" />
+        <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
           <div className="text-left">
-            <p className="mb-5 text-xs font-medium tracking-[0.22em] text-white/80">JL SOLUTIONS · BERLIN</p>
+            <p className="hero-kicker mb-6">{copy.heroKicker}</p>
             {reduced ? (
-              <h1 className="w-full text-left text-[2.15rem] font-semibold leading-[0.96] tracking-tight min-[400px]:text-5xl sm:text-6xl lg:text-7xl">
-                Handwerk und Gestaltung.
-                <span className="mt-2 block">Aus Berlin.</span>
+              <h1 className="hero-title w-full text-left text-[2.2rem] font-semibold min-[400px]:text-5xl sm:text-6xl lg:text-[4.6rem]">
+                {copy.heroTitle}
+                <span className="mt-2 block">{copy.heroAccent}</span>
               </h1>
             ) : (
               <>
                 <SplitText
-                  text="Handwerk und Gestaltung."
+                  key={`${locale}-title`}
+                  text={copy.heroTitle}
                   tag="h1"
                   effect="rise"
                   splitType="words"
                   textAlign="left"
                   color="#ffffff"
-                  className="w-full text-left text-[2.15rem] font-semibold leading-[0.96] tracking-tight text-white min-[400px]:text-5xl sm:text-6xl lg:text-7xl"
+                  className="hero-title w-full text-left text-[2.2rem] font-semibold text-white min-[400px]:text-5xl sm:text-6xl lg:text-[4.6rem]"
                 />
                 <ShinyText
-                  text="Aus Berlin."
-                  className="mt-2 block w-full text-left text-[2.15rem] font-semibold leading-[0.96] tracking-tight min-[400px]:text-5xl sm:text-6xl lg:text-7xl"
+                  text={copy.heroAccent}
+                  className="hero-title mt-2 block w-full text-left text-[2.2rem] font-semibold min-[400px]:text-5xl sm:text-6xl lg:text-[4.6rem]"
                   color="#f7f1e8"
                   shineColor="#e0a045"
                   speed={3}
                 />
               </>
             )}
-            <div className="mt-6 max-w-xl text-left text-lg text-zinc-200">
+            <div className="mt-6 max-w-xl text-left text-[1.05rem] leading-relaxed text-zinc-200 sm:text-lg">
               {reduced ? (
-                <p>Lasergravur, Eventdekoration, Foto & Film und digitale Lösungen für Ihr Projekt.</p>
+                <p>{copy.heroLead}</p>
               ) : (
                 <BlurText
-                  text="Lasergravur, Eventdekoration, Foto & Film und digitale Lösungen für Ihr Projekt."
+                  key={`${locale}-lead`}
+                  text={copy.heroLead}
                   animateBy="words"
                   effect="blur"
                   trigger="load"
@@ -112,52 +142,56 @@ export default function Home() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <ClickSpark sparkColor={['#e0a045', '#fff6e8']} shape="star" className="w-full sm:w-auto">
                 <Magnet magnetStrength={0.25} maxOffset={10} wrapperClassName="w-full sm:w-auto">
-                  <a
-                    href="#leistungen"
-                    className="inline-flex min-h-12 w-full items-center justify-center whitespace-nowrap rounded-full bg-white px-6 text-sm font-semibold text-black sm:w-auto"
-                  >
-                    Leistungen entdecken
+                  <a href={homePath(locale, '#leistungen')} className="btn-gold w-full sm:w-auto">
+                    {copy.heroPrimary}
                   </a>
                 </Magnet>
               </ClickSpark>
               <a
-                href="#kontakt"
+                href={homePath(locale, '#kontakt')}
                 data-enquiry="all"
                 onClick={event => openEnquiry(event, 'all', '')}
-                className="inline-flex min-h-12 w-full items-center justify-center whitespace-nowrap rounded-full border border-white/30 px-6 text-sm font-semibold text-white sm:w-auto"
+                className="btn-ghost w-full sm:w-auto"
               >
-                Projekt besprechen
+                {copy.heroSecondary}
               </a>
             </div>
+            <div className="relative mt-8 h-52 overflow-hidden rounded-[1.4rem] border border-[#e0a045]/25 lg:hidden">
+              <img
+                src="/assets/jl-hero-products.webp"
+                alt={copy.heroProductsAlt}
+                className="h-full w-full object-cover"
+              />
+            </div>
           </div>
-          <div className="relative hidden h-[540px] lg:block">
+          <div className="relative hidden h-[560px] lg:block">
             <img
               src="/assets/jl-workshop-engraving.webp"
-              alt="Lasergravurmaschine bei der Arbeit"
-              className="absolute right-6 top-4 h-64 w-[78%] -rotate-6 rounded-3xl object-cover shadow-2xl shadow-black/50"
+              alt={copy.heroWorkshopAlt}
+              className="hero-stack-card right-2 top-2 h-[15.5rem] w-[78%] -rotate-3"
             />
             <img
               src="/assets/jl-hero-products.webp"
-              alt="Personalisierte Produkte von JL Solutions"
-              className="absolute left-0 top-40 h-60 w-[72%] rotate-3 rounded-3xl object-cover shadow-2xl shadow-black/50"
+              alt={copy.heroProductsAlt}
+              className="hero-stack-card left-0 top-[11.5rem] h-[14.5rem] w-[70%] rotate-2"
             />
             <img
               src="/assets/jl-smart-qr-showcase.webp"
-              alt="Restauranttisch mit QR-Menü"
-              className="absolute bottom-2 right-2 h-56 w-[64%] rotate-2 rounded-3xl object-cover shadow-2xl shadow-black/60"
+              alt={copy.heroQrAlt}
+              className="hero-stack-card bottom-1 right-0 h-[13.75rem] w-[62%] rotate-1"
             />
           </div>
         </div>
       </section>
 
-      <section aria-label="Leistungen im Überblick" className="border-y border-white/10 py-6">
+      <section aria-label={copy.servicesEyebrow} className="border-y border-white/10 py-6">
         {reduced ? (
           <p className="px-5 text-center text-2xl font-semibold tracking-tight sm:text-4xl">
-            Laser & Cut · Events & Decor · Photo & Film · Smart QR · Growth AI
+            {copy.marqueeStatic}
           </p>
         ) : (
           <ScrollVelocity
-            texts={['Laser & Cut · Events & Decor · Photo & Film · ', 'Smart QR · Growth AI · Berlin · ']}
+            texts={copy.marquee}
             velocity={40}
             numCopies={6}
             className="text-zinc-100"
@@ -165,84 +199,96 @@ export default function Home() {
         )}
       </section>
 
-      <section id="leistungen" className="mx-auto max-w-6xl px-5 py-20">
+      <section id="leistungen" className="mx-auto max-w-6xl px-5 py-20 sm:py-24">
         <FadeContent>
-          <p className="text-xs tracking-[0.2em] text-zinc-400">LEISTUNGEN</p>
+          <p className="text-xs tracking-[0.22em] text-zinc-400">{copy.servicesEyebrow}</p>
           <GoldHeading
-            text="Vier Geschäftsbereiche. Ein Partner in Berlin."
+            text={copy.servicesTitle}
             className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl"
           />
-          <p className="mt-4 max-w-xl text-zinc-300">Persönlich abgestimmt – von der ersten Idee bis zum fertigen Ergebnis.</p>
+          <p className="mt-4 max-w-xl text-zinc-300">{copy.servicesLead}</p>
         </FadeContent>
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-          {services.map(service => (
-            <SpotlightCard key={service.key} className="overflow-hidden rounded-3xl">
-              <img
-                src={service.image}
-                alt={service.alt}
-                className={
-                  service.key === 'gravur'
-                    ? 'aspect-[16/9] w-full object-cover md:aspect-auto md:h-52'
-                    : service.key === 'events'
-                      ? 'aspect-[4/3] w-full object-cover md:aspect-auto md:h-64'
-                      : 'h-52 w-full object-cover'
-                }
-                style={'imagePosition' in service ? { objectPosition: service.imagePosition } : undefined}
-              />
-              <div className="p-6">
-                <p className="text-xs tracking-[0.16em] text-zinc-400">{service.num} / 04</p>
-                <h3 className="mt-2 text-2xl font-semibold">
-                  <GoldText text={service.title} />
-                </h3>
-                <p className="mt-1 text-sm text-[#e0a045]">{service.line}</p>
-                <p className="mt-3 text-zinc-300">{service.body}</p>
-              </div>
-            </SpotlightCard>
-          ))}
-        </div>
+        <FadeContent className="mt-10 grid gap-5 md:grid-cols-2" stagger={0.08} duration={0.7} blur={8}>
+          {services.map(service => {
+            const text = copy.services[service.key]
+            return (
+              <SpotlightCard
+                key={service.key}
+                className="service-card overflow-hidden rounded-3xl"
+                spotlightColor="#e0a045"
+                intensity={0.18}
+                borderGlow={0.72}
+              >
+                <div className="overflow-hidden">
+                  <img
+                    src={service.image}
+                    alt={text.alt}
+                    className="aspect-[16/10] w-full object-cover"
+                    style={'imagePosition' in service ? { objectPosition: service.imagePosition } : undefined}
+                  />
+                </div>
+                <div className="p-6 sm:p-7">
+                  <p className="text-xs tracking-[0.16em] text-zinc-400">{service.num} / 04</p>
+                  <h3 className="mt-2 text-2xl font-semibold">
+                    <GoldText text={text.title} />
+                  </h3>
+                  <p className="mt-1 text-sm text-[#e0a045]">{text.line}</p>
+                  <p className="mt-3 text-zinc-300">{text.body}</p>
+                </div>
+              </SpotlightCard>
+            )
+          })}
+        </FadeContent>
       </section>
 
-      <section id="laser-cut" className="mx-auto max-w-6xl px-5 py-16">
+      <div className="section-rule" />
+
+      <section id="laser-cut" className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
         <FadeContent>
-          <p className="text-xs tracking-[0.2em] text-zinc-400">LASER &amp; CUT</p>
+          <p className="text-xs tracking-[0.22em] text-zinc-400">{copy.laserEyebrow}</p>
           <GoldHeading
-            text="Echte Laserarbeiten aus der Werkstatt."
+            text={copy.laserTitle}
             className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl"
           />
-          <p className="mt-4 max-w-xl text-zinc-300">
-            Gravuren, Zuschnitte und personalisierte Stücke: Schiefer, Holz und laufende Laserarbeit.
-          </p>
+          <p className="mt-4 max-w-xl text-zinc-300">{copy.laserLead}</p>
         </FadeContent>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {laserPhotos.map(item => (
-            <figure key={item.image} className="overflow-hidden rounded-3xl bg-[#111]">
-              <img
-                src={item.image}
-                alt={item.alt}
-                className="aspect-[3/4] w-full object-cover"
-                style={{ objectPosition: item.position }}
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption className="px-4 py-3 text-sm text-zinc-300">{item.text}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {laserVideos.map(item => (
-            <figure key={item.video} className="overflow-hidden rounded-3xl bg-[#111]">
-              {reduced ? (
+        <FadeContent className="mt-8 grid gap-4 md:grid-cols-3" stagger={0.07} duration={0.65} blur={6}>
+          {laserPhotos.map((item, index) => (
+            <figure key={item.image} className="gallery-card">
+              <button
+                type="button"
+                className="block w-full text-left"
+                onClick={() => setLightbox({ items: laserItems, index })}
+              >
                 <img
-                  src={item.poster}
+                  src={item.image}
                   alt={item.alt}
                   className="aspect-[3/4] w-full object-cover"
                   style={{ objectPosition: item.position }}
                   loading="lazy"
                   decoding="async"
                 />
+              </button>
+              <figcaption className="gallery-caption">{copy.laserCaptions[item.text] || item.text}</figcaption>
+            </figure>
+          ))}
+        </FadeContent>
+        <FadeContent className="mt-4 grid gap-4 sm:grid-cols-2" stagger={0.08} duration={0.65} blur={6}>
+          {laserVideos.map((item, index) => (
+            <figure key={item.video} className="gallery-card relative">
+              <span className="video-badge">{copy.videoBadge}</span>
+              {reduced ? (
+                <img
+                  src={item.poster}
+                  alt={item.alt}
+                  className="aspect-[4/5] w-full object-cover"
+                  style={{ objectPosition: item.position }}
+                  loading="lazy"
+                  decoding="async"
+                />
               ) : (
                 <video
-                  className="aspect-[3/4] w-full object-cover"
+                  className="aspect-[4/5] w-full object-cover"
                   style={{ objectPosition: item.position }}
                   autoPlay
                   muted
@@ -255,178 +301,225 @@ export default function Home() {
                   <source src={item.video} type="video/mp4" />
                 </video>
               )}
-              <figcaption className="px-4 py-3 text-sm text-zinc-300">{item.text}</figcaption>
+              <figcaption className="gallery-caption">
+                <span>{copy.laserCaptions[item.text] || item.text}</span>
+                <button
+                  type="button"
+                  className="text-xs tracking-[0.12em] text-[#e0a045]"
+                  onClick={() => setLightbox({ items: laserItems, index: laserPhotos.length + index })}
+                >
+                  {copy.videoBadge}
+                </button>
+              </figcaption>
             </figure>
           ))}
-        </div>
+        </FadeContent>
       </section>
 
-      <section id="photo-film" className="mx-auto max-w-6xl px-5 py-16">
+      <div className="section-rule" />
+
+      <section id="photo-film" className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
         <FadeContent>
-          <p className="text-xs tracking-[0.2em] text-zinc-400">PHOTO &amp; FILM</p>
+          <p className="text-xs tracking-[0.22em] text-zinc-400">{copy.photoEyebrow}</p>
           <GoldHeading
-            text="Gastronomie-Fotografie aus Berlin."
+            text={copy.photoTitle}
             className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl"
           />
-          <p className="mt-4 max-w-xl text-zinc-300">
-            Echte Aufnahmen aus Berliner Restaurants und Cafés: Gerichte, Drinks und Ambiente.
-          </p>
+          <p className="mt-4 max-w-xl text-zinc-300">{copy.photoLead}</p>
         </FadeContent>
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
+        <FadeContent className="mt-8 grid gap-4 md:grid-cols-2" stagger={0.08} duration={0.65} blur={6}>
           {photoFilmGallery.filter(item => 'wide' in item && item.wide).map(item => (
-            <figure key={item.image} className="overflow-hidden rounded-3xl bg-[#111]">
-              <img
-                src={item.image}
-                alt={item.alt}
-                className="aspect-[3/2] w-full object-cover"
-                style={{ objectPosition: item.position }}
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption className="px-4 py-3 text-sm text-zinc-300">{item.text}</figcaption>
+            <figure key={item.image} className="gallery-card">
+              <button
+                type="button"
+                className="block w-full"
+                onClick={() => setLightbox({ items: photoItems, index: photoItems.findIndex(entry => entry.src === item.image) })}
+              >
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  className="aspect-[3/2] w-full object-cover"
+                  style={{ objectPosition: item.position }}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <figcaption className="gallery-caption">{item.text}</figcaption>
             </figure>
           ))}
-        </div>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        </FadeContent>
+        <FadeContent className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" stagger={0.05} duration={0.6} blur={6}>
           {photoFilmGallery.filter(item => !('wide' in item && item.wide)).map(item => (
-            <figure key={item.image} className="overflow-hidden rounded-3xl bg-[#111]">
-              <img
-                src={item.image}
-                alt={item.alt}
-                className="aspect-[3/4] w-full object-cover"
-                style={{ objectPosition: item.position }}
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption className="px-4 py-3 text-sm text-zinc-300">{item.text}</figcaption>
+            <figure key={item.image} className="gallery-card">
+              <button
+                type="button"
+                className="block w-full"
+                onClick={() => setLightbox({ items: photoItems, index: photoItems.findIndex(entry => entry.src === item.image) })}
+              >
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  className="aspect-[4/5] w-full object-cover"
+                  style={{ objectPosition: item.position }}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <figcaption className="gallery-caption">{item.text}</figcaption>
             </figure>
           ))}
-        </div>
+        </FadeContent>
       </section>
 
-      <section id="digital" className="mx-auto max-w-6xl px-5 py-16">
+      <div className="section-rule" />
+
+      <section id="digital" className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
         <FadeContent>
-          <p className="text-xs tracking-[0.2em] text-zinc-400">SMART QR · GROWTH AI</p>
+          <p className="text-xs tracking-[0.22em] text-zinc-400">{copy.digitalEyebrow}</p>
           <GoldHeading
-            text="Das echte Growth-AI-Dashboard."
+            text={copy.digitalTitle}
             className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl"
           />
-          <p className="mt-4 max-w-xl text-zinc-300">
-            Die Übersicht für Restaurant Muster: Nachrichten, Kalender und Ergebnisse an einem Ort. Daneben der Smart-QR-Aufsteller.
-          </p>
+          <p className="mt-4 max-w-2xl text-zinc-300">{copy.digitalLead}</p>
         </FadeContent>
-        <div className="mt-8 grid items-stretch gap-4 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,0.7fr)]">
-          <figure className="overflow-hidden rounded-3xl border border-[#e0a045]/35 bg-[#0b0b0d] p-2 sm:p-3">
+        <div className="product-showcase mt-8 grid items-stretch gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,0.72fr)]">
+          <figure className="browser-frame">
+            <div className="browser-bar">
+              <span className="browser-dots" aria-hidden="true"><span /><span /><span /></span>
+              <span className="browser-label">{copy.digitalFrameLabel}</span>
+            </div>
             <img
               src="/assets/growth-ai-dashboard.webp"
-              alt="Growth-AI-Dashboard mit Übersicht, Nachrichten und Kalender für Restaurant Muster"
-              className="h-auto w-full rounded-2xl object-contain"
-              width={1920}
+              alt={copy.digitalDashboardAlt}
+              className="h-auto w-full object-contain"
+              width={1905}
               height={1072}
               loading="lazy"
               decoding="async"
             />
-            <figcaption className="px-2 py-3 text-sm text-zinc-300">Growth AI · Übersicht</figcaption>
+            <figcaption className="gallery-caption">{copy.digitalDashboardCaption}</figcaption>
           </figure>
-          <figure className="overflow-hidden rounded-3xl bg-[#111]">
+          <figure className="stand-frame flex flex-col">
             <img
               src="/assets/jl-smart-qr-showcase.webp"
-              alt="Hölzerner Smart-QR-Aufsteller mit QR-Code auf einem Restauranttisch"
-              className="aspect-[4/5] h-full w-full object-cover lg:aspect-auto"
+              alt={copy.digitalQrAlt}
+              className="min-h-[280px] w-full flex-1 object-cover lg:min-h-0"
               loading="lazy"
               decoding="async"
             />
-            <figcaption className="px-4 py-3 text-sm text-zinc-300">Smart QR</figcaption>
+            <figcaption className="gallery-caption">{copy.digitalQrCaption}</figcaption>
           </figure>
         </div>
       </section>
 
-      <section id="galerie" className="py-8">
+      <section id="galerie" className="py-8 sm:py-12">
         <div className="mx-auto max-w-6xl px-5">
-          <p className="text-xs tracking-[0.2em] text-zinc-400">ARBEITEN</p>
-          <GoldHeading text="Ausgewählte Arbeiten." className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl" />
+          <p className="text-xs tracking-[0.22em] text-zinc-400">{copy.galleryEyebrow}</p>
+          <GoldHeading text={copy.galleryTitle} className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl" />
         </div>
         {reduced ? (
           <div className="mt-8 flex gap-4 overflow-x-auto px-5 pb-4 snap-x snap-mandatory">
             {gallery.map(item => (
               <figure key={item.image} className="w-[78vw] max-w-sm shrink-0 snap-center">
                 <img src={item.image} alt={item.alt} className="h-72 w-full rounded-3xl object-cover" />
-                <figcaption className="mt-2 text-sm text-zinc-300">{item.text}</figcaption>
+                <figcaption className="mt-2 text-sm text-zinc-300">{copy.galleryCaptions[item.text] || item.text}</figcaption>
               </figure>
             ))}
           </div>
         ) : (
           <div className="mt-4 h-[70vh] min-h-[420px]">
-            <CircularGallery items={gallery} bend={2} textColor="#ffffff" showTitles />
+            <CircularGallery
+              items={gallery.map(item => ({ ...item, text: copy.galleryCaptions[item.text] || item.text }))}
+              bend={2}
+              textColor="#ffffff"
+              showTitles
+            />
           </div>
         )}
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-16" aria-label="Materialien">
-        <GoldHeading text="Echte Laserarbeiten." className="text-3xl font-semibold tracking-tight sm:text-5xl" />
+      <section className="mx-auto max-w-6xl px-5 py-16" aria-label={copy.materialsTitle}>
+        <GoldHeading text={copy.materialsTitle} className="text-3xl font-semibold tracking-tight sm:text-5xl" />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {materials.map(material => (
-            <SpotlightCard key={material.title} className="overflow-hidden rounded-3xl">
-              <img src={material.image} alt={material.alt} className="h-36 w-full object-cover" />
-              <div className="p-4">
-                <h3 className="font-semibold">{material.title}</h3>
-                <p className="mt-1 text-sm text-zinc-400">{material.line}</p>
-              </div>
-            </SpotlightCard>
-          ))}
+          {materials.map(material => {
+            const text = copy.materials[material.title]
+            return (
+              <SpotlightCard key={material.title} className="service-card overflow-hidden rounded-3xl" spotlightColor="#e0a045">
+                <div className="overflow-hidden">
+                  <img src={material.image} alt={text?.alt || material.alt} className="h-36 w-full object-cover" />
+                </div>
+                <div className="p-4">
+                  <h3 className="font-semibold">{text?.title || material.title}</h3>
+                  <p className="mt-1 text-sm text-zinc-400">{text?.line || material.line}</p>
+                </div>
+              </SpotlightCard>
+            )
+          })}
         </div>
       </section>
 
-      <section id="ablauf" className="mx-auto max-w-3xl px-5 py-16">
-        <p className="text-xs tracking-[0.2em] text-zinc-400">JL SOLUTIONS · BERLIN</p>
-        <GoldHeading text="Eine Idee reicht für den Anfang." className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl" />
-        <div className="mt-8">
+      <div className="section-rule" />
+
+      <section id="ablauf" className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+        <p className="text-xs tracking-[0.22em] text-zinc-400">{copy.processEyebrow}</p>
+        <GoldHeading text={copy.processTitle} className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl" />
+        <ol className="process-grid mt-10">
+          {processSteps.map((step, index) => (
+            <li key={step.title} className="process-card">
+              <span className="process-num">{String(index + 1).padStart(2, '0')}</span>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="process-stepper mt-8">
           <Stepper
             width="100%"
             theme="dark"
             accentColor="#e0a045"
-            backButtonText="Zurück"
-            nextButtonText="Weiter"
-            completeButtonText="Gespräch buchen"
+            backButtonText={copy.processBack}
+            nextButtonText={copy.processNext}
+            completeButtonText={copy.processComplete}
             step={processStep}
             onStepChange={setProcessStep}
             nextButtonProps={{
               onClick: event => {
-                if (processStep !== steps.length) return
+                if (processStep !== processSteps.length) return
                 event.preventDefault()
                 if (document.getElementById('jl-contact-chat')) {
                   document.dispatchEvent(
-                    new CustomEvent('jl:enquiry', { detail: { service: 'all', note: consultNote } })
+                    new CustomEvent('jl:enquiry', { detail: { service: 'all', note: copy.consultNote } })
                   )
                 } else {
-                  window.location.href = `mailto:jonyngo@jlsolutions.info?subject=${encodeURIComponent(consultSubject)}&body=${encodeURIComponent(consultNote)}`
+                  window.location.href = `mailto:jonyngo@jlsolutions.info?subject=${encodeURIComponent(copy.consultSubject)}&body=${encodeURIComponent(copy.consultNote)}`
                 }
               }
             }}
           >
-            {steps.map(step => (
+            {processSteps.map((step, index) => (
               <Step key={step.title}>
+                <p className="process-step-kicker">{String(index + 1).padStart(2, '0')}</p>
                 <h3 className="text-2xl font-semibold">{step.title}</h3>
                 <p className="mt-2 text-zinc-300">{step.body}</p>
               </Step>
             ))}
           </Stepper>
           <a
-            href={`mailto:jonyngo@jlsolutions.info?subject=${encodeURIComponent(consultSubject)}&body=${encodeURIComponent(consultNote)}`}
+            href={`mailto:jonyngo@jlsolutions.info?subject=${encodeURIComponent(copy.consultSubject)}&body=${encodeURIComponent(copy.consultNote)}`}
             data-enquiry="all"
-            data-offer-note={consultNote}
-            onClick={event => openEnquiry(event, 'all', consultNote)}
-            className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#e0a045] px-5 text-center text-sm font-semibold text-[#1a1208]"
+            data-offer-note={copy.consultNote}
+            onClick={event => openEnquiry(event, 'all', copy.consultNote)}
+            className="btn-gold mt-5 w-full"
           >
-            Kostenloses Erstgespräch buchen
+            {copy.processBook}
           </a>
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-5 py-8">
-        <GoldHeading text="Ihr Einstieg, kurz erklärt." className="text-3xl font-semibold tracking-tight" />
+      <section className="mx-auto max-w-6xl px-5 py-8">
+        <GoldHeading text={copy.faqTitle} className="text-3xl font-semibold tracking-tight" />
         <div className="mt-6 divide-y divide-white/10 border-y border-white/10">
-          {faqs.map(item => (
+          {copy.faqs.map(item => (
             <details key={item.q} className="py-4">
               <summary className="cursor-pointer text-lg font-medium">{item.q}</summary>
               <p className="mt-2 text-zinc-300">{item.a}</p>
@@ -435,34 +528,52 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="kontakt" className="mx-auto grid max-w-6xl gap-8 px-5 py-16 md:grid-cols-2">
+      <section id="kontakt" className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-16 sm:py-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
         <div>
-          <p className="text-xs tracking-[0.2em] text-zinc-400">KONTAKT</p>
-          <GoldHeading text="Lassen Sie uns Ihr Vorhaben besprechen." className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl" />
-          <p className="mt-4 text-zinc-300">Erzählen Sie uns kurz, was Sie brauchen. Im Chat geben Sie Name und E-Mail an; wir antworten persönlich.</p>
-          <p className="mt-4 text-sm text-zinc-400">{quoteNote}</p>
-          <p className="mt-2 text-sm text-zinc-400">{vatNote}</p>
-          <a
-            href="mailto:jonyngo@jlsolutions.info"
-            data-enquiry="all"
-            onClick={event => openEnquiry(event, 'all', '')}
-            className="mt-6 inline-flex min-h-12 items-center rounded-full bg-white px-6 text-sm font-semibold text-black"
-          >
-            Persönlich beraten lassen
-          </a>
+          <p className="text-xs tracking-[0.22em] text-zinc-400">{copy.contactEyebrow}</p>
+          <GoldHeading text={copy.contactTitle} className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl" />
+          <p className="mt-4 max-w-xl text-zinc-300">{copy.contactLead}</p>
+          <p className="mt-4 text-sm text-zinc-400">{locale === 'de' ? <>{quoteNote}</> : copy.quoteNote}</p>
+          <p className="mt-2 text-sm text-zinc-400">{locale === 'de' ? <>{vatNote}</> : copy.vatNote}</p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a
+              href="mailto:jonyngo@jlsolutions.info"
+              data-enquiry="all"
+              onClick={event => openEnquiry(event, 'all', '')}
+              className="btn-gold"
+            >
+              {copy.contactCta}
+            </a>
+            <a href="tel:+4915233953121" className="btn-ghost">
+              +49 152 33953121
+            </a>
+          </div>
         </div>
-        <SpotlightCard className="rounded-3xl p-6">
-          <h3 className="text-2xl font-semibold">JL Solutions</h3>
-          <p className="mt-4 text-sm text-zinc-400">STANDORT</p>
-          <p>Dong Xuan Center<br />Herzbergstraße 128<br />Halle 1, Raum 113<br />10365 Berlin</p>
-          <p className="mt-4 text-sm text-zinc-400">GESCHÄFTSFÜHRER</p>
-          <p>Jony Ngo</p>
-          <p className="mt-4 text-sm text-zinc-400">TELEFON / WHATSAPP</p>
-          <p><a href="tel:+4915233953121">+49 152 33953121</a></p>
-          <p className="mt-4 text-sm text-zinc-400">E-MAIL</p>
-          <p><a href="mailto:jonyngo@jlsolutions.info">jonyngo@jlsolutions.info</a></p>
+        <SpotlightCard className="contact-card rounded-3xl p-6 sm:p-8" spotlightColor="#e0a045" borderGlow={0.7}>
+          <h3 className="text-2xl font-semibold tracking-tight">JL Solutions · Berlin</h3>
+          <p className="mt-5 text-sm tracking-[0.14em] text-[#e0a045]">{copy.locationLabel}</p>
+          <p className="mt-1 leading-relaxed">Dong Xuan Center<br />Herzbergstraße 128<br />Halle 1, Raum 113<br />10365 Berlin</p>
+          <p className="mt-5 text-sm tracking-[0.14em] text-[#e0a045]">{copy.ownerLabel}</p>
+          <p className="mt-1">Jony Ngo</p>
+          <p className="mt-5 text-sm tracking-[0.14em] text-[#e0a045]">{copy.phoneLabel}</p>
+          <p className="mt-1"><a href="tel:+4915233953121">+49 152 33953121</a></p>
+          <p className="mt-5 text-sm tracking-[0.14em] text-[#e0a045]">{copy.emailLabel}</p>
+          <p className="mt-1"><a href="mailto:jonyngo@jlsolutions.info">jonyngo@jlsolutions.info</a></p>
+          <p className="mt-5 text-sm tracking-[0.14em] text-[#e0a045]">{copy.instagramLabel}</p>
+          <p className="mt-1">
+            <a href="https://www.instagram.com/jl_solutions.de/" rel="noreferrer" target="_blank">@jl_solutions.de</a>
+          </p>
         </SpotlightCard>
       </section>
+      <MediaLightbox
+        items={lightbox?.items ?? null}
+        index={lightbox?.index ?? 0}
+        closeLabel={copy.lightboxClose}
+        prevLabel={copy.lightboxPrev}
+        nextLabel={copy.lightboxNext}
+        onClose={() => setLightbox(null)}
+        onIndexChange={next => setLightbox(current => current ? { ...current, index: next } : current)}
+      />
     </main>
   )
 }

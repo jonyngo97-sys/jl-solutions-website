@@ -23,8 +23,8 @@ export const services = [
     key: 'photo-film',
     num: '03',
     title: 'Photo & Film',
-    line: 'Fotografie · Videografie · Content',
-    body: 'Fotografie, Videografie und visuelle Inhalte für Menschen, Marken und Veranstaltungen.',
+    line: 'Gastronomie · Gerichte · Ambiente',
+    body: 'Fotografie und Film für Restaurants und Cafés: Gerichte, Drinks und Raumstimmung.',
     image: '/assets/photo-vue-bistro-dark-hero.webp',
     alt: 'Dunkles Food-Foto eines angerichteten Tellers im Vue Bistro',
     imagePosition: 'center 48%'
