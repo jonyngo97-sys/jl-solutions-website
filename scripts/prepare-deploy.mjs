@@ -55,7 +55,11 @@ for (const [folder, lang] of localizedHomes) {
 
 await access('dist/index.html');
 await access('dist/chat.js');
-await access('dist/assets/jl-workshop-engraving.webp');
+await access('dist/assets/laser-sushi-house-slate.webp');
+await access('dist/assets/laser-family-reindeer-wide.webp');
+await assertMissing('dist/assets/jl-hero-products.webp');
+await assertMissing('dist/assets/jl-workshop-engraving.webp');
+await assertMissing('dist/assets/material-wood.webp');
 await access('dist/assets/photo-vue-bistro-dark-hero.webp');
 await access('dist/assets/photo-phodo-dark-hero.webp');
 await access('dist/assets/laser-sushi-house-slate.webp');

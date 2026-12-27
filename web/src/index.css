@@ -63,6 +63,10 @@ section[id] { scroll-margin-top: 7.25rem; }
   border: 1px solid rgba(224, 160, 69, 0.28);
   box-shadow: 0 28px 50px -24px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 246, 232, 0.04);
 }
+.hero-mobile-stack picture,
+#start .lg\:block picture {
+  display: contents;
+}
 
 .service-card {
   padding: 0 !important;

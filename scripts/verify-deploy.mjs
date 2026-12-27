@@ -38,7 +38,11 @@ async function verify() {
   }
   const retired = await load('assets/jl-smart-qr-showcase.webp');
   if (retired.ok) return false;
-  for (const image of ['jl-workshop-engraving.webp', 'jl-hero-products.webp', 'growth-ai-dashboard.webp', 'smartqr-guest-mobile-hero.webp', 'smartqr-admin-qr.webp', 'jl-icon.png']) {
+  for (const retiredImage of ['jl-workshop-engraving.webp', 'jl-hero-products.webp', 'material-wood.webp', 'stock-berlin.jpg']) {
+    const retiredAsset = await load(`assets/${retiredImage}`);
+    if (retiredAsset.ok) return false;
+  }
+  for (const image of ['laser-sushi-house-slate.webp', 'laser-family-reindeer-wide.webp', 'growth-ai-dashboard.webp', 'smartqr-guest-mobile-hero.webp', 'smartqr-admin-qr.webp', 'jl-icon.png']) {
     const asset = await load(`assets/${image}`);
     if (!asset.ok) return false;
     const bytes = new Uint8Array(await asset.arrayBuffer());

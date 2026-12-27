@@ -75,10 +75,10 @@ export default function Home() {
 
   return (
     <main>
-      <section id="start" className="relative flex min-h-[100svh] items-end overflow-hidden px-5 pb-12 pt-24 lg:min-h-[86svh] lg:items-center lg:pb-10 lg:pt-24 sm:px-10">
+      <section id="start" className="relative flex min-h-[100svh] items-end overflow-hidden px-5 pb-12 pt-32 lg:min-h-[86svh] lg:items-center lg:pb-10 lg:pt-24 sm:px-10">
         {reduced ? (
           <img
-            src="/assets/jl-workshop-engraving.webp"
+            src="/assets/laser-family-reindeer-wide.webp"
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
           />
@@ -155,30 +155,88 @@ export default function Home() {
                 {copy.heroSecondary}
               </a>
             </div>
-            <div className="relative mt-8 h-52 overflow-hidden rounded-[1.4rem] border border-[#e0a045]/25 lg:hidden">
-              <img
-                src="/assets/jl-hero-products.webp"
-                alt={copy.heroProductsAlt}
-                className="h-full w-full object-cover"
-              />
+            <div className="hero-mobile-stack relative mt-8 h-52 lg:hidden" aria-label={copy.heroProductsAlt}>
+              <picture>
+                <source type="image/avif" srcSet="/assets/laser-sushi-house-slate-960.avif 960w, /assets/laser-sushi-house-slate.avif 1200w" sizes="58vw" />
+                <img
+                  src="/assets/laser-sushi-house-slate.webp"
+                  srcSet="/assets/laser-sushi-house-slate-960.webp 960w, /assets/laser-sushi-house-slate.webp 1200w"
+                  sizes="58vw"
+                  alt={copy.heroProductsAlt}
+                  className="hero-stack-card left-0 top-3 h-[11.4rem] w-[58%] -rotate-2"
+                  width={1200}
+                  height={1600}
+                  decoding="async"
+                />
+              </picture>
+              <picture>
+                <source type="image/avif" srcSet="/assets/laser-family-reindeer-wide-960.avif 960w, /assets/laser-family-reindeer-wide.avif 1600w" sizes="52vw" />
+                <img
+                  src="/assets/laser-family-reindeer-wide.webp"
+                  srcSet="/assets/laser-family-reindeer-wide-960.webp 960w, /assets/laser-family-reindeer-wide.webp 1600w"
+                  sizes="52vw"
+                  alt={copy.heroWorkshopAlt}
+                  className="hero-stack-card right-0 top-0 h-[7.4rem] w-[52%] rotate-2"
+                  width={1600}
+                  height={900}
+                  decoding="async"
+                />
+              </picture>
+              <picture>
+                <source type="image/avif" srcSet="/assets/smartqr-guest-desktop-960.avif 960w, /assets/smartqr-guest-desktop.avif 1905w" sizes="48vw" />
+                <img
+                  src="/assets/smartqr-guest-desktop.webp"
+                  srcSet="/assets/smartqr-guest-desktop-960.webp 960w, /assets/smartqr-guest-desktop.webp 1905w"
+                  sizes="48vw"
+                  alt={copy.heroQrAlt}
+                  className="hero-stack-card bottom-0 right-1 h-[6.6rem] w-[48%] -rotate-1 object-cover object-top"
+                  width={1905}
+                  height={1072}
+                  decoding="async"
+                />
+              </picture>
             </div>
           </div>
           <div className="relative hidden h-[560px] lg:block">
-            <img
-              src="/assets/jl-workshop-engraving.webp"
-              alt={copy.heroWorkshopAlt}
-              className="hero-stack-card right-2 top-2 h-[15.5rem] w-[78%] -rotate-3"
-            />
-            <img
-              src="/assets/jl-hero-products.webp"
-              alt={copy.heroProductsAlt}
-              className="hero-stack-card left-0 top-[11.5rem] h-[14.5rem] w-[70%] rotate-2"
-            />
-            <img
-              src="/assets/smartqr-guest-desktop.webp"
-              alt={copy.heroQrAlt}
-              className="hero-stack-card bottom-1 right-0 h-[13.75rem] w-[62%] rotate-1 object-cover object-top"
-            />
+            <picture>
+              <source type="image/avif" srcSet="/assets/laser-family-reindeer-wide-960.avif 960w, /assets/laser-family-reindeer-wide.avif 1600w" sizes="420px" />
+              <img
+                src="/assets/laser-family-reindeer-wide.webp"
+                srcSet="/assets/laser-family-reindeer-wide-960.webp 960w, /assets/laser-family-reindeer-wide.webp 1600w"
+                sizes="420px"
+                alt={copy.heroWorkshopAlt}
+                className="hero-stack-card right-2 top-2 h-[15.5rem] w-[78%] -rotate-3"
+                width={1600}
+                height={900}
+                decoding="async"
+              />
+            </picture>
+            <picture>
+              <source type="image/avif" srcSet="/assets/laser-sushi-house-slate-960.avif 960w, /assets/laser-sushi-house-slate.avif 1200w" sizes="380px" />
+              <img
+                src="/assets/laser-sushi-house-slate.webp"
+                srcSet="/assets/laser-sushi-house-slate-960.webp 960w, /assets/laser-sushi-house-slate.webp 1200w"
+                sizes="380px"
+                alt={copy.heroProductsAlt}
+                className="hero-stack-card left-0 top-[11.5rem] h-[14.5rem] w-[70%] rotate-2"
+                width={1200}
+                height={1600}
+                decoding="async"
+              />
+            </picture>
+            <picture>
+              <source type="image/avif" srcSet="/assets/smartqr-guest-desktop-960.avif 960w, /assets/smartqr-guest-desktop.avif 1905w" sizes="340px" />
+              <img
+                src="/assets/smartqr-guest-desktop.webp"
+                srcSet="/assets/smartqr-guest-desktop-960.webp 960w, /assets/smartqr-guest-desktop.webp 1905w"
+                sizes="340px"
+                alt={copy.heroQrAlt}
+                className="hero-stack-card bottom-1 right-0 h-[13.75rem] w-[62%] rotate-1 object-cover object-top"
+                width={1905}
+                height={1072}
+                decoding="async"
+              />
+            </picture>
           </div>
         </div>
       </section>
