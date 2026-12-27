@@ -7,6 +7,15 @@ function run(command, args, cwd) {
   if (result.status !== 0) process.exit(result.status || 1);
 }
 
+async function assertMissing(path) {
+  try {
+    await access(path);
+  } catch {
+    return;
+  }
+  throw new Error(`${path} should not be published.`);
+}
+
 run('npm', ['ci'], 'web');
 run('npm', ['run', 'build'], 'web');
 
@@ -44,6 +53,7 @@ await access('dist/assets/smartqr-guest-mobile-hero.avif');
 await access('dist/assets/growth-ai-dashboard.avif');
 await access('dist/assets/smartqr-admin-qr.avif');
 await access('dist/assets/smartqr-guest-desktop.avif');
+await assertMissing('dist/assets/jl-smart-qr-showcase.webp');
 await access('dist/assets/laser-engrave-wrenches.mp4');
 await access('dist/assets/laser-engrave-reindeer.mp4');
 await access('dist/assets/jl-icon.png');
