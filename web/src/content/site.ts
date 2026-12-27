@@ -23,8 +23,8 @@ export const services = [
     key: 'photo-film',
     num: '03',
     title: 'Photo & Film',
-    line: 'Gastronomie · Gerichte · Ambiente',
-    body: 'Fotografie und Film für Restaurants und Cafés: Gerichte, Drinks und Raumstimmung.',
+    line: 'Gastronomie · Hotels · Events',
+    body: 'Fotografie und Video für Restaurants, Hotels, Events und Marken.',
     image: '/assets/photo-vue-bistro-dark-hero.webp',
     alt: 'Dunkles Food-Foto eines angerichteten Tellers im Vue Bistro',
     imagePosition: 'center 48%'
@@ -198,9 +198,9 @@ export const materials = [
 ]
 
 export const steps = [
-  { title: 'Besprechen', body: 'Sie erzählen uns Ihr Vorhaben.' },
-  { title: 'Gestalten', body: 'Wir stimmen die Lösung mit Ihnen ab.' },
-  { title: 'Loslegen', body: 'Sie nutzen Ihr Produkt im Alltag.' }
+  { title: 'Anfragen', body: 'Sie nennen Ort, Termin und was das Shooting zeigen soll.' },
+  { title: 'Planen', body: 'Wir stimmen Ablauf, Licht und Motive mit Ihnen ab.' },
+  { title: 'Umsetzen', body: 'Sie erhalten die fertigen Fotos und Videos.' }
 ]
 
 export const faqs = [

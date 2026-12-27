@@ -2,6 +2,27 @@ import { cp, mkdir, readdir, readFile, writeFile, access } from 'node:fs/promise
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 
+const localizedMeta = {
+  en: {
+    title: 'JL Solutions | Photography & Video Berlin',
+    description: 'Photography and video for restaurants, hotels and events in Berlin.'
+  },
+  vi: {
+    title: 'JL Solutions | Nhiếp ảnh & Video Berlin',
+    description: 'Nhiếp ảnh và video cho nhà hàng, khách sạn và sự kiện tại Berlin.'
+  }
+};
+
+function localizeHome(html, lang) {
+  const meta = localizedMeta[lang];
+  return html
+    .replace('lang="de"', `lang="${lang}"`)
+    .replace(/<title>[^<]*<\/title>/, `<title>${meta.title}</title>`)
+    .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${meta.description}" />`)
+    .replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${meta.title}" />`)
+    .replace(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${meta.description}" />`);
+}
+
 function run(command, args, cwd) {
   const result = spawnSync(command, args, { cwd, stdio: 'inherit' });
   if (result.status !== 0) process.exit(result.status || 1);
@@ -32,7 +53,7 @@ const localizedHomes = [
 ];
 for (const [folder, lang] of localizedHomes) {
   await mkdir(join('dist', folder), { recursive: true });
-  const localized = (await readFile('dist/index.html', 'utf8')).replace('lang="de"', `lang="${lang}"`);
+  const localized = localizeHome(await readFile('dist/index.html', 'utf8'), lang);
   await writeFile(join('dist', folder, 'index.html'), localized);
   await writeFile(`dist/${folder}.html`, localized);
 }
@@ -45,7 +66,7 @@ for (const route of productRoutes) {
   await cp('dist/index.html', join('dist', route, 'index.html'));
 }
 for (const [folder, lang] of localizedHomes) {
-  const localized = (await readFile('dist/index.html', 'utf8')).replace('lang="de"', `lang="${lang}"`);
+  const localized = localizeHome(await readFile('dist/index.html', 'utf8'), lang);
   for (const route of localizedRoutes) {
     await mkdir(join('dist', folder, route), { recursive: true });
     await writeFile(join('dist', folder, `${route}.html`), localized);
@@ -86,9 +107,11 @@ const scripts = (await readdir('dist/assets')).filter(name => name.endsWith('.js
 let bundle = '';
 for (const file of scripts) bundle += await readFile(join('dist/assets', file), 'utf8');
 for (const needle of [
-  'Handwerk und Gestaltung.',
-  'Craft and design.',
-  'Chế tác và thiết kế.',
+  'Fotografie & Video',
+  'Photography & video',
+  'Nhiếp ảnh & video',
+  'Portfolio ansehen',
+  'Shooting anfragen',
   'Kosten und Ablauf klären wir im Angebot.',
   'Growth AI bündelt Nachrichten, Kalender und Ergebnisse an einem Ort.',
   'Kleinunternehmer gemäß § 19 UStG',

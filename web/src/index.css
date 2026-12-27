@@ -67,6 +67,9 @@ section[id] { scroll-margin-top: 7.25rem; }
 #start .lg\:block picture {
   display: contents;
 }
+.more-card img {
+  object-position: center 40%;
+}
 
 .service-card {
   padding: 0 !important;

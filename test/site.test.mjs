@@ -30,7 +30,7 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   assert.equal(combined.includes('€'), false);
   for (const image of [
     'laser-family-reindeer-wide.webp',
-    'smartqr-guest-mobile-story.webp',
+    'smartqr-guest-mobile-hero.webp',
     'laser-sushi-house-slate.webp',
     'laser-linh-ornament.webp',
     'laser-family-reindeer.webp',
@@ -43,11 +43,12 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
     'event-wedding-couple.webp',
     'growth-ai-dashboard.webp',
     'smartqr-guest-mobile-hero.webp',
-    'smartqr-guest-desktop.webp',
-    'smartqr-admin-qr.webp'
+    'smartqr-guest-desktop.webp'
   ]) {
     assert.match(combined, new RegExp(image));
   }
+  await access(new URL('../web/public/assets/smartqr-admin-qr.webp', import.meta.url));
+  await access(new URL('../web/public/assets/smartqr-guest-mobile-story.webp', import.meta.url));
   const laserCard = site.split("key: 'gravur'")[1].split("key: 'events'")[0];
   assert.match(laserCard, /laser-family-reindeer-wide\.webp/);
   assert.equal(laserCard.includes('laser-sushi-house-slate'), false);
@@ -61,25 +62,28 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   assert.equal(photoFilmCard.includes('jl-workshop-engraving'), false);
   assert.equal(photoFilmCard.includes('laser-'), false);
   assert.match(home, /id="laser-cut"/);
-  assert.match(home, /laserPhotos/);
-  assert.match(home, /laserVideos/);
+  assert.match(home, /id="weitere"/);
   assert.match(home, /id="photo-film"/);
   assert.match(home, /photoFilmGallery/);
   assert.equal(home.includes('jl-hero-products'), false);
   assert.equal(home.includes('jl-workshop-engraving'), false);
-  assert.match(home, /laser-sushi-house-slate\.webp/);
+  assert.match(home, /photo-vue-bistro-dark-hero\.webp/);
+  assert.match(home, /event-wedding-couple\.webp/);
   assert.match(home, /hero-mobile-stack/);
+  assert.equal(home.includes('€'), false);
   await assert.rejects(() => access(new URL('../web/public/assets/jl-hero-products.webp', import.meta.url)));
   await assert.rejects(() => access(new URL('../web/public/assets/jl-workshop-engraving.webp', import.meta.url)));
   await assert.rejects(() => access(new URL('../web/public/assets/material-wood.webp', import.meta.url)));
   assert.match(home, /PhotoFilmGallery/);
   assert.match(home, /id="digital"/);
   assert.match(home, /growth-ai-dashboard\.webp/);
-  const photoFilmSection = home.split('id="photo-film"')[1].split('id="digital"')[0];
+  const photoFilmSection = home.split('id="photo-film"')[1].split('id="leistungen"')[0];
   assert.equal(photoFilmSection.includes('laser-'), false);
   assert.equal(photoFilmSection.includes('jl-workshop-engraving'), false);
   assert.equal(photoFilmCard.includes('Menschen, Marken und Veranstaltungen'), false);
-  assert.match(photoFilmCard, /Restaurants und Cafés/);
+  assert.match(await read('web/src/content/copy.ts'), /Was wir produzieren/);
+  assert.match(await read('web/src/content/copy.ts'), /Portfolio ansehen/);
+  assert.match(await read('web/src/content/copy.ts'), /Shooting anfragen/);
   const gallery = await read('web/src/components/PhotoFilmGallery.tsx');
   const css = await read('web/src/index.css');
   const copy = await read('web/src/content/copy.ts');
@@ -102,9 +106,8 @@ test('Digital copy is benefit-driven in German, English and Vietnamese', async (
   assert.match(copy, /Growth AI brings messages, calendar and results together in one place/);
   assert.match(copy, /Growth AI gom tin nhắn, lịch và kết quả marketing tại một nơi/);
   assert.match(copy, /Kosten und Ablauf klären wir im Angebot\./);
-  assert.match(home, /width=\{1905\}/);
   assert.match(home, /smartqr-guest-mobile-hero\.webp/);
-  assert.match(home, /smartqr-admin-qr\.webp/);
+  assert.match(home, /growth-ai-dashboard\.webp/);
   assert.equal(home.includes('jl-smart-qr-showcase'), false);
   assert.equal(home.includes('stock-qr'), false);
   assert.equal(home.includes('/JL0001/menu'), false);
@@ -155,7 +158,7 @@ test('homepage section links keep the English and Vietnamese locale', async () =
   assert.match(css, /min-width:\s*40px/);
   assert.match(css, /min-height:\s*40px/);
   assert.equal(app.includes('home ? link.hash'), false);
-  assert.match(home, /homePath\(locale, '#leistungen'\)/);
+  assert.match(home, /homePath\(locale, '#photo-film'\)/);
   assert.match(home, /homePath\(locale, '#kontakt'\)/);
   assert.equal(home.includes('href="#leistungen"'), false);
   assert.equal(home.includes('href="#kontakt"'), false);
@@ -189,7 +192,6 @@ test('homepage is assembled from the free React Bits components', async () => {
     'BlurText',
     'ScrollVelocity',
     'SpotlightCard',
-    'CircularGallery',
     'ClickSpark',
     'Magnet'
   ]) {

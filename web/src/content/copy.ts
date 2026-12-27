@@ -10,6 +10,8 @@ export type ServiceCopy = {
 export type Copy = {
   nav: { label: string; hash: string }[]
   navAria: string
+  pageTitle: string
+  pageDescription: string
   heroKicker: string
   heroTitle: string
   heroAccent: string
@@ -19,6 +21,14 @@ export type Copy = {
   heroWorkshopAlt: string
   heroProductsAlt: string
   heroQrAlt: string
+  productionsEyebrow: string
+  productionsTitle: string
+  productionsLead: string
+  productions: { title: string; line: string; image: string; alt: string }[]
+  moreEyebrow: string
+  moreTitle: string
+  moreLead: string
+  moreLinks: { href: string; label: string }[]
   marquee: [string, string]
   marqueeStatic: string
   servicesEyebrow: string
@@ -95,29 +105,48 @@ export type Copy = {
 
 const de: Copy = {
   nav: [
+    { label: 'Foto & Film', hash: '#photo-film' },
     { label: 'Leistungen', hash: '#leistungen' },
-    { label: 'Laser & Cut', hash: '#laser-cut' },
-    { label: 'Photo & Film', hash: '#photo-film' },
-    { label: 'Digital', hash: '#digital' },
-    { label: 'Arbeiten', hash: '#galerie' },
     { label: 'Ablauf', hash: '#ablauf' },
-    { label: 'Kontakt', hash: '#kontakt' }
+    { label: 'Kontakt', hash: '#kontakt' },
+    { label: 'Weitere Leistungen', hash: '#weitere' }
   ],
   navAria: 'Hauptnavigation',
+  pageTitle: 'JL Solutions | Fotografie & Video Berlin',
+  pageDescription: 'Fotografie und Video für Gastronomie, Hotels und Events in Berlin.',
   heroKicker: 'JL SOLUTIONS · BERLIN',
-  heroTitle: 'Handwerk und Gestaltung.',
-  heroAccent: 'Aus Berlin.',
-  heroLead: 'Lasergravur, Eventdekoration, Foto & Film und digitale Lösungen für Ihr Projekt.',
-  heroPrimary: 'Leistungen entdecken',
-  heroSecondary: 'Projekt besprechen',
-  heroWorkshopAlt: 'Personalisierte lasergeschnittene Holz-Rentiere auf dem Laserbett',
-  heroProductsAlt: 'Lasergravierter Schiefer-Untersetzer für Sushi House mit Logo und QR-Code',
-  heroQrAlt: 'Smart-QR-Gästeseite von Restaurant Muster auf dem Desktop',
-  marquee: ['Laser & Cut · Events & Decor · Photo & Film · ', 'Smart QR · Growth AI · Berlin · '],
-  marqueeStatic: 'Laser & Cut · Events & Decor · Photo & Film · Smart QR · Growth AI',
+  heroTitle: 'Fotografie & Video',
+  heroAccent: 'für Gastronomie, Hotels und Events in Berlin.',
+  heroLead: 'Food-Fotos, Ambiente, Reels und Eventaufnahmen aus echten Berliner Locations.',
+  heroPrimary: 'Portfolio ansehen',
+  heroSecondary: 'Shooting anfragen',
+  heroWorkshopAlt: 'Brautpaar unter den Steinbögen bei einer Hochzeit',
+  heroProductsAlt: 'Dunkles Food-Foto eines angerichteten Tellers im Vue Bistro',
+  heroQrAlt: 'Warmes Bar-Interieur mit Hockern im Vue Bistro',
+  marquee: ['Foto & Film · Gastronomie · Hotels · Events · ', 'Reels · Food-Fotografie · Berlin · '],
+  marqueeStatic: 'Foto & Film · Gastronomie · Hotels · Events · Reels · Berlin',
+  productionsEyebrow: 'LEISTUNGEN',
+  productionsTitle: 'Was wir produzieren',
+  productionsLead: 'Fotografie und Video für Restaurants, Hotels, Events und Marken in Berlin.',
+  productions: [
+    { title: 'Food-Fotografie', line: 'Gerichte, Drinks und Details für Karte und Social Media.', image: '/assets/photo-vue-bistro-dark-hero.webp', alt: 'Angerichteter Teller auf dunklem Untergrund im Vue Bistro' },
+    { title: 'Interior / Ambiente', line: 'Raum, Licht und Stimmung für Restaurants und Cafés.', image: '/assets/photo-vue-bistro-interior.webp', alt: 'Warmes Bar-Interieur mit Hockern im Vue Bistro' },
+    { title: 'Reels & Kurzvideos', line: 'Kurze Clips für Social Media, aus dem Shooting vor Ort.', image: '/assets/photo-vue-bistro-bar.webp', alt: 'Bunte Cocktails an der Bar im Vue Bistro' },
+    { title: 'Event- und Hochzeitsfotografie', line: 'Feiern, Hochzeiten und besondere Anlässe.', image: '/assets/event-wedding-couple.webp', alt: 'Brautpaar unter den Steinbögen bei einer Hochzeit' },
+    { title: 'Hotel', line: 'Räume, Bars und Aufenthalte, fotografiert vor Ort.', image: '/assets/photo-phodo-ambiance.webp', alt: 'Restaurantambiente mit Laternen und Neon bei Phở Dô' }
+  ],
+  moreEyebrow: 'WEITERE LEISTUNGEN',
+  moreTitle: 'Laser, Events und Digital.',
+  moreLead: 'Neben Foto und Film bleiben Laser & Cut, Events & Decor, Smart QR und Growth AI erreichbar.',
+  moreLinks: [
+    { href: '/gravur', label: 'Laser & Cut' },
+    { href: '/events', label: 'Events & Decor' },
+    { href: '/smart-qr', label: 'Smart QR' },
+    { href: '/growth-ai', label: 'Growth AI' }
+  ],
   servicesEyebrow: 'LEISTUNGEN',
-  servicesTitle: 'Vier Geschäftsbereiche. Ein Partner in Berlin.',
-  servicesLead: 'Persönlich abgestimmt – von der ersten Idee bis zum fertigen Ergebnis.',
+  servicesTitle: 'Was wir produzieren',
+  servicesLead: 'Fotografie und Video für Restaurants, Hotels, Events und Marken in Berlin.',
   services: {
     gravur: {
       title: 'Laser & Cut',
@@ -133,8 +162,8 @@ const de: Copy = {
     },
     'photo-film': {
       title: 'Photo & Film',
-      line: 'Gastronomie · Gerichte · Ambiente',
-      body: 'Fotografie und Film für Restaurants und Cafés: Gerichte, Drinks und Raumstimmung.',
+      line: 'Gastronomie · Hotels · Events',
+      body: 'Fotografie und Video für Restaurants, Hotels, Events und Marken.',
       alt: 'Dunkles Food-Foto eines angerichteten Tellers im Vue Bistro'
     },
     digital: {
@@ -156,8 +185,8 @@ const de: Copy = {
   },
   videoBadge: 'Werkstattvideo',
   photoEyebrow: 'PHOTO & FILM',
-  photoTitle: 'Gastronomie-Fotografie aus Berlin.',
-  photoLead: 'Echte Aufnahmen aus Berliner Restaurants und Cafés: Gerichte, Drinks und Ambiente.',
+  photoTitle: 'Portfolio aus Berlin.',
+  photoLead: 'Echte Aufnahmen aus Berliner Restaurants und Cafés: Gerichte, Drinks, Ambiente und Events.',
   photoShowMore: 'Mehr anzeigen',
   photoShowLess: 'Weniger anzeigen',
   photoGalleryLabel: 'Gastronomie-Fotografie',
@@ -204,13 +233,13 @@ const de: Copy = {
     Laserzuschnitt: { title: 'Laserzuschnitt', line: 'Holz · Figuren · Serienfertigung', alt: 'Laserzuschnitt personalisierter Holz-Rentiere' }
   },
   processEyebrow: 'JL SOLUTIONS · BERLIN',
-  processTitle: 'Eine Idee reicht für den Anfang.',
+  processTitle: 'So läuft ein Shooting.',
   processBack: 'Zurück',
   processNext: 'Weiter',
   processComplete: 'Gespräch buchen',
-  processBook: 'Kostenloses Erstgespräch buchen',
-  consultNote: 'Ich möchte ein kostenloses Erstgespräch buchen.',
-  consultSubject: 'JL Solutions – Erstgespräch',
+  processBook: 'Shooting anfragen',
+  consultNote: 'Ich möchte ein Foto- und Video-Shooting anfragen.',
+  consultSubject: 'JL Solutions – Shooting',
   faqTitle: 'Ihr Einstieg, kurz erklärt.',
   faqs: [
     {
@@ -227,16 +256,16 @@ const de: Copy = {
     }
   ],
   contactEyebrow: 'KONTAKT',
-  contactTitle: 'Lassen Sie uns Ihr Vorhaben besprechen.',
-  contactLead: 'Erzählen Sie uns kurz, was Sie brauchen. Im Chat geben Sie Name und E-Mail an; wir antworten persönlich.',
-  contactCta: 'Persönlich beraten lassen',
+  contactTitle: 'Shooting anfragen.',
+  contactLead: 'Erzählen Sie uns kurz Ort, Termin und was Sie zeigen möchten. Im Chat geben Sie Name und E-Mail an; wir antworten persönlich.',
+  contactCta: 'Shooting anfragen',
   locationLabel: 'STANDORT',
   ownerLabel: 'GESCHÄFTSFÜHRER',
   phoneLabel: 'TELEFON / WHATSAPP',
   emailLabel: 'E-MAIL',
   quoteNote: 'Kosten und Ablauf klären wir im Angebot.',
   vatNote: 'Keine Umsatzsteuer. Kleinunternehmer gemäß § 19 UStG.',
-  footerTagline: 'Handwerk, Gestaltung und digitale Lösungen aus Berlin.',
+  footerTagline: 'Fotografie und Video für Gastronomie, Hotels und Events in Berlin.',
   footerLegal: 'Rechtliches',
   lightboxClose: 'Vorschau schließen',
   lightboxPrev: 'Vorheriges Bild',
@@ -247,29 +276,48 @@ const de: Copy = {
 
 const en: Copy = {
   nav: [
-    { label: 'Services', hash: '#leistungen' },
-    { label: 'Laser & Cut', hash: '#laser-cut' },
     { label: 'Photo & Film', hash: '#photo-film' },
-    { label: 'Digital', hash: '#digital' },
-    { label: 'Work', hash: '#galerie' },
+    { label: 'Services', hash: '#leistungen' },
     { label: 'Process', hash: '#ablauf' },
-    { label: 'Contact', hash: '#kontakt' }
+    { label: 'Contact', hash: '#kontakt' },
+    { label: 'More services', hash: '#weitere' }
   ],
   navAria: 'Main navigation',
+  pageTitle: 'JL Solutions | Photography & Video Berlin',
+  pageDescription: 'Photography and video for restaurants, hotels and events in Berlin.',
   heroKicker: 'JL SOLUTIONS · BERLIN',
-  heroTitle: 'Craft and design.',
-  heroAccent: 'Made in Berlin.',
-  heroLead: 'Laser engraving, event decor, photography, film and digital solutions for your project.',
-  heroPrimary: 'Explore services',
-  heroSecondary: 'Discuss your project',
-  heroWorkshopAlt: 'Personalised laser-cut wooden reindeer figures on the laser bed',
-  heroProductsAlt: 'Laser-engraved slate coaster for Sushi House with logo and QR code',
-  heroQrAlt: 'Smart QR guest page for Restaurant Muster on desktop',
-  marquee: ['Laser & Cut · Events & Decor · Photo & Film · ', 'Smart QR · Growth AI · Berlin · '],
-  marqueeStatic: 'Laser & Cut · Events & Decor · Photo & Film · Smart QR · Growth AI',
+  heroTitle: 'Photography & video',
+  heroAccent: 'for restaurants, hotels and events in Berlin.',
+  heroLead: 'Food photos, interiors, reels and event coverage from real Berlin locations.',
+  heroPrimary: 'View portfolio',
+  heroSecondary: 'Request a shoot',
+  heroWorkshopAlt: 'Bride and groom beneath the stone arches on their wedding day',
+  heroProductsAlt: 'Dark food photo of a plated dish at Vue Bistro',
+  heroQrAlt: 'Warm bar interior with stools at Vue Bistro',
+  marquee: ['Photo & Film · Restaurants · Hotels · Events · ', 'Reels · Food photography · Berlin · '],
+  marqueeStatic: 'Photo & Film · Restaurants · Hotels · Events · Reels · Berlin',
+  productionsEyebrow: 'SERVICES',
+  productionsTitle: 'What we produce',
+  productionsLead: 'Photography and video for restaurants, hotels, events and brands in Berlin.',
+  productions: [
+    { title: 'Food photography', line: 'Dishes, drinks and details for menus and social media.', image: '/assets/photo-vue-bistro-dark-hero.webp', alt: 'Plated dish on a dark surface at Vue Bistro' },
+    { title: 'Interior / atmosphere', line: 'Room, light and mood for restaurants and cafés.', image: '/assets/photo-vue-bistro-interior.webp', alt: 'Warm bar interior with stools at Vue Bistro' },
+    { title: 'Reels & short videos', line: 'Short clips for social media, shot on location.', image: '/assets/photo-vue-bistro-bar.webp', alt: 'Colourful cocktails at the bar at Vue Bistro' },
+    { title: 'Event and wedding photography', line: 'Celebrations, weddings and special occasions.', image: '/assets/event-wedding-couple.webp', alt: 'Bride and groom beneath the stone arches on their wedding day' },
+    { title: 'Hotel', line: 'Rooms, bars and stays, photographed on location.', image: '/assets/photo-phodo-ambiance.webp', alt: 'Restaurant atmosphere with lanterns and neon at Phở Dô' }
+  ],
+  moreEyebrow: 'MORE SERVICES',
+  moreTitle: 'Laser, events and digital.',
+  moreLead: 'Alongside photo and film, Laser & Cut, Events & Decor, Smart QR and Growth AI stay available.',
+  moreLinks: [
+    { href: '/gravur', label: 'Laser & Cut' },
+    { href: '/events', label: 'Events & Decor' },
+    { href: '/smart-qr', label: 'Smart QR' },
+    { href: '/growth-ai', label: 'Growth AI' }
+  ],
   servicesEyebrow: 'SERVICES',
-  servicesTitle: 'Four specialist areas. One partner in Berlin.',
-  servicesLead: 'Discussed with you personally – from the first idea to the finished result.',
+  servicesTitle: 'What we produce',
+  servicesLead: 'Photography and video for restaurants, hotels, events and brands in Berlin.',
   services: {
     gravur: {
       title: 'Laser & Cut',
@@ -285,8 +333,8 @@ const en: Copy = {
     },
     'photo-film': {
       title: 'Photo & Film',
-      line: 'Dining · Dishes · Atmosphere',
-      body: 'Photography and film for restaurants and cafés: dishes, drinks and room atmosphere.',
+      line: 'Restaurants · Hotels · Events',
+      body: 'Photography and video for restaurants, hotels, events and brands.',
       alt: 'Dark plated dish photographed at Vue Bistro'
     },
     digital: {
@@ -308,8 +356,8 @@ const en: Copy = {
   },
   videoBadge: 'Workshop video',
   photoEyebrow: 'PHOTO & FILM',
-  photoTitle: 'Restaurant photography from Berlin.',
-  photoLead: 'Real photographs from Berlin restaurants and cafés: dishes, drinks and atmosphere.',
+  photoTitle: 'Portfolio from Berlin.',
+  photoLead: 'Real photographs from Berlin restaurants and cafés: dishes, drinks, interiors and events.',
   photoShowMore: 'Show more',
   photoShowLess: 'Show less',
   photoGalleryLabel: 'Restaurant photography',
@@ -356,13 +404,13 @@ const en: Copy = {
     Laserzuschnitt: { title: 'Laser cutting', line: 'Wood · Figures · Series production', alt: 'Laser cutting of personalised wooden reindeer' }
   },
   processEyebrow: 'JL SOLUTIONS · BERLIN',
-  processTitle: 'An idea is all you need to start.',
+  processTitle: 'How a shoot works.',
   processBack: 'Back',
   processNext: 'Next',
   processComplete: 'Book a call',
-  processBook: 'Book a free first consultation',
-  consultNote: 'I would like to book a free first consultation.',
-  consultSubject: 'JL Solutions – Consultation',
+  processBook: 'Request a shoot',
+  consultNote: 'I would like to request a photo and video shoot.',
+  consultSubject: 'JL Solutions – Shoot',
   faqTitle: 'Getting started, explained.',
   faqs: [
     {
@@ -379,16 +427,16 @@ const en: Copy = {
     }
   ],
   contactEyebrow: 'CONTACT',
-  contactTitle: 'Let’s discuss your project.',
-  contactLead: 'Tell us briefly what you need. Enter your name and email in the chat; we reply personally.',
-  contactCta: 'Talk to us',
+  contactTitle: 'Request a shoot.',
+  contactLead: 'Tell us the place, the date and what you want to show. Enter your name and email in the chat; we reply personally.',
+  contactCta: 'Request a shoot',
   locationLabel: 'LOCATION',
   ownerLabel: 'OWNER',
   phoneLabel: 'PHONE / WHATSAPP',
   emailLabel: 'EMAIL',
   quoteNote: 'We clarify the process and costs in your quote.',
   vatNote: 'No VAT is shown. Small business under § 19 UStG.',
-  footerTagline: 'Craft, design and digital solutions from Berlin.',
+  footerTagline: 'Photography and video for restaurants, hotels and events in Berlin.',
   footerLegal: 'Legal',
   lightboxClose: 'Close preview',
   lightboxPrev: 'Previous image',
@@ -399,29 +447,48 @@ const en: Copy = {
 
 const vi: Copy = {
   nav: [
-    { label: 'Dịch vụ', hash: '#leistungen' },
-    { label: 'Laser & Cut', hash: '#laser-cut' },
     { label: 'Photo & Film', hash: '#photo-film' },
-    { label: 'Digital', hash: '#digital' },
-    { label: 'Tác phẩm', hash: '#galerie' },
+    { label: 'Dịch vụ', hash: '#leistungen' },
     { label: 'Quy trình', hash: '#ablauf' },
-    { label: 'Liên hệ', hash: '#kontakt' }
+    { label: 'Liên hệ', hash: '#kontakt' },
+    { label: 'Dịch vụ khác', hash: '#weitere' }
   ],
   navAria: 'Điều hướng chính',
+  pageTitle: 'JL Solutions | Nhiếp ảnh & Video Berlin',
+  pageDescription: 'Nhiếp ảnh và video cho nhà hàng, khách sạn và sự kiện tại Berlin.',
   heroKicker: 'JL SOLUTIONS · BERLIN',
-  heroTitle: 'Chế tác và thiết kế.',
-  heroAccent: 'Từ Berlin.',
-  heroLead: 'Khắc laser, trang trí sự kiện, nhiếp ảnh, quay phim và giải pháp số cho dự án của bạn.',
-  heroPrimary: 'Khám phá dịch vụ',
-  heroSecondary: 'Trao đổi về dự án',
-  heroWorkshopAlt: 'Tượng tuần lộc gỗ cắt laser cá nhân hóa trên bàn máy laser',
-  heroProductsAlt: 'Đế lót đá phiến khắc laser cho Sushi House với logo và mã QR',
-  heroQrAlt: 'Trang khách Smart QR của Restaurant Muster trên máy tính',
-  marquee: ['Laser & Cut · Events & Decor · Photo & Film · ', 'Smart QR · Growth AI · Berlin · '],
-  marqueeStatic: 'Laser & Cut · Events & Decor · Photo & Film · Smart QR · Growth AI',
+  heroTitle: 'Nhiếp ảnh & video',
+  heroAccent: 'cho nhà hàng, khách sạn và sự kiện tại Berlin.',
+  heroLead: 'Ảnh món ăn, không gian, reel và sự kiện từ những địa điểm thật tại Berlin.',
+  heroPrimary: 'Xem portfolio',
+  heroSecondary: 'Đặt buổi chụp',
+  heroWorkshopAlt: 'Cô dâu và chú rể dưới những mái vòm đá trong ngày cưới',
+  heroProductsAlt: 'Ảnh món ăn tối màu tại Vue Bistro',
+  heroQrAlt: 'Không gian quầy bar ấm với ghế cao tại Vue Bistro',
+  marquee: ['Photo & Film · Nhà hàng · Khách sạn · Sự kiện · ', 'Reel · Ảnh món ăn · Berlin · '],
+  marqueeStatic: 'Photo & Film · Nhà hàng · Khách sạn · Sự kiện · Reel · Berlin',
+  productionsEyebrow: 'DỊCH VỤ',
+  productionsTitle: 'Chúng tôi sản xuất gì',
+  productionsLead: 'Nhiếp ảnh và video cho nhà hàng, khách sạn, sự kiện và thương hiệu tại Berlin.',
+  productions: [
+    { title: 'Ảnh món ăn', line: 'Món ăn, đồ uống và chi tiết cho thực đơn và mạng xã hội.', image: '/assets/photo-vue-bistro-dark-hero.webp', alt: 'Món ăn trên nền tối tại Vue Bistro' },
+    { title: 'Không gian / nội thất', line: 'Không gian, ánh sáng và không khí cho nhà hàng và quán cà phê.', image: '/assets/photo-vue-bistro-interior.webp', alt: 'Không gian quầy bar ấm với ghế cao tại Vue Bistro' },
+    { title: 'Reel và video ngắn', line: 'Clip ngắn cho mạng xã hội, quay tại địa điểm.', image: '/assets/photo-vue-bistro-bar.webp', alt: 'Cocktail nhiều màu tại quầy bar Vue Bistro' },
+    { title: 'Ảnh sự kiện và cưới', line: 'Tiệc, đám cưới và những dịp đặc biệt.', image: '/assets/event-wedding-couple.webp', alt: 'Cô dâu và chú rể dưới những mái vòm đá trong ngày cưới' },
+    { title: 'Khách sạn', line: 'Phòng, quầy bar và không gian lưu trú, chụp tại chỗ.', image: '/assets/photo-phodo-ambiance.webp', alt: 'Không gian nhà hàng với đèn lồng và neon tại Phở Dô' }
+  ],
+  moreEyebrow: 'DỊCH VỤ KHÁC',
+  moreTitle: 'Laser, sự kiện và digital.',
+  moreLead: 'Bên cạnh ảnh và phim, Laser & Cut, Events & Decor, Smart QR và Growth AI vẫn có thể xem.',
+  moreLinks: [
+    { href: '/gravur', label: 'Laser & Cut' },
+    { href: '/events', label: 'Events & Decor' },
+    { href: '/smart-qr', label: 'Smart QR' },
+    { href: '/growth-ai', label: 'Growth AI' }
+  ],
   servicesEyebrow: 'DỊCH VỤ',
-  servicesTitle: 'Bốn lĩnh vực. Một đối tác tại Berlin.',
-  servicesLead: 'Trao đổi trực tiếp với bạn – từ ý tưởng đầu tiên đến kết quả hoàn thiện.',
+  servicesTitle: 'Chúng tôi sản xuất gì',
+  servicesLead: 'Nhiếp ảnh và video cho nhà hàng, khách sạn, sự kiện và thương hiệu tại Berlin.',
   services: {
     gravur: {
       title: 'Laser & Cut',
@@ -437,8 +504,8 @@ const vi: Copy = {
     },
     'photo-film': {
       title: 'Photo & Film',
-      line: 'Ẩm thực · Món ăn · Không gian',
-      body: 'Nhiếp ảnh và quay phim cho nhà hàng và quán cà phê: món ăn, đồ uống và không gian.',
+      line: 'Nhà hàng · Khách sạn · Sự kiện',
+      body: 'Nhiếp ảnh và video cho nhà hàng, khách sạn, sự kiện và thương hiệu.',
       alt: 'Ảnh món ăn tối màu tại Vue Bistro'
     },
     digital: {
@@ -460,8 +527,8 @@ const vi: Copy = {
   },
   videoBadge: 'Video xưởng',
   photoEyebrow: 'PHOTO & FILM',
-  photoTitle: 'Nhiếp ảnh ẩm thực từ Berlin.',
-  photoLead: 'Ảnh thật từ nhà hàng và quán cà phê tại Berlin: món ăn, đồ uống và không gian.',
+  photoTitle: 'Portfolio từ Berlin.',
+  photoLead: 'Ảnh thật từ nhà hàng và quán cà phê tại Berlin: món ăn, đồ uống, không gian và sự kiện.',
   photoShowMore: 'Xem thêm',
   photoShowLess: 'Thu gọn',
   photoGalleryLabel: 'Nhiếp ảnh ẩm thực',
@@ -508,13 +575,13 @@ const vi: Copy = {
     Laserzuschnitt: { title: 'Cắt laser', line: 'Gỗ · Tượng · Sản xuất hàng loạt', alt: 'Cắt laser tuần lộc gỗ cá nhân hóa' }
   },
   processEyebrow: 'JL SOLUTIONS · BERLIN',
-  processTitle: 'Một ý tưởng là đủ để bắt đầu.',
+  processTitle: 'Một buổi chụp diễn ra thế nào.',
   processBack: 'Quay lại',
   processNext: 'Tiếp',
   processComplete: 'Đặt lịch trao đổi',
-  processBook: 'Đặt buổi tư vấn đầu tiên miễn phí',
-  consultNote: 'Tôi muốn đặt buổi tư vấn đầu tiên miễn phí.',
-  consultSubject: 'JL Solutions – Tư vấn',
+  processBook: 'Đặt buổi chụp',
+  consultNote: 'Tôi muốn đặt một buổi chụp ảnh và quay video.',
+  consultSubject: 'JL Solutions – Buổi chụp',
   faqTitle: 'Bắt đầu, giải thích ngắn.',
   faqs: [
     {
@@ -531,16 +598,16 @@ const vi: Copy = {
     }
   ],
   contactEyebrow: 'LIÊN HỆ',
-  contactTitle: 'Hãy cùng trao đổi về dự án của bạn.',
-  contactLead: 'Hãy kể ngắn gọn bạn cần gì. Trong chat, bạn điền tên và email; chúng tôi trả lời trực tiếp.',
-  contactCta: 'Tư vấn trực tiếp',
+  contactTitle: 'Đặt buổi chụp.',
+  contactLead: 'Hãy kể ngắn địa điểm, thời gian và điều bạn muốn thể hiện. Trong chat, bạn điền tên và email; chúng tôi trả lời trực tiếp.',
+  contactCta: 'Đặt buổi chụp',
   locationLabel: 'ĐỊA ĐIỂM',
   ownerLabel: 'CHỦ DOANH NGHIỆP',
   phoneLabel: 'ĐIỆN THOẠI / WHATSAPP',
   emailLabel: 'EMAIL',
   quoteNote: 'Chi phí và quy trình được làm rõ trong báo giá.',
   vatNote: 'Không tính thuế GTGT. Doanh nghiệp nhỏ theo § 19 UStG.',
-  footerTagline: 'Chế tác, thiết kế và giải pháp số từ Berlin.',
+  footerTagline: 'Nhiếp ảnh và video cho nhà hàng, khách sạn và sự kiện tại Berlin.',
   footerLegal: 'Pháp lý',
   lightboxClose: 'Đóng xem trước',
   lightboxPrev: 'Ảnh trước',

@@ -42,7 +42,10 @@ function Frame({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = locale
-  }, [locale])
+    document.title = copy.pageTitle
+    const description = document.querySelector('meta[name="description"]')
+    if (description) description.setAttribute('content', copy.pageDescription)
+  }, [locale, copy.pageTitle, copy.pageDescription])
 
   return (
     <>
