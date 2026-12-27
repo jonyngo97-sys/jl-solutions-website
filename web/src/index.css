@@ -107,6 +107,48 @@ section[id] { scroll-margin-top: 7.25rem; }
   font-size: 0.875rem;
   color: #d4d4d8;
 }
+.photo-carousel {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  padding-bottom: 0.15rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.photo-carousel::-webkit-scrollbar { display: none; }
+.photo-carousel-card {
+  flex: 0 0 85%;
+  scroll-snap-align: start;
+}
+.photo-carousel-card img {
+  display: block;
+  width: 100%;
+  height: min(46vh, 22.5rem);
+  object-fit: cover;
+}
+.photo-carousel-count {
+  margin: 0.85rem 0 0;
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: #e0a045;
+}
+.photo-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.photo-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.photo-more {
+  justify-content: center;
+  margin-top: 1.25rem;
+}
 .video-badge {
   position: absolute;
   top: 0.85rem;
@@ -415,4 +457,5 @@ section[id] { scroll-margin-top: 7.25rem; }
   .gallery-card img,
   .gallery-card video,
   .btn-gold { transition: none; transform: none; }
+  .photo-carousel { scroll-behavior: auto; }
 }

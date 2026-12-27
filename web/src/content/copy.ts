@@ -33,6 +33,9 @@ export type Copy = {
   photoEyebrow: string
   photoTitle: string
   photoLead: string
+  photoShowMore: string
+  photoShowLess: string
+  photoGalleryLabel: string
   digitalEyebrow: string
   digitalTitle: string
   digitalLead: string
@@ -155,6 +158,9 @@ const de: Copy = {
   photoEyebrow: 'PHOTO & FILM',
   photoTitle: 'Gastronomie-Fotografie aus Berlin.',
   photoLead: 'Echte Aufnahmen aus Berliner Restaurants und Cafés: Gerichte, Drinks und Ambiente.',
+  photoShowMore: 'Mehr anzeigen',
+  photoShowLess: 'Weniger anzeigen',
+  photoGalleryLabel: 'Gastronomie-Fotografie',
   digitalEyebrow: 'SMART QR · GROWTH AI',
   digitalTitle: 'Ihr Restaurant. Klar im Blick.',
   digitalLead:
@@ -304,6 +310,9 @@ const en: Copy = {
   photoEyebrow: 'PHOTO & FILM',
   photoTitle: 'Restaurant photography from Berlin.',
   photoLead: 'Real photographs from Berlin restaurants and cafés: dishes, drinks and atmosphere.',
+  photoShowMore: 'Show more',
+  photoShowLess: 'Show less',
+  photoGalleryLabel: 'Restaurant photography',
   digitalEyebrow: 'SMART QR · GROWTH AI',
   digitalTitle: 'Your restaurant, clearly in view.',
   digitalLead:
@@ -453,6 +462,9 @@ const vi: Copy = {
   photoEyebrow: 'PHOTO & FILM',
   photoTitle: 'Nhiếp ảnh ẩm thực từ Berlin.',
   photoLead: 'Ảnh thật từ nhà hàng và quán cà phê tại Berlin: món ăn, đồ uống và không gian.',
+  photoShowMore: 'Xem thêm',
+  photoShowLess: 'Thu gọn',
+  photoGalleryLabel: 'Nhiếp ảnh ẩm thực',
   digitalEyebrow: 'SMART QR · GROWTH AI',
   digitalTitle: 'Nhà hàng của bạn, rõ trong tầm mắt.',
   digitalLead:

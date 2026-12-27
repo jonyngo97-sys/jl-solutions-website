@@ -65,6 +65,7 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   assert.match(home, /laserVideos/);
   assert.match(home, /id="photo-film"/);
   assert.match(home, /photoFilmGallery/);
+  assert.match(home, /PhotoFilmGallery/);
   assert.match(home, /id="digital"/);
   assert.match(home, /growth-ai-dashboard\.webp/);
   const photoFilmSection = home.split('id="photo-film"')[1].split('id="digital"')[0];
@@ -72,6 +73,17 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   assert.equal(photoFilmSection.includes('jl-workshop-engraving'), false);
   assert.equal(photoFilmCard.includes('Menschen, Marken und Veranstaltungen'), false);
   assert.match(photoFilmCard, /Restaurants und Cafés/);
+  const gallery = await read('web/src/components/PhotoFilmGallery.tsx');
+  const css = await read('web/src/index.css');
+  const copy = await read('web/src/content/copy.ts');
+  assert.match(gallery, /photo-carousel/);
+  assert.match(gallery, /loading="lazy"/);
+  assert.match(css, /scroll-snap-type:\s*x mandatory/);
+  assert.match(css, /flex:\s*0 0 85%/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(copy, /Mehr anzeigen/);
+  assert.match(copy, /Show more/);
+  assert.match(copy, /Xem thêm/);
 });
 
 test('Digital copy is benefit-driven in German, English and Vietnamese', async () => {
