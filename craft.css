@@ -427,6 +427,30 @@ body:not(.editorial-home) .eyebrow:before {
   aspect-ratio: auto;
 }
 .product-photo img { object-position: center 42%; }
+body[data-product="photo-film"] .photo-layout .stock-feature img { object-position: center 48%; }
+body[data-product="events"] .photo-layout .stock-feature img,
+.editorial-home #studio-events .ed-service-image img { object-position: 66% 40%; }
+body[data-product="digital"] .photo-layout .stock-feature { aspect-ratio: 1920 / 1072; background: #0b0b0d; }
+body[data-product="digital"] .photo-layout .stock-feature img,
+.growth-dashboard img {
+  object-fit: contain;
+  object-position: center;
+  background: #0b0b0d;
+}
+.growth-dashboard { margin: 28px 0 8px; }
+.growth-dashboard img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(224, 160, 69, .35);
+  border-radius: 18px;
+}
+.editorial-home #studio-digital .ed-service-image img {
+  object-fit: contain;
+  background: #0b0b0d;
+  filter: none;
+}
+body[data-product="photo-film"] .film-card img { object-position: center 45%; }
 
 .category-list {
   display: flex;
@@ -1030,7 +1054,10 @@ footer a:hover { color: var(--craft-gold-soft); }
   transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transition: transform .45s var(--craft-ease);
 }
-.film-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.film-card img,
+.film-card video { width: 100%; height: 100%; object-fit: cover; display: block; }
+body[data-product="gravur"] .engraving-hero img { object-position: center center; }
+body[data-product="gravur"] .material-slide img { object-position: center 58%; }
 .film-card figcaption {
   position: absolute;
   left: 0; right: 0; bottom: 0;
@@ -1047,7 +1074,8 @@ footer a:hover { color: var(--craft-gold-soft); }
   .film-card { flex-basis: min(34vw, 460px); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .film-card:hover img { transform: scale(1.04); transition: transform .8s var(--craft-ease); }
+  .film-card:hover img,
+  .film-card:hover video { transform: scale(1.04); transition: transform .8s var(--craft-ease); }
 }
 @media (prefers-reduced-motion: reduce) {
   .film-card { transform: none; transition: none; }

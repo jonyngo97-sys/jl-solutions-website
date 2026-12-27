@@ -35,8 +35,14 @@
   choices.forEach(button => button.addEventListener('click', () => {
     const material = button.dataset.material;
     if (!['wood','slate','metal'].includes(material) || !materialImage) return;
-    materialImage.src = '/assets/material-' + material + '.webp';
-    materialImage.alt = button.textContent.trim();
+    const laserMaterials = {
+      wood: ['/assets/laser-linh-ornament.webp', button.textContent.trim()],
+      slate: ['/assets/laser-sushi-house-slate.webp', button.textContent.trim()],
+      metal: ['/assets/laser-engrave-wrenches-poster.webp', button.textContent.trim()]
+    };
+    const next = laserMaterials[material];
+    materialImage.src = next[0];
+    materialImage.alt = next[1];
     materialLabel.textContent = button.textContent.trim();
     choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
   }));

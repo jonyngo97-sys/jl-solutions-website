@@ -10,7 +10,7 @@ import ShinyText from '@/components/ShinyText'
 import SpotlightCard from '@/components/SpotlightCard'
 import SplitText from '@/components/SplitText'
 import Stepper, { Step } from '@/components/Stepper'
-import { faqs, gallery, materials, quoteNote, services, steps, vatNote } from '@/content/site'
+import { faqs, gallery, laserPhotos, laserVideos, materials, photoFilmGallery, quoteNote, services, steps, vatNote } from '@/content/site'
 import { openEnquiry, useReducedMotion } from '@/motion'
 
 const consultNote = 'Ich möchte ein kostenloses Erstgespräch buchen.'
@@ -177,13 +177,18 @@ export default function Home() {
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           {services.map(service => (
             <SpotlightCard key={service.key} className="overflow-hidden rounded-3xl">
-              {service.image ? (
-                <img src={service.image} alt={service.alt} className="h-52 w-full object-cover" />
-              ) : (
-                <div className="flex h-52 flex-col justify-end bg-[#140c08] px-6 pb-6">
-                  <GoldText text={service.line} className="block max-w-sm text-3xl font-semibold leading-tight" />
-                </div>
-              )}
+              <img
+                src={service.image}
+                alt={service.alt}
+                className={
+                  service.key === 'gravur'
+                    ? 'aspect-[16/9] w-full object-cover md:aspect-auto md:h-52'
+                    : service.key === 'events'
+                      ? 'aspect-[4/3] w-full object-cover md:aspect-auto md:h-64'
+                      : 'h-52 w-full object-cover'
+                }
+                style={'imagePosition' in service ? { objectPosition: service.imagePosition } : undefined}
+              />
               <div className="p-6">
                 <p className="text-xs tracking-[0.16em] text-zinc-400">{service.num} / 04</p>
                 <h3 className="mt-2 text-2xl font-semibold">
@@ -194,6 +199,145 @@ export default function Home() {
               </div>
             </SpotlightCard>
           ))}
+        </div>
+      </section>
+
+      <section id="laser-cut" className="mx-auto max-w-6xl px-5 py-16">
+        <FadeContent>
+          <p className="text-xs tracking-[0.2em] text-zinc-400">LASER &amp; CUT</p>
+          <GoldHeading
+            text="Echte Laserarbeiten aus der Werkstatt."
+            className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl"
+          />
+          <p className="mt-4 max-w-xl text-zinc-300">
+            Gravuren, Zuschnitte und personalisierte Stücke: Schiefer, Holz und laufende Laserarbeit.
+          </p>
+        </FadeContent>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {laserPhotos.map(item => (
+            <figure key={item.image} className="overflow-hidden rounded-3xl bg-[#111]">
+              <img
+                src={item.image}
+                alt={item.alt}
+                className="aspect-[3/4] w-full object-cover"
+                style={{ objectPosition: item.position }}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="px-4 py-3 text-sm text-zinc-300">{item.text}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {laserVideos.map(item => (
+            <figure key={item.video} className="overflow-hidden rounded-3xl bg-[#111]">
+              {reduced ? (
+                <img
+                  src={item.poster}
+                  alt={item.alt}
+                  className="aspect-[3/4] w-full object-cover"
+                  style={{ objectPosition: item.position }}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <video
+                  className="aspect-[3/4] w-full object-cover"
+                  style={{ objectPosition: item.position }}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  poster={item.poster}
+                  preload="metadata"
+                  aria-label={item.alt}
+                >
+                  <source src={item.video} type="video/mp4" />
+                </video>
+              )}
+              <figcaption className="px-4 py-3 text-sm text-zinc-300">{item.text}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section id="photo-film" className="mx-auto max-w-6xl px-5 py-16">
+        <FadeContent>
+          <p className="text-xs tracking-[0.2em] text-zinc-400">PHOTO &amp; FILM</p>
+          <GoldHeading
+            text="Gastronomie-Fotografie aus Berlin."
+            className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl"
+          />
+          <p className="mt-4 max-w-xl text-zinc-300">
+            Echte Aufnahmen aus Berliner Restaurants und Cafés: Gerichte, Drinks und Ambiente.
+          </p>
+        </FadeContent>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {photoFilmGallery.filter(item => 'wide' in item && item.wide).map(item => (
+            <figure key={item.image} className="overflow-hidden rounded-3xl bg-[#111]">
+              <img
+                src={item.image}
+                alt={item.alt}
+                className="aspect-[3/2] w-full object-cover"
+                style={{ objectPosition: item.position }}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="px-4 py-3 text-sm text-zinc-300">{item.text}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {photoFilmGallery.filter(item => !('wide' in item && item.wide)).map(item => (
+            <figure key={item.image} className="overflow-hidden rounded-3xl bg-[#111]">
+              <img
+                src={item.image}
+                alt={item.alt}
+                className="aspect-[3/4] w-full object-cover"
+                style={{ objectPosition: item.position }}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="px-4 py-3 text-sm text-zinc-300">{item.text}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section id="digital" className="mx-auto max-w-6xl px-5 py-16">
+        <FadeContent>
+          <p className="text-xs tracking-[0.2em] text-zinc-400">SMART QR · GROWTH AI</p>
+          <GoldHeading
+            text="Das echte Growth-AI-Dashboard."
+            className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl"
+          />
+          <p className="mt-4 max-w-xl text-zinc-300">
+            Die Übersicht für Restaurant Muster: Nachrichten, Kalender und Ergebnisse an einem Ort. Daneben der Smart-QR-Aufsteller.
+          </p>
+        </FadeContent>
+        <div className="mt-8 grid items-stretch gap-4 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,0.7fr)]">
+          <figure className="overflow-hidden rounded-3xl border border-[#e0a045]/35 bg-[#0b0b0d] p-2 sm:p-3">
+            <img
+              src="/assets/growth-ai-dashboard.webp"
+              alt="Growth-AI-Dashboard mit Übersicht, Nachrichten und Kalender für Restaurant Muster"
+              className="h-auto w-full rounded-2xl object-contain"
+              width={1920}
+              height={1072}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption className="px-2 py-3 text-sm text-zinc-300">Growth AI · Übersicht</figcaption>
+          </figure>
+          <figure className="overflow-hidden rounded-3xl bg-[#111]">
+            <img
+              src="/assets/jl-smart-qr-showcase.webp"
+              alt="Hölzerner Smart-QR-Aufsteller mit QR-Code auf einem Restauranttisch"
+              className="aspect-[4/5] h-full w-full object-cover lg:aspect-auto"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption className="px-4 py-3 text-sm text-zinc-300">Smart QR</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -219,11 +363,11 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-16" aria-label="Materialien">
-        <GoldHeading text="Materialien zum Anfassen." className="text-3xl font-semibold tracking-tight sm:text-5xl" />
+        <GoldHeading text="Echte Laserarbeiten." className="text-3xl font-semibold tracking-tight sm:text-5xl" />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {materials.map(material => (
             <SpotlightCard key={material.title} className="overflow-hidden rounded-3xl">
-              <img src={material.image} alt={`${material.title} als hochwertiges Material`} className="h-36 w-full object-cover" />
+              <img src={material.image} alt={material.alt} className="h-36 w-full object-cover" />
               <div className="p-4">
                 <h3 className="font-semibold">{material.title}</h3>
                 <p className="mt-1 text-sm text-zinc-400">{material.line}</p>

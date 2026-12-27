@@ -30,12 +30,43 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   assert.equal(combined.includes('€'), false);
   for (const image of [
     'jl-workshop-engraving.webp',
-    'jl-hero-products.webp',
     'jl-smart-qr-showcase.webp',
-    'material-slate.webp'
+    'laser-sushi-house-slate.webp',
+    'laser-linh-ornament.webp',
+    'laser-family-reindeer.webp',
+    'laser-family-reindeer-wide.webp',
+    'laser-engrave-wrenches.mp4',
+    'laser-engrave-reindeer.mp4',
+    'photo-vue-bistro-dark-hero.webp',
+    'photo-phodo-dark-hero.webp',
+    'photo-lac-atelier-drinks.webp',
+    'event-wedding-couple.webp',
+    'growth-ai-dashboard.webp'
   ]) {
     assert.match(combined, new RegExp(image));
   }
+  const laserCard = site.split("key: 'gravur'")[1].split("key: 'events'")[0];
+  assert.match(laserCard, /laser-family-reindeer-wide\.webp/);
+  assert.equal(laserCard.includes('laser-sushi-house-slate'), false);
+  assert.equal(laserCard.includes('jl-hero-products'), false);
+  assert.equal(laserCard.includes('jl-workshop-engraving'), false);
+  const eventsCard = site.split("key: 'events'")[1].split("key: 'photo-film'")[0];
+  assert.match(eventsCard, /event-wedding-couple\.webp/);
+  assert.equal(eventsCard.includes('stock-events'), false);
+  const photoFilmCard = site.split("key: 'photo-film'")[1].split("key: 'digital'")[0];
+  assert.match(photoFilmCard, /photo-vue-bistro-dark-hero\.webp/);
+  assert.equal(photoFilmCard.includes('jl-workshop-engraving'), false);
+  assert.equal(photoFilmCard.includes('laser-'), false);
+  assert.match(home, /id="laser-cut"/);
+  assert.match(home, /laserPhotos/);
+  assert.match(home, /laserVideos/);
+  assert.match(home, /id="photo-film"/);
+  assert.match(home, /photoFilmGallery/);
+  assert.match(home, /id="digital"/);
+  assert.match(home, /growth-ai-dashboard\.webp/);
+  const photoFilmSection = home.split('id="photo-film"')[1].split('id="digital"')[0];
+  assert.equal(photoFilmSection.includes('laser-'), false);
+  assert.equal(photoFilmSection.includes('jl-workshop-engraving'), false);
 });
 
 test('homepage is assembled from the free React Bits components', async () => {
