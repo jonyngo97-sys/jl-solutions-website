@@ -30,7 +30,7 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   assert.equal(combined.includes('€'), false);
   for (const image of [
     'jl-workshop-engraving.webp',
-    'jl-smart-qr-showcase.webp',
+    'smartqr-guest-mobile-story.webp',
     'laser-sushi-house-slate.webp',
     'laser-linh-ornament.webp',
     'laser-family-reindeer.webp',
@@ -41,7 +41,10 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
     'photo-phodo-dark-hero.webp',
     'photo-lac-atelier-drinks.webp',
     'event-wedding-couple.webp',
-    'growth-ai-dashboard.webp'
+    'growth-ai-dashboard.webp',
+    'smartqr-guest-mobile-hero.webp',
+    'smartqr-guest-desktop.webp',
+    'smartqr-admin-qr.webp'
   ]) {
     assert.match(combined, new RegExp(image));
   }
@@ -81,6 +84,39 @@ test('Digital copy is benefit-driven in German, English and Vietnamese', async (
   assert.match(copy, /Growth AI gom tin nhắn, lịch và kết quả marketing tại một nơi/);
   assert.match(copy, /Kosten und Ablauf klären wir im Angebot\./);
   assert.match(home, /width=\{1905\}/);
+  assert.match(home, /smartqr-guest-mobile-hero\.webp/);
+  assert.match(home, /smartqr-admin-qr\.webp/);
+  assert.equal(home.includes('jl-smart-qr-showcase'), false);
+  assert.equal(home.includes('stock-qr'), false);
+  assert.equal(home.includes('/JL0001/menu'), false);
+  const site = await read('web/src/content/site.ts');
+  assert.equal(site.includes('jl-smart-qr-showcase'), false);
+  const stock = await read('STOCK-PHOTOS.md');
+  assert.match(stock, /smartqr-guest-/);
+  assert.match(stock, /studio mockup/);
+  for (const page of [
+    'smart-qr.html',
+    'growth-ai.html',
+    'digital.html',
+    'en/smart-qr.html',
+    'en/growth-ai.html',
+    'en/digital.html',
+    'vi/smart-qr.html',
+    'vi/growth-ai.html',
+    'vi/digital.html',
+    'index.html',
+    'en/index.html',
+    'vi/index.html'
+  ]) {
+    const html = await read(page);
+    assert.equal(html.includes('jl-smart-qr-showcase'), false, page);
+    assert.equal(html.includes('stock-qr'), false, page);
+    assert.equal(html.includes('/JL0001/menu'), false, page);
+    assert.equal(html.includes('Mai Garden'), false, page);
+  }
+  assert.match(await read('smart-qr.html'), /smartqr-guest-mobile-hero\.webp/);
+  assert.match(await read('growth-ai.html'), /growth-ai-dashboard\.webp/);
+  assert.match(await read('digital.html'), /smartqr-guest-desktop\.webp/);
 });
 
 test('homepage section links keep the English and Vietnamese locale', async () => {

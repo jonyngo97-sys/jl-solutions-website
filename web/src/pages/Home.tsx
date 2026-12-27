@@ -174,9 +174,9 @@ export default function Home() {
               className="hero-stack-card left-0 top-[11.5rem] h-[14.5rem] w-[70%] rotate-2"
             />
             <img
-              src="/assets/jl-smart-qr-showcase.webp"
+              src="/assets/smartqr-guest-desktop.webp"
               alt={copy.heroQrAlt}
-              className="hero-stack-card bottom-1 right-0 h-[13.75rem] w-[62%] rotate-1"
+              className="hero-stack-card bottom-1 right-0 h-[13.75rem] w-[62%] rotate-1 object-cover object-top"
             />
           </div>
         </div>
@@ -386,27 +386,156 @@ export default function Home() {
               <span className="browser-dots" aria-hidden="true"><span /><span /><span /></span>
               <span className="browser-label">{copy.digitalFrameLabel}</span>
             </div>
+            <picture>
+              <source
+                type="image/avif"
+                srcSet="/assets/growth-ai-dashboard-960.avif 960w, /assets/growth-ai-dashboard.avif 1905w"
+                sizes="(max-width: 1024px) 92vw, 720px"
+              />
+              <img
+                src="/assets/growth-ai-dashboard.webp"
+                srcSet="/assets/growth-ai-dashboard-960.webp 960w, /assets/growth-ai-dashboard.webp 1905w"
+                sizes="(max-width: 1024px) 92vw, 720px"
+                alt={copy.digitalDashboardAlt}
+                className="h-auto w-full object-contain"
+                width={1905}
+                height={1072}
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption className="gallery-caption">{copy.digitalDashboardCaption}</figcaption>
+          </figure>
+          <figure className="phone-mock phone-mock-feature">
+            <picture>
+              <source
+                type="image/avif"
+                srcSet="/assets/smartqr-guest-mobile-hero-540.avif 540w, /assets/smartqr-guest-mobile-hero.avif 1082w"
+                sizes="(max-width: 1024px) 70vw, 280px"
+              />
+              <img
+                src="/assets/smartqr-guest-mobile-hero.webp"
+                srcSet="/assets/smartqr-guest-mobile-hero-540.webp 540w, /assets/smartqr-guest-mobile-hero.webp 1082w"
+                sizes="(max-width: 1024px) 70vw, 280px"
+                alt={copy.digitalQrAlt}
+                width={1082}
+                height={2427}
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption>{copy.digitalQrCaption}</figcaption>
+          </figure>
+        </div>
+        <div className="phone-row mt-5">
+          {[
+            {
+              src: '/assets/smartqr-guest-mobile-story.webp',
+              srcSet: '/assets/smartqr-guest-mobile-story-540.webp 540w, /assets/smartqr-guest-mobile-story.webp 1082w',
+              avif: '/assets/smartqr-guest-mobile-story-540.avif 540w, /assets/smartqr-guest-mobile-story.avif 1082w',
+              alt: copy.digitalPhoneStoryAlt,
+              caption: copy.digitalPhoneStoryCaption,
+              width: 1082,
+              height: 2427
+            },
+            {
+              src: '/assets/smartqr-guest-mobile-recommendation.webp',
+              srcSet: '/assets/smartqr-guest-mobile-recommendation.webp 397w',
+              avif: '/assets/smartqr-guest-mobile-recommendation.avif 397w',
+              alt: copy.digitalPhoneRecommendAlt,
+              caption: copy.digitalPhoneRecommendCaption,
+              width: 397,
+              height: 924
+            }
+          ].map(item => (
+            <figure key={item.src} className="phone-mock">
+              <picture>
+                <source type="image/avif" srcSet={item.avif} sizes="(max-width: 768px) 62vw, 210px" />
+                <img
+                  src={item.src}
+                  srcSet={item.srcSet}
+                  sizes="(max-width: 768px) 62vw, 210px"
+                  alt={item.alt}
+                  width={item.width}
+                  height={item.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <figcaption>{item.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <figure className="browser-frame mt-5">
+          <div className="browser-bar">
+            <span className="browser-dots" aria-hidden="true"><span /><span /><span /></span>
+            <span className="browser-label">{copy.digitalGuestFrameLabel}</span>
+          </div>
+          <picture>
+            <source
+              type="image/avif"
+              srcSet="/assets/smartqr-guest-desktop-960.avif 960w, /assets/smartqr-guest-desktop.avif 1905w"
+              sizes="(max-width: 1024px) 92vw, 1100px"
+            />
             <img
-              src="/assets/growth-ai-dashboard.webp"
-              alt={copy.digitalDashboardAlt}
+              src="/assets/smartqr-guest-desktop.webp"
+              srcSet="/assets/smartqr-guest-desktop-960.webp 960w, /assets/smartqr-guest-desktop.webp 1905w"
+              sizes="(max-width: 1024px) 92vw, 1100px"
+              alt={copy.digitalGuestDesktopAlt}
               className="h-auto w-full object-contain"
               width={1905}
               height={1072}
               loading="lazy"
               decoding="async"
             />
-            <figcaption className="gallery-caption">{copy.digitalDashboardCaption}</figcaption>
-          </figure>
-          <figure className="stand-frame flex flex-col">
-            <img
-              src="/assets/jl-smart-qr-showcase.webp"
-              alt={copy.digitalQrAlt}
-              className="min-h-[280px] w-full flex-1 object-cover lg:min-h-0"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption className="gallery-caption">{copy.digitalQrCaption}</figcaption>
-          </figure>
+          </picture>
+          <figcaption className="gallery-caption">{copy.digitalGuestDesktopCaption}</figcaption>
+        </figure>
+        <div className="admin-row mt-5">
+          {[
+            {
+              src: '/assets/smartqr-admin-qr.webp',
+              srcSet: '/assets/smartqr-admin-qr-960.webp 960w, /assets/smartqr-admin-qr.webp 1905w',
+              avif: '/assets/smartqr-admin-qr-960.avif 960w, /assets/smartqr-admin-qr.avif 1905w',
+              alt: copy.digitalAdminQrAlt,
+              caption: copy.digitalAdminQrCaption
+            },
+            {
+              src: '/assets/smartqr-admin-menu.webp',
+              srcSet: '/assets/smartqr-admin-menu-960.webp 960w, /assets/smartqr-admin-menu.webp 1905w',
+              avif: '/assets/smartqr-admin-menu-960.avif 960w, /assets/smartqr-admin-menu.avif 1905w',
+              alt: copy.digitalAdminMenuAlt,
+              caption: copy.digitalAdminMenuCaption
+            },
+            {
+              src: '/assets/smartqr-admin-recommendation.webp',
+              srcSet: '/assets/smartqr-admin-recommendation-960.webp 960w, /assets/smartqr-admin-recommendation.webp 1905w',
+              avif: '/assets/smartqr-admin-recommendation-960.avif 960w, /assets/smartqr-admin-recommendation.avif 1905w',
+              alt: copy.digitalAdminRecommendAlt,
+              caption: copy.digitalAdminRecommendCaption
+            }
+          ].map(item => (
+            <figure key={item.src} className="browser-frame">
+              <div className="browser-bar">
+                <span className="browser-dots" aria-hidden="true"><span /><span /><span /></span>
+                <span className="browser-label">{copy.digitalGuestFrameLabel}</span>
+              </div>
+              <picture>
+                <source type="image/avif" srcSet={item.avif} sizes="(max-width: 768px) 92vw, 360px" />
+                <img
+                  src={item.src}
+                  srcSet={item.srcSet}
+                  sizes="(max-width: 768px) 92vw, 360px"
+                  alt={item.alt}
+                  width={1905}
+                  height={1072}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <figcaption className="gallery-caption">{item.caption}</figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 

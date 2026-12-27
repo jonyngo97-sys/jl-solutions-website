@@ -17,10 +17,6 @@ export const photos={
     10978726,
     "a-photographer-taking-pictures"
   ],
-  "digital": [
-    7947638,
-    "a-person-using-laptop"
-  ],
   "wood": [
     7599715,
     "brown-wooden-surface"
@@ -41,10 +37,6 @@ export const photos={
     5988421,
     "a-close-up-shot-of-a-cork-board"
   ],
-  "qr": [
-    10032377,
-    "a-high-angle-shot-of-prepared-wooden-table-in-restaurant"
-  ]
 };
 export async function prepareStockPhotos(target='dist/assets') {
  await mkdir(target,{recursive:true});

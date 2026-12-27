@@ -41,6 +41,21 @@ export type Copy = {
   digitalQrAlt: string
   digitalQrCaption: string
   digitalFrameLabel: string
+  digitalGuestFrameLabel: string
+  digitalGuestDesktopAlt: string
+  digitalGuestDesktopCaption: string
+  digitalPhoneHeroAlt: string
+  digitalPhoneStoryAlt: string
+  digitalPhoneRecommendAlt: string
+  digitalPhoneHeroCaption: string
+  digitalPhoneStoryCaption: string
+  digitalPhoneRecommendCaption: string
+  digitalAdminQrAlt: string
+  digitalAdminMenuAlt: string
+  digitalAdminRecommendAlt: string
+  digitalAdminQrCaption: string
+  digitalAdminMenuCaption: string
+  digitalAdminRecommendCaption: string
   galleryEyebrow: string
   galleryTitle: string
   galleryCaptions: Record<string, string>
@@ -94,7 +109,7 @@ const de: Copy = {
   heroSecondary: 'Projekt besprechen',
   heroWorkshopAlt: 'Lasergravurmaschine bei der Arbeit',
   heroProductsAlt: 'Personalisierte Produkte von JL Solutions',
-  heroQrAlt: 'Restauranttisch mit QR-Menü',
+  heroQrAlt: 'Smart-QR-Gästeseite von Restaurant Muster auf dem Desktop',
   marquee: ['Laser & Cut · Events & Decor · Photo & Film · ', 'Smart QR · Growth AI · Berlin · '],
   marqueeStatic: 'Laser & Cut · Events & Decor · Photo & Film · Smart QR · Growth AI',
   servicesEyebrow: 'LEISTUNGEN',
@@ -123,7 +138,7 @@ const de: Copy = {
       title: 'Digital',
       line: 'Smart QR · Growth AI',
       body: 'Smart QR, digitale Speisekarten und Growth AI für Ihr Marketing.',
-      alt: 'Restauranttisch mit QR-Menü'
+      alt: 'Smart-QR-Gästeseite von Restaurant Muster auf dem Desktop'
     }
   },
   laserEyebrow: 'LASER & CUT',
@@ -146,9 +161,24 @@ const de: Copy = {
     'Growth AI bündelt Nachrichten, Kalender und Ergebnisse an einem Ort. Smart QR bringt Speisekarte und Gästeinformationen mit einem Scan direkt auf den Tisch.',
   digitalDashboardAlt: 'Growth-AI-Dashboard mit Übersicht, Nachrichten und Kalender für Restaurant Muster',
   digitalDashboardCaption: 'Growth AI · Übersicht',
-  digitalQrAlt: 'Hölzerner Smart-QR-Aufsteller mit QR-Code auf einem Restauranttisch',
-  digitalQrCaption: 'Smart QR · Aufsteller',
+  digitalQrAlt: 'Smart-QR-Gästeseite von Restaurant Muster auf dem Smartphone',
+  digitalQrCaption: 'Smart QR · Gästeseite',
   digitalFrameLabel: 'Growth AI',
+  digitalGuestFrameLabel: 'Smart QR',
+  digitalGuestDesktopAlt: 'Smart-QR-Gästeseite von Restaurant Muster auf dem Desktop',
+  digitalGuestDesktopCaption: 'Smart QR · Gästeseite',
+  digitalPhoneHeroAlt: 'Smart-QR-Gästeseite von Restaurant Muster auf dem Smartphone',
+  digitalPhoneStoryAlt: 'Smart-QR-Storybereich der Gästeseite auf dem Smartphone',
+  digitalPhoneRecommendAlt: 'Tagesempfehlung auf der Smart-QR-Gästeseite',
+  digitalPhoneHeroCaption: 'Gästeseite',
+  digitalPhoneStoryCaption: 'Story',
+  digitalPhoneRecommendCaption: 'Empfehlung',
+  digitalAdminQrAlt: 'Smart-QR-Verwaltung mit QR-Code für Restaurant Muster',
+  digitalAdminMenuAlt: 'Smart-QR-Verwaltung zum Hochladen von Logo und Speisekarte',
+  digitalAdminRecommendAlt: 'Smart-QR-Editor für die Tagesempfehlung',
+  digitalAdminQrCaption: 'QR-Code',
+  digitalAdminMenuCaption: 'Speisekarte',
+  digitalAdminRecommendCaption: 'Tagesempfehlung',
   galleryEyebrow: 'ARBEITEN',
   galleryTitle: 'Ausgewählte Arbeiten.',
   galleryCaptions: {
@@ -228,7 +258,7 @@ const en: Copy = {
   heroSecondary: 'Discuss your project',
   heroWorkshopAlt: 'Laser engraving machine at work',
   heroProductsAlt: 'Personalised products by JL Solutions',
-  heroQrAlt: 'Restaurant table with a QR menu',
+  heroQrAlt: 'Smart QR guest page for Restaurant Muster on desktop',
   marquee: ['Laser & Cut · Events & Decor · Photo & Film · ', 'Smart QR · Growth AI · Berlin · '],
   marqueeStatic: 'Laser & Cut · Events & Decor · Photo & Film · Smart QR · Growth AI',
   servicesEyebrow: 'SERVICES',
@@ -257,7 +287,7 @@ const en: Copy = {
       title: 'Digital',
       line: 'Smart QR · Growth AI',
       body: 'Smart QR, digital menus and Growth AI for your marketing.',
-      alt: 'Restaurant table with a QR menu'
+      alt: 'Smart QR guest page for Restaurant Muster on desktop'
     }
   },
   laserEyebrow: 'LASER & CUT',
@@ -280,9 +310,24 @@ const en: Copy = {
     'Growth AI brings messages, calendar and results together in one place. Smart QR puts the menu and guest information on the table with a single scan.',
   digitalDashboardAlt: 'Growth AI dashboard overview with messages and calendar for Restaurant Muster',
   digitalDashboardCaption: 'Growth AI · Overview',
-  digitalQrAlt: 'Wooden Smart QR stand with a QR code on a restaurant table',
-  digitalQrCaption: 'Smart QR · Table stand',
+  digitalQrAlt: 'Smart QR guest page for Restaurant Muster on a phone',
+  digitalQrCaption: 'Smart QR · Guest page',
   digitalFrameLabel: 'Growth AI',
+  digitalGuestFrameLabel: 'Smart QR',
+  digitalGuestDesktopAlt: 'Smart QR guest page for Restaurant Muster on desktop',
+  digitalGuestDesktopCaption: 'Smart QR · Guest page',
+  digitalPhoneHeroAlt: 'Smart QR guest page for Restaurant Muster on a phone',
+  digitalPhoneStoryAlt: 'Smart QR story section of the guest page on a phone',
+  digitalPhoneRecommendAlt: 'Daily recommendation on the Smart QR guest page',
+  digitalPhoneHeroCaption: 'Guest page',
+  digitalPhoneStoryCaption: 'Story',
+  digitalPhoneRecommendCaption: 'Recommendation',
+  digitalAdminQrAlt: 'Smart QR admin view with the QR code for Restaurant Muster',
+  digitalAdminMenuAlt: 'Smart QR admin view for uploading a logo and menu',
+  digitalAdminRecommendAlt: 'Smart QR editor for the daily recommendation',
+  digitalAdminQrCaption: 'QR code',
+  digitalAdminMenuCaption: 'Menu',
+  digitalAdminRecommendCaption: 'Daily recommendation',
   galleryEyebrow: 'WORK',
   galleryTitle: 'Selected work.',
   galleryCaptions: {
@@ -362,7 +407,7 @@ const vi: Copy = {
   heroSecondary: 'Trao đổi về dự án',
   heroWorkshopAlt: 'Máy khắc laser đang hoạt động',
   heroProductsAlt: 'Sản phẩm cá nhân hóa của JL Solutions',
-  heroQrAlt: 'Bàn nhà hàng với thực đơn QR',
+  heroQrAlt: 'Trang khách Smart QR của Restaurant Muster trên máy tính',
   marquee: ['Laser & Cut · Events & Decor · Photo & Film · ', 'Smart QR · Growth AI · Berlin · '],
   marqueeStatic: 'Laser & Cut · Events & Decor · Photo & Film · Smart QR · Growth AI',
   servicesEyebrow: 'DỊCH VỤ',
@@ -391,7 +436,7 @@ const vi: Copy = {
       title: 'Digital',
       line: 'Smart QR · Growth AI',
       body: 'Smart QR, thực đơn số và Growth AI hỗ trợ marketing.',
-      alt: 'Bàn nhà hàng với thực đơn QR'
+      alt: 'Trang khách Smart QR của Restaurant Muster trên máy tính'
     }
   },
   laserEyebrow: 'LASER & CUT',
@@ -414,9 +459,24 @@ const vi: Copy = {
     'Growth AI gom tin nhắn, lịch và kết quả marketing tại một nơi. Smart QR đưa thực đơn và thông tin cho khách lên bàn chỉ với một lần quét.',
   digitalDashboardAlt: 'Bảng điều khiển Growth AI với tổng quan, tin nhắn và lịch cho Restaurant Muster',
   digitalDashboardCaption: 'Growth AI · Tổng quan',
-  digitalQrAlt: 'Kệ gỗ Smart QR với mã QR trên bàn nhà hàng',
-  digitalQrCaption: 'Smart QR · Kệ để bàn',
+  digitalQrAlt: 'Trang khách Smart QR của Restaurant Muster trên điện thoại',
+  digitalQrCaption: 'Smart QR · Trang khách',
   digitalFrameLabel: 'Growth AI',
+  digitalGuestFrameLabel: 'Smart QR',
+  digitalGuestDesktopAlt: 'Trang khách Smart QR của Restaurant Muster trên máy tính',
+  digitalGuestDesktopCaption: 'Smart QR · Trang khách',
+  digitalPhoneHeroAlt: 'Trang khách Smart QR của Restaurant Muster trên điện thoại',
+  digitalPhoneStoryAlt: 'Phần câu chuyện trên trang khách Smart QR trên điện thoại',
+  digitalPhoneRecommendAlt: 'Món gợi ý trong ngày trên trang khách Smart QR',
+  digitalPhoneHeroCaption: 'Trang khách',
+  digitalPhoneStoryCaption: 'Câu chuyện',
+  digitalPhoneRecommendCaption: 'Gợi ý',
+  digitalAdminQrAlt: 'Trang quản trị Smart QR với mã QR cho Restaurant Muster',
+  digitalAdminMenuAlt: 'Trang quản trị Smart QR để tải logo và thực đơn',
+  digitalAdminRecommendAlt: 'Trình chỉnh sửa món gợi ý trong ngày của Smart QR',
+  digitalAdminQrCaption: 'Mã QR',
+  digitalAdminMenuCaption: 'Thực đơn',
+  digitalAdminRecommendCaption: 'Gợi ý trong ngày',
   galleryEyebrow: 'TÁC PHẨM',
   galleryTitle: 'Tác phẩm chọn lọc.',
   galleryCaptions: {

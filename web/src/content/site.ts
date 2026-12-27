@@ -35,8 +35,9 @@ export const services = [
     title: 'Digital',
     line: 'Smart QR · Growth AI',
     body: 'Smart QR, digitale Speisekarten und Growth AI für Ihr Marketing.',
-    image: '/assets/jl-smart-qr-showcase.webp',
-    alt: 'Restauranttisch mit QR-Menü'
+    image: '/assets/smartqr-guest-desktop.webp',
+    alt: 'Smart-QR-Gästeseite von Restaurant Muster auf dem Desktop',
+    imagePosition: 'center top'
   }
 ] as const
 
@@ -185,7 +186,7 @@ export const gallery = [
   { image: '/assets/laser-family-reindeer.webp', text: 'Familienfiguren', alt: 'Personalisierte lasergeschnittene Holz-Rentiere mit Familiennamen' },
   { image: '/assets/laser-engrave-wrenches-poster.webp', text: 'Lasergravur', alt: 'Lasergravur von Schraubenschlüsseln in der Werkstatt' },
   { image: '/assets/laser-engrave-reindeer-poster.webp', text: 'Laserzuschnitt', alt: 'Laserzuschnitt personalisierter Holz-Rentiere in der Werkstatt' },
-  { image: '/assets/jl-smart-qr-showcase.webp', text: 'Smart QR', alt: 'Restauranttisch mit QR-Menü' }
+  { image: '/assets/smartqr-guest-desktop.webp', text: 'Smart QR', alt: 'Smart-QR-Gästeseite von Restaurant Muster auf dem Desktop' }
 ]
 
 export const materials = [

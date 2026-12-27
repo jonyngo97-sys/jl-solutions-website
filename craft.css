@@ -1087,3 +1087,48 @@ body[data-product="gravur"] .material-slide img { object-position: center 58%; }
   .offer-picks { grid-template-columns: 1fr; }
   .offer-send { width: 100%; }
 }
+
+.product-photo.portal-phone {
+  width: min(280px, 100%);
+  max-width: 280px;
+  margin: 14px auto 0;
+  padding: 0.85rem 0.55rem 0.95rem;
+  aspect-ratio: auto;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  border: 1px solid rgba(196, 150, 74, 0.38);
+  border-radius: 1.9rem;
+  background: linear-gradient(180deg, #1a1612 0%, #0b0b0d 100%);
+  box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.85), 0 0 36px -20px rgba(224, 160, 69, 0.28);
+}
+.product-photo.portal-phone:before {
+  content: "";
+  display: block;
+  position: static;
+  inset: auto;
+  width: 28%;
+  height: 0.38rem;
+  margin: 0 auto 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: #2a241c;
+  box-shadow: inset 0 0 0 1px rgba(224, 160, 69, 0.22);
+}
+.product-photo.portal-phone img {
+  position: static;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: top center;
+  border-radius: 1.25rem;
+}
+@media (max-width: 900px) {
+  .product-photo.portal-phone {
+    width: min(280px, 100%);
+    aspect-ratio: auto;
+    overflow: visible;
+  }
+  .product-photo.portal-phone:before { display: block; }
+}
