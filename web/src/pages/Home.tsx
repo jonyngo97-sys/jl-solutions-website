@@ -181,7 +181,7 @@ export default function Home() {
                 <img
                   src={service.image}
                   alt={service.alt}
-                  className="h-52 w-full object-cover"
+                  className={service.key === 'gravur' ? 'aspect-[16/9] w-full object-cover md:aspect-auto md:h-52' : 'h-52 w-full object-cover'}
                   style={'imagePosition' in service ? { objectPosition: service.imagePosition } : undefined}
                 />
               ) : (

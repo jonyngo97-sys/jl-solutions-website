@@ -34,6 +34,7 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
     'laser-sushi-house-slate.webp',
     'laser-linh-ornament.webp',
     'laser-family-reindeer.webp',
+    'laser-family-reindeer-wide.webp',
     'laser-engrave-wrenches.mp4',
     'laser-engrave-reindeer.mp4',
     'photo-vue-bistro-dark-hero.webp',
@@ -43,7 +44,8 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
     assert.match(combined, new RegExp(image));
   }
   const laserCard = site.split("key: 'gravur'")[1].split("key: 'events'")[0];
-  assert.match(laserCard, /laser-sushi-house-slate\.webp/);
+  assert.match(laserCard, /laser-family-reindeer-wide\.webp/);
+  assert.equal(laserCard.includes('laser-sushi-house-slate'), false);
   assert.equal(laserCard.includes('jl-hero-products'), false);
   assert.equal(laserCard.includes('jl-workshop-engraving'), false);
   const photoFilmCard = site.split("key: 'photo-film'")[1].split("key: 'digital'")[0];

@@ -5,9 +5,9 @@ export const services = [
     title: 'Laser & Cut',
     line: 'Gravuren · Zuschnitte · Schilder',
     body: 'Individuelle Gravuren, Zuschnitte, Schilder und personalisierte Produkte.',
-    image: '/assets/laser-sushi-house-slate.webp',
-    alt: 'Lasergravierter Schiefer-Untersetzer für Sushi House mit Logo und QR-Code',
-    imagePosition: 'center 74%'
+    image: '/assets/laser-family-reindeer-wide.webp',
+    alt: 'Personalisierte lasergeschnittene Holz-Rentiere auf dem Laserbett',
+    imagePosition: 'center center'
   },
   {
     key: 'events',

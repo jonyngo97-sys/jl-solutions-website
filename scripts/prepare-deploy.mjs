@@ -23,6 +23,7 @@ await access('dist/assets/jl-workshop-engraving.webp');
 await access('dist/assets/photo-vue-bistro-dark-hero.webp');
 await access('dist/assets/photo-phodo-dark-hero.webp');
 await access('dist/assets/laser-sushi-house-slate.webp');
+await access('dist/assets/laser-family-reindeer-wide.webp');
 await access('dist/assets/laser-engrave-wrenches.mp4');
 await access('dist/assets/laser-engrave-reindeer.mp4');
 await access('dist/assets/jl-icon.png');
