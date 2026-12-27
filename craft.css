@@ -430,6 +430,26 @@ body:not(.editorial-home) .eyebrow:before {
 body[data-product="photo-film"] .photo-layout .stock-feature img { object-position: center 48%; }
 body[data-product="events"] .photo-layout .stock-feature img,
 .editorial-home #studio-events .ed-service-image img { object-position: 66% 40%; }
+body[data-product="digital"] .photo-layout .stock-feature { aspect-ratio: 1920 / 1072; background: #0b0b0d; }
+body[data-product="digital"] .photo-layout .stock-feature img,
+.growth-dashboard img {
+  object-fit: contain;
+  object-position: center;
+  background: #0b0b0d;
+}
+.growth-dashboard { margin: 28px 0 8px; }
+.growth-dashboard img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(224, 160, 69, .35);
+  border-radius: 18px;
+}
+.editorial-home #studio-digital .ed-service-image img {
+  object-fit: contain;
+  background: #0b0b0d;
+  filter: none;
+}
 body[data-product="photo-film"] .film-card img { object-position: center 45%; }
 
 .category-list {

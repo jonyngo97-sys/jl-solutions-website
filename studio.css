@@ -190,7 +190,7 @@
 .editorial-home .ed-services{padding-bottom:clamp(24px,3vw,48px)}
 /* colder / brighter stock frames get a deeper warm grade */
 .editorial-home #studio-gravur .ed-service-image img{filter:grayscale(.8) sepia(.5) contrast(1.12) brightness(.78)}
-.editorial-home #studio-digital .ed-service-image img{filter:sepia(.4) saturate(.6) contrast(1.08) brightness(.7)}
+.editorial-home #studio-digital .ed-service-image img{filter:none}
 .editorial-home .solution-studio,.editorial-home .solution-panel,.editorial-home .material-demo figure,.editorial-home .material-demo img,.editorial-home .guest-demo,.editorial-home .growth-demo{border-radius:2px}
 .editorial-home .material-choices button,.editorial-home .goal-tabs button{border-radius:2px}
 .editorial-home .ed-footer h3{letter-spacing:.18em;line-height:1.5}

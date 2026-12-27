@@ -8,6 +8,7 @@ const links = [
   { label: 'Leistungen', hash: '#leistungen' },
   { label: 'Laser & Cut', hash: '#laser-cut' },
   { label: 'Photo & Film', hash: '#photo-film' },
+  { label: 'Digital', hash: '#digital' },
   { label: 'Arbeiten', hash: '#galerie' },
   { label: 'Ablauf', hash: '#ablauf' },
   { label: 'Kontakt', hash: '#kontakt' }

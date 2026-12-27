@@ -304,6 +304,43 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="digital" className="mx-auto max-w-6xl px-5 py-16">
+        <FadeContent>
+          <p className="text-xs tracking-[0.2em] text-zinc-400">SMART QR · GROWTH AI</p>
+          <GoldHeading
+            text="Das echte Growth-AI-Dashboard."
+            className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl"
+          />
+          <p className="mt-4 max-w-xl text-zinc-300">
+            Die Übersicht für Restaurant Muster: Nachrichten, Kalender und Ergebnisse an einem Ort. Daneben der Smart-QR-Aufsteller.
+          </p>
+        </FadeContent>
+        <div className="mt-8 grid items-stretch gap-4 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,0.7fr)]">
+          <figure className="overflow-hidden rounded-3xl border border-[#e0a045]/35 bg-[#0b0b0d] p-2 sm:p-3">
+            <img
+              src="/assets/growth-ai-dashboard.webp"
+              alt="Growth-AI-Dashboard mit Übersicht, Nachrichten und Kalender für Restaurant Muster"
+              className="h-auto w-full rounded-2xl object-contain"
+              width={1920}
+              height={1072}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption className="px-2 py-3 text-sm text-zinc-300">Growth AI · Übersicht</figcaption>
+          </figure>
+          <figure className="overflow-hidden rounded-3xl bg-[#111]">
+            <img
+              src="/assets/jl-smart-qr-showcase.webp"
+              alt="Hölzerner Smart-QR-Aufsteller mit QR-Code auf einem Restauranttisch"
+              className="aspect-[4/5] h-full w-full object-cover lg:aspect-auto"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption className="px-4 py-3 text-sm text-zinc-300">Smart QR</figcaption>
+          </figure>
+        </div>
+      </section>
+
       <section id="galerie" className="py-8">
         <div className="mx-auto max-w-6xl px-5">
           <p className="text-xs tracking-[0.2em] text-zinc-400">ARBEITEN</p>

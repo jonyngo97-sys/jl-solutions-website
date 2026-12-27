@@ -40,7 +40,8 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
     'photo-vue-bistro-dark-hero.webp',
     'photo-phodo-dark-hero.webp',
     'photo-lac-atelier-drinks.webp',
-    'event-wedding-couple.webp'
+    'event-wedding-couple.webp',
+    'growth-ai-dashboard.webp'
   ]) {
     assert.match(combined, new RegExp(image));
   }
@@ -61,7 +62,9 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   assert.match(home, /laserVideos/);
   assert.match(home, /id="photo-film"/);
   assert.match(home, /photoFilmGallery/);
-  const photoFilmSection = home.split('id="photo-film"')[1].split('id="galerie"')[0];
+  assert.match(home, /id="digital"/);
+  assert.match(home, /growth-ai-dashboard\.webp/);
+  const photoFilmSection = home.split('id="photo-film"')[1].split('id="digital"')[0];
   assert.equal(photoFilmSection.includes('laser-'), false);
   assert.equal(photoFilmSection.includes('jl-workshop-engraving'), false);
 });
