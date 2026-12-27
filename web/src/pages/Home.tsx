@@ -7,6 +7,7 @@ import ClickSpark from '@/components/ClickSpark'
 import FadeContent from '@/components/FadeContent'
 import Magnet from '@/components/Magnet'
 import MediaLightbox, { type LightboxItem } from '@/components/MediaLightbox'
+import PhotoFilmGallery from '@/components/PhotoFilmGallery'
 import ScrollVelocity from '@/components/ScrollVelocity'
 import ShinyText from '@/components/ShinyText'
 import SpotlightCard from '@/components/SpotlightCard'
@@ -325,48 +326,14 @@ export default function Home() {
           />
           <p className="mt-4 max-w-xl text-zinc-300">{copy.photoLead}</p>
         </FadeContent>
-        <FadeContent className="mt-8 grid gap-4 md:grid-cols-2" stagger={0.08} duration={0.65} blur={6}>
-          {photoFilmGallery.filter(item => 'wide' in item && item.wide).map(item => (
-            <figure key={item.image} className="gallery-card">
-              <button
-                type="button"
-                className="block w-full"
-                onClick={() => setLightbox({ items: photoItems, index: photoItems.findIndex(entry => entry.src === item.image) })}
-              >
-                <img
-                  src={item.image}
-                  alt={item.alt}
-                  className="aspect-[3/2] w-full object-cover"
-                  style={{ objectPosition: item.position }}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </button>
-              <figcaption className="gallery-caption">{item.text}</figcaption>
-            </figure>
-          ))}
-        </FadeContent>
-        <FadeContent className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" stagger={0.05} duration={0.6} blur={6}>
-          {photoFilmGallery.filter(item => !('wide' in item && item.wide)).map(item => (
-            <figure key={item.image} className="gallery-card">
-              <button
-                type="button"
-                className="block w-full"
-                onClick={() => setLightbox({ items: photoItems, index: photoItems.findIndex(entry => entry.src === item.image) })}
-              >
-                <img
-                  src={item.image}
-                  alt={item.alt}
-                  className="aspect-[4/5] w-full object-cover"
-                  style={{ objectPosition: item.position }}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </button>
-              <figcaption className="gallery-caption">{item.text}</figcaption>
-            </figure>
-          ))}
-        </FadeContent>
+        <PhotoFilmGallery
+          items={photoFilmGallery}
+          showMore={copy.photoShowMore}
+          showLess={copy.photoShowLess}
+          galleryLabel={copy.photoGalleryLabel}
+          reduced={reduced}
+          onOpen={index => setLightbox({ items: photoItems, index })}
+        />
       </section>
 
       <div className="section-rule" />
