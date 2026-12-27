@@ -11,7 +11,6 @@ import ScrollVelocity from '@/components/ScrollVelocity'
 import ShinyText from '@/components/ShinyText'
 import SpotlightCard from '@/components/SpotlightCard'
 import SplitText from '@/components/SplitText'
-import Stepper, { Step } from '@/components/Stepper'
 import { copyFor } from '@/content/copy'
 import { gallery, laserPhotos, laserVideos, materials, photoFilmGallery, quoteNote, services, steps, vatNote } from '@/content/site'
 import { homePath, localeFromPath } from '@/locale'
@@ -48,7 +47,6 @@ export default function Home() {
   const reduced = useReducedMotion()
   const locale = localeFromPath(useLocation().pathname)
   const copy = copyFor(locale)
-  const [processStep, setProcessStep] = useState(1)
   const [lightbox, setLightbox] = useState<{ items: LightboxItem[]; index: number } | null>(null)
   const laserItems: LightboxItem[] = [
     ...laserPhotos.map(item => ({
@@ -76,7 +74,7 @@ export default function Home() {
 
   return (
     <main>
-      <section id="start" className="relative flex min-h-[100svh] items-end overflow-hidden px-5 pb-14 pt-28 lg:items-center sm:px-10">
+      <section id="start" className="relative flex min-h-[100svh] items-end overflow-hidden px-5 pb-12 pt-24 lg:min-h-[86svh] lg:items-center lg:pb-10 lg:pt-24 sm:px-10">
         {reduced ? (
           <img
             src="/assets/jl-workshop-engraving.webp"
@@ -472,48 +470,15 @@ export default function Home() {
             </li>
           ))}
         </ol>
-        <div className="process-stepper mt-8">
-          <Stepper
-            width="100%"
-            theme="dark"
-            accentColor="#e0a045"
-            backButtonText={copy.processBack}
-            nextButtonText={copy.processNext}
-            completeButtonText={copy.processComplete}
-            step={processStep}
-            onStepChange={setProcessStep}
-            nextButtonProps={{
-              onClick: event => {
-                if (processStep !== processSteps.length) return
-                event.preventDefault()
-                if (document.getElementById('jl-contact-chat')) {
-                  document.dispatchEvent(
-                    new CustomEvent('jl:enquiry', { detail: { service: 'all', note: copy.consultNote } })
-                  )
-                } else {
-                  window.location.href = `mailto:jonyngo@jlsolutions.info?subject=${encodeURIComponent(copy.consultSubject)}&body=${encodeURIComponent(copy.consultNote)}`
-                }
-              }
-            }}
-          >
-            {processSteps.map((step, index) => (
-              <Step key={step.title}>
-                <p className="process-step-kicker">{String(index + 1).padStart(2, '0')}</p>
-                <h3 className="text-2xl font-semibold">{step.title}</h3>
-                <p className="mt-2 text-zinc-300">{step.body}</p>
-              </Step>
-            ))}
-          </Stepper>
-          <a
-            href={`mailto:jonyngo@jlsolutions.info?subject=${encodeURIComponent(copy.consultSubject)}&body=${encodeURIComponent(copy.consultNote)}`}
-            data-enquiry="all"
-            data-offer-note={copy.consultNote}
-            onClick={event => openEnquiry(event, 'all', copy.consultNote)}
-            className="btn-gold mt-5 w-full"
-          >
-            {copy.processBook}
-          </a>
-        </div>
+        <a
+          href={`mailto:jonyngo@jlsolutions.info?subject=${encodeURIComponent(copy.consultSubject)}&body=${encodeURIComponent(copy.consultNote)}`}
+          data-enquiry="all"
+          data-offer-note={copy.consultNote}
+          onClick={event => openEnquiry(event, 'all', copy.consultNote)}
+          className="btn-gold mt-8"
+        >
+          {copy.processBook}
+        </a>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-8">

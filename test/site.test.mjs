@@ -106,6 +106,15 @@ test('lightbox traps focus and can browse a gallery', async () => {
   assert.match(lightbox, /index \+ 1\} \/ \{items\.length/);
 });
 
+test('Ablauf keeps the numbered process cards without a repeated stepper', async () => {
+  const home = await read('web/src/pages/Home.tsx');
+  const ablauf = home.split('id="ablauf"')[1].split('id="kontakt"')[0];
+  assert.match(ablauf, /process-grid/);
+  assert.match(ablauf, /processBook/);
+  assert.equal(ablauf.includes('Stepper'), false);
+  assert.equal(home.includes('components/Stepper'), false);
+});
+
 test('homepage is assembled from the free React Bits components', async () => {
   const home = await read('web/src/pages/Home.tsx');
   for (const component of [
@@ -116,7 +125,6 @@ test('homepage is assembled from the free React Bits components', async () => {
     'ScrollVelocity',
     'SpotlightCard',
     'CircularGallery',
-    'Stepper',
     'ClickSpark',
     'Magnet'
   ]) {
