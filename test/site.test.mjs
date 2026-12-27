@@ -29,7 +29,7 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   assert.match(combined, /0178 4806907/);
   assert.equal(combined.includes('€'), false);
   for (const image of [
-    'jl-workshop-engraving.webp',
+    'laser-family-reindeer-wide.webp',
     'smartqr-guest-mobile-story.webp',
     'laser-sushi-house-slate.webp',
     'laser-linh-ornament.webp',
@@ -65,6 +65,13 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   assert.match(home, /laserVideos/);
   assert.match(home, /id="photo-film"/);
   assert.match(home, /photoFilmGallery/);
+  assert.equal(home.includes('jl-hero-products'), false);
+  assert.equal(home.includes('jl-workshop-engraving'), false);
+  assert.match(home, /laser-sushi-house-slate\.webp/);
+  assert.match(home, /hero-mobile-stack/);
+  await assert.rejects(() => access(new URL('../web/public/assets/jl-hero-products.webp', import.meta.url)));
+  await assert.rejects(() => access(new URL('../web/public/assets/jl-workshop-engraving.webp', import.meta.url)));
+  await assert.rejects(() => access(new URL('../web/public/assets/material-wood.webp', import.meta.url)));
   assert.match(home, /PhotoFilmGallery/);
   assert.match(home, /id="digital"/);
   assert.match(home, /growth-ai-dashboard\.webp/);
