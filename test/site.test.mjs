@@ -30,7 +30,7 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   assert.equal(combined.includes('€'), false);
   for (const image of [
     'laser-family-reindeer-wide.webp',
-    'smartqr-guest-mobile-hero.webp',
+    'more-card-smartqr.webp',
     'laser-sushi-house-slate.webp',
     'laser-linh-ornament.webp',
     'laser-family-reindeer.webp',
@@ -41,8 +41,8 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
     'photo-phodo-dark-hero.webp',
     'photo-lac-atelier-drinks.webp',
     'event-wedding-couple.webp',
-    'growth-ai-dashboard.webp',
-    'smartqr-guest-mobile-hero.webp',
+    'more-card-growth.webp',
+    'more-card-smartqr.webp',
     'smartqr-guest-desktop.webp'
   ]) {
     assert.match(combined, new RegExp(image));
@@ -70,7 +70,8 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   assert.match(home, /photo-phodo-dark-hero\.webp/);
   assert.equal(home.includes('photo-lac-atelier-cafe-hero'), false);
   assert.equal(home.includes('photo-vue-bistro-dark-hero'), false);
-  assert.match(home, /event-wedding-couple\.webp/);
+  assert.match(home, /more-card-events\.webp/);
+  assert.match(await read('web/src/content/copy.ts'), /event-wedding-couple\.webp/);
   assert.match(home, /hero-photo/);
   assert.equal(home.includes('€'), false);
   await assert.rejects(() => access(new URL('../web/public/assets/jl-hero-products.webp', import.meta.url)));
@@ -78,7 +79,7 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   await assert.rejects(() => access(new URL('../web/public/assets/material-wood.webp', import.meta.url)));
   assert.match(home, /PhotoFilmGallery/);
   assert.match(home, /id="digital"/);
-  assert.match(home, /growth-ai-dashboard\.webp/);
+  assert.match(home, /more-card-growth\.webp/);
   const photoFilmSection = home.split('id="photo-film"')[1].split('id="leistungen"')[0];
   assert.equal(photoFilmSection.includes('laser-'), false);
   assert.equal(photoFilmSection.includes('jl-workshop-engraving'), false);
@@ -95,6 +96,10 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   assert.match(css, /flex:\s*0 0 92%/);
   assert.match(css, /object-fit:\s*contain/);
   assert.match(gallery, /photo-masonry/);
+  const curated = await read('web/src/content/site.ts');
+  const galleryBlock = curated.split('export const photoFilmGallery = [')[1].split('] as const')[0];
+  assert.equal((galleryBlock.match(/image:/g) || []).length, 10);
+  assert.equal(galleryBlock.includes('photo-phodo-bright-dishes.webp'), false);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(copy, /Mehr anzeigen/);
   assert.match(copy, /Show more/);
@@ -110,8 +115,12 @@ test('Digital copy is benefit-driven in German, English and Vietnamese', async (
   assert.match(copy, /Growth AI brings messages, calendar and results together in one place/);
   assert.match(copy, /Growth AI gom tin nhắn, lịch và kết quả marketing tại một nơi/);
   assert.match(copy, /Kosten und Ablauf klären wir im Angebot\./);
-  assert.match(home, /smartqr-guest-mobile-hero\.webp/);
-  assert.match(home, /growth-ai-dashboard\.webp/);
+  assert.match(home, /more-card-smartqr\.webp/);
+  assert.match(home, /more-card-growth\.webp/);
+  assert.match(home, /more-card-laser\.webp/);
+  assert.match(home, /more-card-events\.webp/);
+  assert.equal(home.includes('smartqr-guest-mobile-hero.webp'), false);
+  assert.equal(home.includes('growth-ai-dashboard.webp'), false);
   assert.equal(home.includes('jl-smart-qr-showcase'), false);
   assert.equal(home.includes('stock-qr'), false);
   assert.equal(home.includes('/JL0001/menu'), false);
@@ -201,6 +210,8 @@ test('service routes render their own pages instead of the photography homepage'
   assert.match(page, /event-wedding-couple\.webp/);
   assert.match(page, /smartqr-guest-mobile-hero\.webp/);
   assert.match(page, /growth-ai-dashboard\.webp/);
+  await access(new URL('../web/public/assets/smartqr-guest-mobile-hero.webp', import.meta.url));
+  await access(new URL('../web/public/assets/growth-ai-dashboard.webp', import.meta.url));
   assert.match(page, /PhotoFilmGallery/);
   assert.match(routes, /Ihre Idee\. Präzise gefertigt\./);
   assert.match(routes, /Your idea, made with precision\./);

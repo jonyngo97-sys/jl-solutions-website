@@ -67,8 +67,14 @@ section[id] { scroll-margin-top: 7.25rem; }
 #start .lg\:block picture {
   display: contents;
 }
-.more-card img {
-  object-position: center 40%;
+.more-card-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center;
+  background: #0b0b0d;
 }
 .hero-photo {
   margin: 0;

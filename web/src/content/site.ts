@@ -99,14 +99,6 @@ export const photoFilmGallery = [
     height: 1600
   },
   {
-    image: '/assets/photo-phodo-bright-dishes.webp',
-    text: 'Phở Dô',
-    alt: 'Phở, Salat und Frühlingsrollen bei Phở Dô',
-    position: 'center 48%',
-    width: 1067,
-    height: 1600
-  },
-  {
     image: '/assets/photo-beruang-ambiance.webp',
     text: 'Warung Beruang',
     alt: 'Küchenblick unter dem Schild von Warung Beruang',
