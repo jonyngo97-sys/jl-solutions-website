@@ -277,13 +277,13 @@ export default function Home() {
         <p className="mt-3 max-w-xl text-sm text-zinc-300">{copy.moreLead}</p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { href: '/gravur', label: copy.moreLinks[0].label, image: '/assets/laser-family-reindeer-wide.webp', alt: copy.services.gravur.alt },
-            { href: '/events', label: copy.moreLinks[1].label, image: '/assets/event-wedding-couple.webp', alt: copy.services.events.alt },
-            { href: '/smart-qr', label: copy.moreLinks[2].label, image: '/assets/smartqr-guest-mobile-hero.webp', alt: copy.digitalQrAlt },
-            { href: '/growth-ai', label: copy.moreLinks[3].label, image: '/assets/growth-ai-dashboard.webp', alt: copy.digitalDashboardAlt }
+            { href: '/gravur', label: copy.moreLinks[0].label, image: '/assets/more-card-laser.webp', alt: copy.services.gravur.alt },
+            { href: '/events', label: copy.moreLinks[1].label, image: '/assets/more-card-events.webp', alt: copy.services.events.alt },
+            { href: '/smart-qr', label: copy.moreLinks[2].label, image: '/assets/more-card-smartqr.webp', alt: copy.digitalQrAlt },
+            { href: '/growth-ai', label: copy.moreLinks[3].label, image: '/assets/more-card-growth.webp', alt: copy.moreLinks[3].label }
           ].map(item => (
             <a key={item.href} href={pagePath(locale, item.href)} className="more-card overflow-hidden rounded-2xl border border-[#e0a045]/25 bg-black/30">
-              <img src={item.image} alt={item.alt} className="h-28 w-full object-cover" loading="lazy" decoding="async" />
+              <img src={item.image} alt={item.alt} width={1200} height={750} className="more-card-image" loading="lazy" decoding="async" />
               <span className="block px-4 py-3 text-sm font-medium text-[#f7f1e8]">{item.label}</span>
             </a>
           ))}
