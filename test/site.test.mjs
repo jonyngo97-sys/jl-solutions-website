@@ -187,6 +187,28 @@ test('Ablauf keeps the numbered process cards without a repeated stepper', async
   assert.equal(home.includes('components/Stepper'), false);
 });
 
+test('service routes render their own pages instead of the photography homepage', async () => {
+  const app = await read('web/src/App.tsx');
+  const page = await read('web/src/pages/ServicePage.tsx');
+  const routes = await read('web/src/content/servicePages.ts');
+  assert.match(app, /element=\{<ServicePage \/>\}/);
+  assert.equal(app.includes("path={`/${route}`} element={<Home />}"), false);
+  for (const route of ['gravur', 'events', 'photo-film', 'smart-qr', 'growth-ai', 'digital']) {
+    assert.match(routes, new RegExp(`'${route}'`));
+  }
+  assert.match(page, /Ihre Idee|page\.title/);
+  assert.match(page, /laser-sushi-house-slate\.webp|laserPhotos/);
+  assert.match(page, /event-wedding-couple\.webp/);
+  assert.match(page, /smartqr-guest-mobile-hero\.webp/);
+  assert.match(page, /growth-ai-dashboard\.webp/);
+  assert.match(page, /PhotoFilmGallery/);
+  assert.match(routes, /Ihre Idee\. Präzise gefertigt\./);
+  assert.match(routes, /Your idea, made with precision\./);
+  assert.match(routes, /Ý tưởng của bạn, gia công chính xác\./);
+  assert.match(routes, /Speisekarte und Gästeinformationen per Scan\./);
+  assert.match(routes, /Messages, calendar and results in one place\./);
+});
+
 test('homepage is assembled from the free React Bits components', async () => {
   const home = await read('web/src/pages/Home.tsx');
   for (const component of [

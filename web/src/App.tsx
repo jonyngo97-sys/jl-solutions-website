@@ -5,6 +5,8 @@ import { copyFor } from '@/content/copy'
 import { homePath, localeFromPath, localePath, locales } from '@/locale'
 import Home from '@/pages/Home'
 import Legal from '@/pages/Legal'
+import ServicePage from '@/pages/ServicePage'
+import { serviceFromPath, servicePageFor } from '@/content/servicePages'
 
 function LanguageSwitch({
   locale,
@@ -42,10 +44,12 @@ function Frame({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = locale
-    document.title = copy.pageTitle
+    const service = serviceFromPath(location.pathname)
+    const page = service ? servicePageFor(locale, service) : null
+    document.title = page?.pageTitle ?? copy.pageTitle
     const description = document.querySelector('meta[name="description"]')
-    if (description) description.setAttribute('content', copy.pageDescription)
-  }, [locale, copy.pageTitle, copy.pageDescription])
+    if (description) description.setAttribute('content', page?.pageDescription ?? copy.pageDescription)
+  }, [locale, copy.pageTitle, copy.pageDescription, location.pathname])
 
   return (
     <>
@@ -128,9 +132,9 @@ export default function App() {
           <Route path="/nutzungsbedingungen" element={<Legal page="nutzungsbedingungen" />} />
           <Route path="/nutzungsbedingungen.html" element={<Legal page="nutzungsbedingungen" />} />
           {['smart-qr', 'growth-ai', 'digital', 'photo-film', 'events', 'gravur'].flatMap(route => [
-            <Route key={route} path={`/${route}`} element={<Home />} />,
-            <Route key={`en-${route}`} path={`/en/${route}`} element={<Home />} />,
-            <Route key={`vi-${route}`} path={`/vi/${route}`} element={<Home />} />
+            <Route key={route} path={`/${route}`} element={<ServicePage />} />,
+            <Route key={`en-${route}`} path={`/en/${route}`} element={<ServicePage />} />,
+            <Route key={`vi-${route}`} path={`/vi/${route}`} element={<ServicePage />} />
           ])}
           {['impressum', 'datenschutz', 'nutzungsbedingungen'].flatMap(route => [
             <Route key={`en-${route}`} path={`/en/${route}`} element={<Legal page={route} />} />,
