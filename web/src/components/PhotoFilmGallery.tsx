@@ -3,12 +3,40 @@ import type { photoFilmGallery } from '@/content/site'
 
 type PhotoItem = (typeof photoFilmGallery)[number]
 
-const DESKTOP_PREVIEW = 6
+function photoBase(image: string) {
+  return image.replace(/\.webp$/, '')
+}
+
+function PhotoPicture({
+  item,
+  sizes,
+  eager = false
+}: {
+  item: PhotoItem
+  sizes: string
+  eager?: boolean
+}) {
+  const base = photoBase(item.image)
+  return (
+    <picture>
+      <source type="image/avif" srcSet={`${base}-960.avif 960w, ${base}.avif ${item.width}w`} sizes={sizes} />
+      <img
+        src={item.image}
+        srcSet={`${base}-960.webp 960w, ${item.image} ${item.width}w`}
+        sizes={sizes}
+        alt={item.alt}
+        width={item.width}
+        height={item.height}
+        style={{ objectPosition: item.position }}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    </picture>
+  )
+}
 
 export default function PhotoFilmGallery({
   items,
-  showMore,
-  showLess,
   galleryLabel,
   reduced,
   onOpen
@@ -22,14 +50,14 @@ export default function PhotoFilmGallery({
 }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
-  const [expanded, setExpanded] = useState(false)
-  const visible = expanded ? items : items.slice(0, DESKTOP_PREVIEW)
+  const featured = items[0]
+  const rest = items.slice(1)
 
   useEffect(() => {
     const track = trackRef.current
     if (!track) return undefined
     const update = () => {
-      const cards = [...track.querySelectorAll<HTMLElement>('.gallery-card')]
+      const cards = [...track.querySelectorAll<HTMLElement>('.photo-carousel-card')]
       if (!cards.length) return
       const left = track.scrollLeft
       let best = 0
@@ -50,7 +78,7 @@ export default function PhotoFilmGallery({
 
   const scrollTo = (index: number) => {
     const track = trackRef.current
-    const card = track?.querySelectorAll<HTMLElement>('.gallery-card')[index]
+    const card = track?.querySelectorAll<HTMLElement>('.photo-carousel-card')[index]
     if (!track || !card) return
     track.scrollTo({
       left: card.offsetLeft - track.offsetLeft,
@@ -80,17 +108,11 @@ export default function PhotoFilmGallery({
           }}
         >
           {items.map((item, index) => (
-            <figure key={item.image} className="gallery-card photo-carousel-card">
-              <button type="button" className="block w-full" onClick={() => onOpen(index)}>
-                <img
-                  src={item.image}
-                  alt={item.alt}
-                  style={{ objectPosition: item.position }}
-                  loading="lazy"
-                  decoding="async"
-                />
+            <figure key={item.image} className="photo-carousel-card">
+              <button type="button" className="photo-frame" onClick={() => onOpen(index)}>
+                <PhotoPicture item={item} sizes="92vw" eager={index === 0} />
+                <figcaption className="photo-caption">{item.text}</figcaption>
               </button>
-              <figcaption className="gallery-caption">{item.text}</figcaption>
             </figure>
           ))}
         </div>
@@ -99,38 +121,26 @@ export default function PhotoFilmGallery({
         </p>
       </div>
 
-      <div className="photo-grid hidden md:grid">
-        {visible.map(item => {
-          const index = items.findIndex(entry => entry.image === item.image)
-          return (
-            <figure key={item.image} className="gallery-card">
-              <button type="button" className="block w-full" onClick={() => onOpen(index)}>
-                <img
-                  src={item.image}
-                  alt={item.alt}
-                  style={{ objectPosition: item.position }}
-                  loading="lazy"
-                  decoding="async"
-                />
+      <div className="photo-showcase hidden md:block">
+        {featured ? (
+          <figure className="photo-feature">
+            <button type="button" className="photo-frame" onClick={() => onOpen(0)}>
+              <PhotoPicture item={featured} sizes="(max-width: 1200px) 92vw, 1100px" eager />
+              <figcaption className="photo-caption">{featured.text}</figcaption>
+            </button>
+          </figure>
+        ) : null}
+        <div className="photo-masonry">
+          {rest.map((item, index) => (
+            <figure key={item.image} className="photo-masonry-card">
+              <button type="button" className="photo-frame" onClick={() => onOpen(index + 1)}>
+                <PhotoPicture item={item} sizes="(max-width: 1100px) 46vw, 360px" />
+                <figcaption className="photo-caption">{item.text}</figcaption>
               </button>
-              <figcaption className="gallery-caption">{item.text}</figcaption>
             </figure>
-          )
-        })}
-      </div>
-
-      {items.length > DESKTOP_PREVIEW ? (
-        <div className="photo-more hidden md:flex">
-          <button
-            type="button"
-            className="btn-ghost"
-            aria-expanded={expanded}
-            onClick={() => setExpanded(value => !value)}
-          >
-            {expanded ? showLess : showMore}
-          </button>
+          ))}
         </div>
-      ) : null}
+      </div>
     </div>
   )
 }

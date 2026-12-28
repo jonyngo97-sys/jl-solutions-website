@@ -6,7 +6,7 @@ The live site uses Jony Ngo’s own photographs, workshop videos, and real produ
 - Events: Jony Ngo’s own wedding photograph of a bride and groom. The file lives in `web/public/assets/event-wedding-couple.webp`.
 - Photo & Film: Jony Ngo’s own restaurant and café photography from Berlin clients (Warung Beruang, Phở Dô, Lạc Atelier Cafe, Vue Bistro, WeiDaoJia). These files live in `web/public/assets/photo-*.webp`.
 - Digital: real JL Growth AI dashboard and Smart QR portal screenshots for the sample restaurant Restaurant Muster / JL0001 (`growth-ai-dashboard.webp`, `smartqr-guest-*`, `smartqr-admin-*`). Window scrollbars were cropped, and the inner admin sidebar scrollbar was removed from those screenshots.
-- Homepage hero: a black-and-gold stack of the Sushi House slate coaster, the reindeer figures, and the Restaurant Muster Smart QR guest page. Social previews use `laser-sushi-house-slate.webp`.
+- Homepage hero: a black-and-gold stack of Vue Bistro food and interior photographs and the wedding photograph. Social previews use `photo-vue-bistro-dark-hero.webp`.
 
 Removed from the repository:
 

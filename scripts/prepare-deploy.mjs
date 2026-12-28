@@ -2,6 +2,66 @@ import { cp, mkdir, readdir, readFile, writeFile, access } from 'node:fs/promise
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 
+const localizedMeta = {
+  en: {
+    title: 'JL Solutions | Photography & Video Berlin',
+    description: 'Photography and video for restaurants, hotels and events in Berlin.'
+  },
+  vi: {
+    title: 'JL Solutions | Nhiếp ảnh & Video Berlin',
+    description: 'Nhiếp ảnh và video cho nhà hàng, khách sạn và sự kiện tại Berlin.'
+  }
+};
+
+const serviceMeta = {
+  gravur: {
+    de: { title: 'Lasergravur & individuelle Produkte in Berlin | JL Solutions', description: 'Individuelle Lasergravuren, Zuschnitte, Schilder und personalisierte Produkte aus Berlin.' },
+    en: { title: 'Laser engraving and custom products in Berlin | JL Solutions', description: 'Custom laser engraving, cutting, signs and personalised products from Berlin.' },
+    vi: { title: 'Khắc laser và sản phẩm riêng tại Berlin | JL Solutions', description: 'Khắc laser, cắt, biển hiệu và sản phẩm cá nhân hóa từ Berlin.' }
+  },
+  events: {
+    de: { title: 'Events & Decor in Berlin | JL Solutions', description: 'Individuelle Dekoration und Planung für Hochzeiten, Feiern und Firmenveranstaltungen in Berlin.' },
+    en: { title: 'Events and decor in Berlin | JL Solutions', description: 'Custom decoration and planning for weddings, celebrations and company events in Berlin.' },
+    vi: { title: 'Sự kiện và trang trí tại Berlin | JL Solutions', description: 'Trang trí và lên kế hoạch cho đám cưới, buổi tiệc và sự kiện công ty tại Berlin.' }
+  },
+  'photo-film': {
+    de: { title: 'Fotografie & Video in Berlin | JL Solutions', description: 'Fotografie und Video für Gastronomie, Hotels und Events in Berlin.' },
+    en: { title: 'Photography and video in Berlin | JL Solutions', description: 'Photography and video for restaurants, hotels and events in Berlin.' },
+    vi: { title: 'Nhiếp ảnh và video tại Berlin | JL Solutions', description: 'Nhiếp ảnh và video cho nhà hàng, khách sạn và sự kiện tại Berlin.' }
+  },
+  'smart-qr': {
+    de: { title: 'Smart QR für Restaurants | JL Solutions', description: 'Smart QR bringt Speisekarte und Gästeinformationen mit einem Scan direkt auf den Tisch.' },
+    en: { title: 'Smart QR for restaurants | JL Solutions', description: 'Smart QR puts the menu and guest information on the table with a single scan.' },
+    vi: { title: 'Smart QR cho nhà hàng | JL Solutions', description: 'Smart QR đưa thực đơn và thông tin khách lên bàn chỉ với một lần quét.' }
+  },
+  'growth-ai': {
+    de: { title: 'Growth AI für Restaurants | JL Solutions', description: 'Growth AI bündelt Nachrichten, Kalender und Ergebnisse an einem Ort.' },
+    en: { title: 'Growth AI for restaurants | JL Solutions', description: 'Growth AI brings messages, calendar and results together in one place.' },
+    vi: { title: 'Growth AI cho nhà hàng | JL Solutions', description: 'Growth AI gom tin nhắn, lịch và kết quả marketing tại một nơi.' }
+  },
+  digital: {
+    de: { title: 'Smart QR & Growth AI | JL Solutions', description: 'Smart QR, digitale Speisekarten und Growth AI für Ihr Marketing.' },
+    en: { title: 'Smart QR and Growth AI | JL Solutions', description: 'Smart QR, digital menus and Growth AI for your marketing.' },
+    vi: { title: 'Smart QR và Growth AI | JL Solutions', description: 'Smart QR, thực đơn số và Growth AI cho marketing của bạn.' }
+  }
+};
+
+function applyMeta(html, meta) {
+  return html
+    .replace(/<title>[^<]*<\/title>/, `<title>${meta.title}</title>`)
+    .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${meta.description}" />`)
+    .replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${meta.title}" />`)
+    .replace(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${meta.description}" />`);
+}
+
+function localizeHome(html, lang) {
+  return applyMeta(html.replace('lang="de"', `lang="${lang}"`), localizedMeta[lang]);
+}
+
+function serviceHtml(html, route, lang) {
+  return applyMeta(html, serviceMeta[route][lang]);
+}
+
 function run(command, args, cwd) {
   const result = spawnSync(command, args, { cwd, stdio: 'inherit' });
   if (result.status !== 0) process.exit(result.status || 1);
@@ -32,24 +92,27 @@ const localizedHomes = [
 ];
 for (const [folder, lang] of localizedHomes) {
   await mkdir(join('dist', folder), { recursive: true });
-  const localized = (await readFile('dist/index.html', 'utf8')).replace('lang="de"', `lang="${lang}"`);
+  const localized = localizeHome(await readFile('dist/index.html', 'utf8'), lang);
   await writeFile(join('dist', folder, 'index.html'), localized);
   await writeFile(`dist/${folder}.html`, localized);
 }
 
 const productRoutes = ['smart-qr', 'growth-ai', 'digital', 'photo-film', 'events', 'gravur'];
 const localizedRoutes = ['impressum', 'datenschutz', 'nutzungsbedingungen', ...productRoutes];
+const homeHtml = await readFile('dist/index.html', 'utf8');
 for (const route of productRoutes) {
   await mkdir(join('dist', route), { recursive: true });
-  await cp('dist/index.html', `dist/${route}.html`);
-  await cp('dist/index.html', join('dist', route, 'index.html'));
+  const html = serviceHtml(homeHtml, route, 'de');
+  await writeFile(`dist/${route}.html`, html);
+  await writeFile(join('dist', route, 'index.html'), html);
 }
 for (const [folder, lang] of localizedHomes) {
-  const localized = (await readFile('dist/index.html', 'utf8')).replace('lang="de"', `lang="${lang}"`);
+  const localized = localizeHome(homeHtml, lang);
   for (const route of localizedRoutes) {
     await mkdir(join('dist', folder, route), { recursive: true });
-    await writeFile(join('dist', folder, `${route}.html`), localized);
-    await writeFile(join('dist', folder, route, 'index.html'), localized);
+    const html = productRoutes.includes(route) ? serviceHtml(localized, route, lang) : localized;
+    await writeFile(join('dist', folder, `${route}.html`), html);
+    await writeFile(join('dist', folder, route, 'index.html'), html);
   }
 }
 
@@ -86,15 +149,20 @@ const scripts = (await readdir('dist/assets')).filter(name => name.endsWith('.js
 let bundle = '';
 for (const file of scripts) bundle += await readFile(join('dist/assets', file), 'utf8');
 for (const needle of [
-  'Handwerk und Gestaltung.',
-  'Craft and design.',
-  'Chế tác và thiết kế.',
+  'Fotografie & Video',
+  'Photography & video',
+  'Nhiếp ảnh & video',
+  'Portfolio ansehen',
+  'Shooting anfragen',
   'Kosten und Ablauf klären wir im Angebot.',
   'Growth AI bündelt Nachrichten, Kalender und Ergebnisse an einem Ort.',
   'Kleinunternehmer gemäß § 19 UStG',
   'jonyngo@jlsolutions.info',
   'jl:enquiry',
-  'Jony Ngo'
+  'Jony Ngo',
+  'Ihre Idee. Präzise gefertigt.',
+  'Speisekarte und Gästeinformationen per Scan.',
+  'Nachrichten, Kalender und Ergebnisse an einem Ort.'
 ]) {
   if (!bundle.includes(needle)) throw new Error(`Der Build enthält nicht: ${needle}`);
 }
