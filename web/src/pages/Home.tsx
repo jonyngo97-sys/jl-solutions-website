@@ -68,7 +68,7 @@ export default function Home() {
       <section id="start" className="relative flex min-h-[100svh] items-end overflow-hidden px-5 pb-12 pt-32 lg:min-h-[86svh] lg:items-center lg:pb-10 lg:pt-24 sm:px-10">
         {reduced ? (
           <img
-            src="/assets/photo-vue-bistro-dark-hero.webp"
+            src="/assets/photo-phodo-dark-hero.webp"
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
           />
@@ -145,59 +145,35 @@ export default function Home() {
                 {copy.heroSecondary}
               </a>
             </div>
-            <div className="hero-mobile-stack relative mt-8 h-52 lg:hidden" aria-label={copy.heroProductsAlt}>
+            <figure className="hero-photo mt-8 lg:hidden">
+              <picture>
+                <source type="image/avif" srcSet="/assets/photo-phodo-dark-hero-960.avif 960w, /assets/photo-phodo-dark-hero.avif 1600w" sizes="92vw" />
+                <img
+                  src="/assets/photo-phodo-dark-hero.webp"
+                  srcSet="/assets/photo-phodo-dark-hero-960.webp 960w, /assets/photo-phodo-dark-hero.webp 1600w"
+                  sizes="92vw"
+                  alt={copy.heroProductsAlt}
+                  width={1600}
+                  height={1067}
+                  decoding="async"
+                />
+              </picture>
+            </figure>
+          </div>
+          <figure className="hero-photo hidden lg:block">
+            <picture>
+              <source type="image/avif" srcSet="/assets/photo-beruang-dark-moody.avif" />
               <img
-                src="/assets/photo-vue-bistro-dark-hero.webp"
-                alt={copy.heroProductsAlt}
-                className="hero-stack-card left-0 top-3 h-[11.4rem] w-[58%] -rotate-2"
-                width={1600}
-                height={1067}
-                decoding="async"
-              />
-              <img
-                src="/assets/event-wedding-couple.webp"
+                src="/assets/photo-beruang-dark-moody.webp"
+                srcSet="/assets/photo-beruang-dark-moody-960.webp 960w, /assets/photo-beruang-dark-moody.webp 1067w"
+                sizes="420px"
                 alt={copy.heroWorkshopAlt}
-                className="hero-stack-card right-0 top-0 h-[7.4rem] w-[52%] rotate-2"
-                width={1500}
-                height={1500}
+                width={1067}
+                height={1600}
                 decoding="async"
               />
-              <img
-                src="/assets/photo-vue-bistro-interior.webp"
-                alt={copy.heroQrAlt}
-                className="hero-stack-card bottom-0 right-1 h-[6.6rem] w-[48%] -rotate-1 object-cover"
-                width={1600}
-                height={1067}
-                decoding="async"
-              />
-            </div>
-          </div>
-          <div className="relative hidden h-[560px] lg:block">
-            <img
-              src="/assets/event-wedding-couple.webp"
-              alt={copy.heroWorkshopAlt}
-              className="hero-stack-card right-2 top-2 h-[15.5rem] w-[78%] -rotate-3 object-cover"
-              width={1500}
-              height={1500}
-              decoding="async"
-            />
-            <img
-              src="/assets/photo-vue-bistro-dark-hero.webp"
-              alt={copy.heroProductsAlt}
-              className="hero-stack-card left-0 top-[11.5rem] h-[14.5rem] w-[70%] rotate-2"
-              width={1600}
-              height={1067}
-              decoding="async"
-            />
-            <img
-              src="/assets/photo-vue-bistro-interior.webp"
-              alt={copy.heroQrAlt}
-              className="hero-stack-card bottom-1 right-0 h-[13.75rem] w-[62%] rotate-1 object-cover"
-              width={1600}
-              height={1067}
-              decoding="async"
-            />
-          </div>
+            </picture>
+          </figure>
         </div>
       </section>
 
@@ -255,7 +231,7 @@ export default function Home() {
               intensity={0.18}
               borderGlow={0.72}
             >
-              <img src={item.image} alt={item.alt} className="aspect-[16/10] w-full object-cover" loading="lazy" decoding="async" />
+              <img src={item.image} alt={item.alt} className="aspect-[4/5] w-full object-contain bg-[#0b0b0d]" loading="lazy" decoding="async" />
               <div className="p-5">
                 <h3 className="text-xl font-semibold">
                   <GoldText text={item.title} />

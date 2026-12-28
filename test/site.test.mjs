@@ -37,7 +37,7 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
     'laser-family-reindeer-wide.webp',
     'laser-engrave-wrenches.mp4',
     'laser-engrave-reindeer.mp4',
-    'photo-vue-bistro-dark-hero.webp',
+    'photo-phodo-dark-hero.webp',
     'photo-phodo-dark-hero.webp',
     'photo-lac-atelier-drinks.webp',
     'event-wedding-couple.webp',
@@ -58,7 +58,7 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   assert.match(eventsCard, /event-wedding-couple\.webp/);
   assert.equal(eventsCard.includes('stock-events'), false);
   const photoFilmCard = site.split("key: 'photo-film'")[1].split("key: 'digital'")[0];
-  assert.match(photoFilmCard, /photo-vue-bistro-dark-hero\.webp/);
+  assert.match(photoFilmCard, /photo-phodo-dark-hero\.webp/);
   assert.equal(photoFilmCard.includes('jl-workshop-engraving'), false);
   assert.equal(photoFilmCard.includes('laser-'), false);
   assert.match(home, /id="laser-cut"/);
@@ -67,9 +67,11 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   assert.match(home, /photoFilmGallery/);
   assert.equal(home.includes('jl-hero-products'), false);
   assert.equal(home.includes('jl-workshop-engraving'), false);
-  assert.match(home, /photo-vue-bistro-dark-hero\.webp/);
+  assert.match(home, /photo-phodo-dark-hero\.webp/);
+  assert.equal(home.includes('photo-lac-atelier-cafe-hero'), false);
+  assert.equal(home.includes('photo-vue-bistro-dark-hero'), false);
   assert.match(home, /event-wedding-couple\.webp/);
-  assert.match(home, /hero-mobile-stack/);
+  assert.match(home, /hero-photo/);
   assert.equal(home.includes('€'), false);
   await assert.rejects(() => access(new URL('../web/public/assets/jl-hero-products.webp', import.meta.url)));
   await assert.rejects(() => access(new URL('../web/public/assets/jl-workshop-engraving.webp', import.meta.url)));
@@ -88,9 +90,11 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   const css = await read('web/src/index.css');
   const copy = await read('web/src/content/copy.ts');
   assert.match(gallery, /photo-carousel/);
-  assert.match(gallery, /loading="lazy"/);
+  assert.match(gallery, /loading=\{eager \? 'eager' : 'lazy'\}/);
   assert.match(css, /scroll-snap-type:\s*x mandatory/);
-  assert.match(css, /flex:\s*0 0 85%/);
+  assert.match(css, /flex:\s*0 0 92%/);
+  assert.match(css, /object-fit:\s*contain/);
+  assert.match(gallery, /photo-masonry/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(copy, /Mehr anzeigen/);
   assert.match(copy, /Show more/);
