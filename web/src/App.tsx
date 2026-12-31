@@ -90,8 +90,16 @@ function Frame({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-6xl flex-col gap-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="text-lg font-medium tracking-tight text-[#f7f1e8]">JL Solutions · Berlin</p>
+              <p className="text-lg font-medium tracking-tight text-[#f7f1e8]">JL Solutions</p>
               <p className="mt-2 max-w-md leading-relaxed">{copy.footerTagline}</p>
+              <p className="mt-3 leading-relaxed">
+                Herzbergstraße 128<br />
+                Halle 1, Raum 113<br />
+                10365 Berlin
+              </p>
+              <p className="mt-2">
+                <a className="footer-link" href="tel:+4915233953121">+49 152 33953121</a>
+              </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
               <a className="footer-link" href="https://www.instagram.com/jl_solutions.de/" rel="noreferrer" target="_blank">

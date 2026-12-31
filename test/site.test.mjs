@@ -26,7 +26,10 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   assert.equal(calculator.includes('€'), false);
   assert.equal(home.includes('QuoteCalculator'), false);
   assert.match(combined, /Herzbergstraße 128/);
-  assert.match(combined, /0178 4806907/);
+  assert.match(combined, /Halle 1, Raum 113/);
+  assert.match(combined, /10365 Berlin/);
+  assert.equal(combined.includes('0178 4806907'), false);
+  assert.equal(legal.includes('0178 4806907'), false);
   assert.equal(combined.includes('€'), false);
   for (const image of [
     'laser-family-reindeer-wide.webp',
@@ -218,6 +221,68 @@ test('service routes render their own pages instead of the photography homepage'
   assert.match(routes, /Ý tưởng của bạn, gia công chính xác\./);
   assert.match(routes, /Speisekarte und Gästeinformationen per Scan\./);
   assert.match(routes, /Messages, calendar and results in one place\./);
+});
+
+test('local business schema and Google contact links are present without prices', async () => {
+  const html = await read('web/index.html');
+  const home = await read('web/src/pages/Home.tsx');
+  const copy = await read('web/src/content/copy.ts');
+  const map = await read('web/src/components/GoogleMapEmbed.tsx');
+  const footer = await read('web/src/App.tsx');
+  const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(match, 'JSON-LD script is missing');
+  const data = JSON.parse(match[1]);
+  assert.equal(data['@type'], 'LocalBusiness');
+  assert.deepEqual(data.additionalType, [
+    'https://schema.org/ProfessionalService',
+    'https://schema.org/Photographer'
+  ]);
+  assert.equal(data.name, 'JL Solutions');
+  assert.equal(data.url, 'https://jlsolutions.info');
+  assert.equal(data.telephone, '+49 152 33953121');
+  assert.equal(data.email, 'jonyngo@jlsolutions.info');
+  assert.equal(data.foundingDate, '2026-12-15');
+  assert.equal(data.address.streetAddress, 'Herzbergstraße 128, Halle 1, Raum 113');
+  assert.equal(data.address.postalCode, '10365');
+  assert.equal(data.address.addressLocality, 'Berlin');
+  assert.equal(data.address.addressCountry, 'DE');
+  assert.equal(data.areaServed.name, 'Berlin');
+  assert.deepEqual(data.openingHoursSpecification[0].dayOfWeek, [
+    'Monday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+    'Sunday'
+  ]);
+  assert.equal(data.openingHoursSpecification[0].opens, '10:00');
+  assert.equal(data.openingHoursSpecification[0].closes, '20:00');
+  assert.deepEqual(data.sameAs, [
+    'https://www.instagram.com/jl_solutions.de/',
+    'https://share.google/4CabWwFON6zTH44FG'
+  ]);
+  assert.equal('priceRange' in data, false);
+  assert.equal('offers' in data, false);
+  assert.match(html, /jl-logo-transparent\.png/);
+  assert.match(html, /photo-phodo-dark-hero\.webp/);
+  assert.match(home, /GoogleMapEmbed/);
+  assert.match(home, /https:\/\/share\.google\/4CabWwFON6zTH44FG/);
+  assert.match(home, /https:\/\/g\.page\/r\/CW0xmfSWgDxQEBM\/review/);
+  assert.match(map, /maps\.google\.com\/maps\?q=/);
+  assert.match(map, /JL Solutions, Herzbergstraße 128, 10365 Berlin/);
+  assert.match(map, /loading="lazy"/);
+  assert.match(map, /setLoaded\(true\)/);
+  assert.equal(map.includes('maps.googleapis.com'), false);
+  assert.match(copy, /Auf Google ansehen/);
+  assert.match(copy, /Bewertung schreiben/);
+  assert.match(copy, /View on Google/);
+  assert.match(copy, /Write a review/);
+  assert.match(copy, /Xem trên Google/);
+  assert.match(copy, /Viết đánh giá/);
+  assert.match(footer, /Herzbergstraße 128/);
+  assert.match(footer, /\+49 152 33953121/);
+  assert.match(await read('web/src/content/legal.json'), /\+49 152 33953121/);
+  await access(new URL('../web/public/assets/jl-logo-transparent.png', import.meta.url));
 });
 
 test('homepage is assembled from the free React Bits components', async () => {

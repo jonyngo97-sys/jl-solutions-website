@@ -101,6 +101,11 @@ export type Copy = {
   lightboxNext: string
   instagramLabel: string
   languageAria: string
+  googleView: string
+  googleReview: string
+  mapTitle: string
+  mapNote: string
+  mapLoad: string
 }
 
 const de: Copy = {
@@ -271,7 +276,12 @@ const de: Copy = {
   lightboxPrev: 'Vorheriges Bild',
   lightboxNext: 'Nächstes Bild',
   instagramLabel: 'INSTAGRAM',
-  languageAria: 'Sprache wählen'
+  languageAria: 'Sprache wählen',
+  googleView: 'Auf Google ansehen',
+  googleReview: 'Bewertung schreiben',
+  mapTitle: 'JL Solutions auf Google Maps',
+  mapNote: 'Die Karte wird erst nach Ihrem Klick von Google geladen. Dabei kann Google Ihre IP-Adresse verarbeiten.',
+  mapLoad: 'Karte laden'
 }
 
 const en: Copy = {
@@ -442,7 +452,12 @@ const en: Copy = {
   lightboxPrev: 'Previous image',
   lightboxNext: 'Next image',
   instagramLabel: 'INSTAGRAM',
-  languageAria: 'Choose language'
+  languageAria: 'Choose language',
+  googleView: 'View on Google',
+  googleReview: 'Write a review',
+  mapTitle: 'JL Solutions on Google Maps',
+  mapNote: 'The map loads from Google only after you click. Google may then process your IP address.',
+  mapLoad: 'Load map'
 }
 
 const vi: Copy = {
@@ -613,7 +628,12 @@ const vi: Copy = {
   lightboxPrev: 'Ảnh trước',
   lightboxNext: 'Ảnh tiếp theo',
   instagramLabel: 'INSTAGRAM',
-  languageAria: 'Chọn ngôn ngữ'
+  languageAria: 'Chọn ngôn ngữ',
+  googleView: 'Xem trên Google',
+  googleReview: 'Viết đánh giá',
+  mapTitle: 'JL Solutions trên Google Maps',
+  mapNote: 'Bản đồ chỉ được tải từ Google sau khi bạn bấm. Khi đó Google có thể xử lý địa chỉ IP của bạn.',
+  mapLoad: 'Tải bản đồ'
 }
 
 export const copies: Record<Locale, Copy> = { de, en, vi }
