@@ -1,3 +1,5 @@
+import { eventClubName } from './content/eventClub'
+
 export const siteOrigin = 'https://jlsolutions.info'
 
 export type SeoPage = {
@@ -50,10 +52,10 @@ export function seoFor(pathname: string): SeoPage {
         ? { title: 'Video món ăn và reel Berlin | JL Solutions', description: 'Video món ăn và reel cho nhà hàng, quán cà phê và quán bar tại Berlin.' }
         : { title: 'Food-Video und Reels Berlin | JL Solutions', description: 'Food-Video und Reels für Restaurants, Cafés und Bars in Berlin.' },
     '/eventfotografie-berlin/': locale === 'en'
-      ? { title: 'Event photography Berlin | JL Solutions', description: 'Event photography and video for seminars, celebrations and company events in Berlin.' }
+      ? { title: 'Event photography Berlin | JL Solutions', description: `Event photography and video in Berlin, including club events at ${eventClubName}.` }
       : locale === 'vi'
-        ? { title: 'Chụp ảnh sự kiện Berlin | JL Solutions', description: 'Chụp ảnh và quay video sự kiện cho hội thảo, tiệc và sự kiện công ty tại Berlin.' }
-        : { title: 'Eventfotografie Berlin | JL Solutions', description: 'Eventfotografie und Eventvideo für Seminare, Feiern und Firmenveranstaltungen in Berlin.' },
+        ? { title: 'Chụp ảnh sự kiện Berlin | JL Solutions', description: `Chụp ảnh và quay video sự kiện tại Berlin, trong đó có các đêm nhạc tại ${eventClubName}.` }
+        : { title: 'Eventfotografie Berlin | JL Solutions', description: `Eventfotografie und Eventvideo in Berlin, unter anderem für Club-Events im ${eventClubName}.` },
     '/events/': locale === 'en'
       ? { title: 'Events and decor in Berlin | JL Solutions', description: 'Custom decoration and planning for weddings, celebrations and company events in Berlin.' }
       : locale === 'vi'

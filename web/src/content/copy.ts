@@ -1,4 +1,5 @@
 import type { Locale } from '@/locale'
+import { eventClubFaq } from '@/content/eventClub'
 
 export type ServiceCopy = {
   title: string
@@ -283,7 +284,7 @@ const de: Copy = {
     },
     {
       q: 'Fotografiert JL Solutions auch Events?',
-      a: 'Ja. Wir fotografieren und filmen Events in Berlin, zum Beispiel Seminare und Feiern.'
+      a: eventClubFaq('de')
     },
     {
       q: 'Wie kann ich ein Shooting anfragen?',
@@ -498,7 +499,7 @@ const en: Copy = {
     },
     {
       q: 'Does JL Solutions also photograph events?',
-      a: 'Yes. We photograph and film events in Berlin, for example seminars and celebrations.'
+      a: eventClubFaq('en')
     },
     {
       q: 'How can I request a shoot?',
@@ -713,7 +714,7 @@ const vi: Copy = {
     },
     {
       q: 'JL Solutions có chụp sự kiện không?',
-      a: 'Có. Chúng tôi chụp ảnh và quay phim sự kiện tại Berlin, ví dụ hội thảo và buổi tiệc.'
+      a: eventClubFaq('vi')
     },
     {
       q: 'Làm sao để đặt một buổi chụp?',

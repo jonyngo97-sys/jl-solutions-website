@@ -146,6 +146,153 @@ export const photoFilmGallery = [
   }
 ] as const
 
+export const eventClubGallery = [
+  {
+    image: '/assets/event-club-01.webp',
+    text: 'Publikum',
+    textEn: 'Crowd',
+    textVi: 'Khán giả',
+    alt: 'Konzert-Fotografie Berlin: Publikum mit Handylichtern und Schildern im Club',
+    altEn: 'Concert photography Berlin: crowd with phone lights and signs in the club',
+    altVi: 'Ảnh hòa nhạc Berlin: khán giả với đèn điện thoại và biển hiệu trong club',
+    position: 'center center',
+    width: 2048,
+    height: 1366
+  },
+  {
+    image: '/assets/event-club-04.webp',
+    text: 'Bühne',
+    textEn: 'Stage',
+    textVi: 'Sân khấu',
+    alt: 'Eventfotografie Berlin: Auftritt auf der Clubbühne mit Nebel und Scheinwerfern',
+    altEn: 'Event photography Berlin: club stage performance with haze and spotlights',
+    altVi: 'Ảnh sự kiện Berlin: biểu diễn trên sân khấu club với khói và đèn chiếu',
+    position: 'center 28%',
+    width: 2048,
+    height: 1365
+  },
+  {
+    image: '/assets/event-club-03.webp',
+    text: 'DJ',
+    textEn: 'DJ',
+    textVi: 'DJ',
+    alt: 'Club-Fotografie Berlin: DJ mit Sonnenbrille am Mischpult',
+    altEn: 'Club photography Berlin: DJ in sunglasses at the mixing desk',
+    altVi: 'Ảnh club Berlin: DJ đeo kính râm tại bàn mixer',
+    position: 'center 20%',
+    width: 1366,
+    height: 2048
+  },
+  {
+    image: '/assets/event-club-08.webp',
+    text: 'Live',
+    textEn: 'Live',
+    textVi: 'Live',
+    alt: 'Konzert-Fotografie Berlin: Auftritt vor einer großen Leinwand, Publikum mit Handys',
+    altEn: 'Concert photography Berlin: performance in front of a large screen, crowd holding phones',
+    altVi: 'Ảnh hòa nhạc Berlin: biểu diễn trước màn hình lớn, khán giả giơ điện thoại',
+    position: 'center 30%',
+    width: 1319,
+    height: 710
+  },
+  {
+    image: '/assets/event-club-07.webp',
+    text: 'Live',
+    textEn: 'Live',
+    textVi: 'Live',
+    alt: 'Eventfotografie Berlin: Sänger mit Mikrofon auf der Bühne, schwarzweiß',
+    altEn: 'Event photography Berlin: singer with a microphone on stage, in black and white',
+    altVi: 'Ảnh sự kiện Berlin: ca sĩ cầm micro trên sân khấu, ảnh đen trắng',
+    position: 'center 18%',
+    width: 1320,
+    height: 1662
+  },
+  {
+    image: '/assets/event-club-05.webp',
+    text: 'DJ',
+    textEn: 'DJ',
+    textVi: 'DJ',
+    alt: 'Club-Fotografie Berlin: DJ mit Sonnenbrille am Pult, im Profil',
+    altEn: 'Club photography Berlin: DJ in sunglasses at the decks, in profile',
+    altVi: 'Ảnh club Berlin: DJ đeo kính râm tại bàn điều khiển, nhìn nghiêng',
+    position: 'center center',
+    width: 2048,
+    height: 1366
+  },
+  {
+    image: '/assets/event-club-09.webp',
+    text: 'Portrait',
+    textEn: 'Portrait',
+    textVi: 'Chân dung',
+    alt: 'Eventfotografie Berlin: Porträt im Publikum zwischen Handys und Bühnenlicht',
+    altEn: 'Event photography Berlin: portrait in the crowd among phones and stage light',
+    altVi: 'Ảnh sự kiện Berlin: chân dung giữa khán giả, điện thoại và ánh đèn sân khấu',
+    position: 'center 35%',
+    width: 2048,
+    height: 1366
+  },
+  {
+    image: '/assets/event-club-10.webp',
+    text: 'DJ',
+    textEn: 'DJ',
+    textVi: 'DJ',
+    alt: 'Club-Fotografie Berlin: DJ mit Stirnband und Sonnenbrille im Scheinwerferlicht',
+    altEn: 'Club photography Berlin: DJ with a headband and sunglasses in spotlight',
+    altVi: 'Ảnh club Berlin: DJ đội băng đô và kính râm dưới đèn chiếu',
+    position: 'center 32%',
+    width: 1320,
+    height: 1752
+  },
+  {
+    image: '/assets/event-club-11.webp',
+    text: 'Portrait',
+    textEn: 'Portrait',
+    textVi: 'Chân dung',
+    alt: 'Konzert-Fotografie Berlin: Nahaufnahme eines Sängers mit Mikrofon im farbigen Licht',
+    altEn: 'Concert photography Berlin: close portrait of a singer with a microphone in coloured light',
+    altVi: 'Ảnh hòa nhạc Berlin: cận cảnh ca sĩ cầm micro trong ánh đèn màu',
+    position: 'center 22%',
+    width: 1320,
+    height: 1418
+  },
+  {
+    image: '/assets/event-club-12.webp',
+    text: 'DJ',
+    textEn: 'DJ',
+    textVi: 'DJ',
+    alt: 'Club-Fotografie Berlin: DJ mit Sonnenbrille im grünen Nebel',
+    altEn: 'Club photography Berlin: DJ in sunglasses in green haze',
+    altVi: 'Ảnh club Berlin: DJ đeo kính râm trong làn khói xanh',
+    position: 'center 28%',
+    width: 1366,
+    height: 2048
+  },
+  {
+    image: '/assets/event-club-02.webp',
+    text: 'Bühne',
+    textEn: 'Stage',
+    textVi: 'Sân khấu',
+    alt: 'Eventfotografie Berlin: zwei Künstler auf der Bühne, einer filmt mit dem Handy',
+    altEn: 'Event photography Berlin: two performers on stage, one filming with a phone',
+    altVi: 'Ảnh sự kiện Berlin: hai nghệ sĩ trên sân khấu, một người quay bằng điện thoại',
+    position: 'center 30%',
+    width: 2048,
+    height: 1365
+  },
+  {
+    image: '/assets/event-club-06.webp',
+    text: 'Club',
+    textEn: 'Club',
+    textVi: 'Club',
+    alt: 'Eventfotografie Berlin: Blick von oben auf die Tanzfläche und die Lichtshow',
+    altEn: 'Event photography Berlin: view from above of the dance floor and light show',
+    altVi: 'Ảnh sự kiện Berlin: nhìn từ trên xuống sàn nhảy và màn trình diễn ánh sáng',
+    position: 'center center',
+    width: 1148,
+    height: 586
+  }
+] as const
+
 export const laserPhotos = [
   {
     image: '/assets/laser-sushi-house-slate.webp',
