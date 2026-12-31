@@ -13,7 +13,7 @@ import ShinyText from '@/components/ShinyText'
 import SpotlightCard from '@/components/SpotlightCard'
 import SplitText from '@/components/SplitText'
 import { copyFor } from '@/content/copy'
-import { photoFilmGallery, quoteNote, steps, vatNote } from '@/content/site'
+import { partnerMarks, photoFilmGallery, quoteNote, steps, vatNote } from '@/content/site'
 import { homePath, localeFromPath } from '@/locale'
 import { openEnquiry, useReducedMotion } from '@/motion'
 
@@ -57,7 +57,7 @@ export default function Home() {
   const photoItems: LightboxItem[] = photoFilmGallery.map(item => ({
     src: item.image,
     alt: locale === 'en' ? item.altEn : locale === 'vi' ? item.altVi : item.alt,
-    caption: item.text
+    caption: locale === 'en' ? item.textEn : locale === 'vi' ? item.textVi : item.text
   }))
   const processSteps = locale === 'de' ? steps : [
     { title: locale === 'en' ? 'Enquire' : 'Đặt lịch', body: locale === 'en' ? 'You name the place, the date and what the shoot should show.' : 'Bạn nêu địa điểm, thời gian và điều buổi chụp cần thể hiện.' },
@@ -198,6 +198,7 @@ export default function Home() {
         <PhotoFilmGallery
           items={photoFilmGallery.map(item => ({
             ...item,
+            text: locale === 'en' ? item.textEn : locale === 'vi' ? item.textVi : item.text,
             alt: locale === 'en' ? item.altEn : locale === 'vi' ? item.altVi : item.alt
           }))}
           showMore={copy.photoShowMore}
@@ -318,6 +319,25 @@ export default function Home() {
             </details>
           ))}
         </div>
+      </section>
+
+      <section id="partner" className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
+        <p className="text-xs tracking-[0.22em] text-zinc-400">{copy.partnersEyebrow}</p>
+        <GoldHeading text={copy.partnersTitle} className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl" />
+        <p className="mt-3 max-w-xl text-sm text-zinc-300">{copy.partnersLead}</p>
+        <ul className="partner-row mt-8">
+          {partnerMarks.map(partner => (
+            <li key={partner.name}>
+              {'logo' in partner ? (
+                <span className="partner-logo">
+                  <img src={partner.logo} alt={partner.name} width={96} height={96} loading="lazy" decoding="async" />
+                </span>
+              ) : (
+                <span className="partner-wordmark">{partner.name}</span>
+              )}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section id="kontakt" className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-16 sm:py-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">

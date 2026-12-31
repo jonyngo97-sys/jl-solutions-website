@@ -32,6 +32,7 @@ export default function CssMarquee({ texts, label }: { texts: readonly [string, 
     <section ref={rootRef} className="css-marquee" aria-label={label}>
       <MarqueeRow text={texts[0]} />
       <MarqueeRow text={texts[1]} reverse />
+      <p className="css-marquee-static">{label}</p>
     </section>
   )
 }

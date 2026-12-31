@@ -16,6 +16,16 @@ section[id] { scroll-margin-top: 7.25rem; }
 .css-marquee {
   overflow: hidden;
 }
+.css-marquee-static {
+  display: none;
+  margin: 0;
+  padding: 0 1.25rem;
+  text-align: center;
+  color: #f4f4f5;
+  font-size: 1.35rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
 .css-marquee-row {
   overflow: hidden;
   min-height: 2.5rem;
@@ -58,12 +68,48 @@ section[id] { scroll-margin-top: 7.25rem; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .css-marquee-row { display: none; }
+  .css-marquee-static { display: block; }
   .css-marquee-track {
     animation: none;
     transform: none;
     will-change: auto;
   }
 }
+.partner-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.4rem 2rem;
+}
+.partner-logo,
+.partner-wordmark {
+  display: flex;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+}
+.partner-logo img {
+  display: block;
+  height: 3rem;
+  width: auto;
+  max-width: 9rem;
+  object-fit: contain;
+  filter: grayscale(1) brightness(1.15);
+  opacity: 0.88;
+  transition: filter 180ms ease, opacity 180ms ease;
+}
+.partner-logo:hover img {
+  filter: none;
+  opacity: 1;
+}
+.partner-wordmark {
+  color: #f7f1e8;
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+.partner-wordmark:hover { color: #f5d089; }
 
 .hero-kicker {
   letter-spacing: 0.28em;

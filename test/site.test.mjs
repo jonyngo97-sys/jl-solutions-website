@@ -318,7 +318,7 @@ test('the productions grid has six cards and the Events card links to event phot
   for (const block of blocks) {
     assert.equal((block.match(/title:/g) || []).length, 6);
     assert.match(block, /event-club-01\.webp/);
-    assert.match(block, /href: '\/eventfotografie-berlin\/'/);
+    assert.match(block, /href:\s*'\/eventfotografie-berlin\/'/);
   }
   assert.match(copy, /Clubnights, Konzerte und Firmenevents/);
   assert.match(copy, /Club nights, concerts and company events/);
@@ -340,6 +340,26 @@ test('the homepage marquee uses a CSS transform loop and pauses offscreen', asyn
   assert.match(css, /animation-play-state:\s*paused/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.equal(css.includes('css-marquee-track') && /\.css-marquee-track[\s\S]*drop-shadow/.test(css), false);
+});
+
+test('photo captions no longer name venues, and partners are listed once on the homepage', async () => {
+  const site = await read('web/src/content/site.ts');
+  const copy = await read('web/src/content/copy.ts');
+  const home = await read('web/src/pages/Home.tsx');
+  const gallery = site.split('export const photoFilmGallery = [')[1].split('] as const')[0];
+  for (const name of ['Phở Dô', 'Warung Beruang', 'WeiDaoJia', 'Lạc Atelier', 'Vue Bistro']) {
+    assert.equal(gallery.includes(name), false, name);
+    assert.equal(copy.includes(name), false, name);
+  }
+  assert.equal(site.includes("text: 'Sushi House'"), false);
+  assert.match(home, /id="partner"/);
+  assert.match(copy, /Partner & Kunden/);
+  assert.match(copy, /Partners & Clients/);
+  assert.match(copy, /Đối tác & khách hàng/);
+  assert.match(site, /partner-pho-do\.webp/);
+  assert.match(site, /partner-weidaojia\.webp/);
+  await access(new URL('../web/public/assets/partner-pho-do.webp', import.meta.url));
+  await access(new URL('../web/public/assets/partner-weidaojia.webp', import.meta.url));
 });
 
 test('homepage is assembled from the free React Bits components', async () => {

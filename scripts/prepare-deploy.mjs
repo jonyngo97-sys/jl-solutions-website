@@ -167,6 +167,8 @@ await access('dist/assets/event-club-01.avif');
 await access('dist/assets/event-club-12.webp');
 await access('dist/assets/event-club-reel.mp4');
 await access('dist/assets/event-club-reel-poster.webp');
+await access('dist/assets/partner-pho-do.webp');
+await access('dist/assets/partner-weidaojia.webp');
 await access('dist/assets/growth-ai-dashboard.webp');
 await access('dist/assets/smartqr-guest-mobile-hero.webp');
 await access('dist/assets/more-card-laser.webp');

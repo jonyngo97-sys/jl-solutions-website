@@ -24,7 +24,7 @@ export default function ServicePage() {
   const photoItems: LightboxItem[] = photoFilmGallery.map(item => ({
     src: item.image,
     alt: locale === 'en' ? item.altEn : locale === 'vi' ? item.altVi : item.alt,
-    caption: item.text
+    caption: locale === 'en' ? item.textEn : locale === 'vi' ? item.textVi : item.text
   }))
   const eventItems = eventClubGallery.map(item => ({
     ...item,
@@ -72,7 +72,11 @@ export default function ServicePage() {
 
       {route === 'photo-film' || route === 'food-video-berlin' ? (
         <PhotoFilmGallery
-          items={photoFilmGallery}
+          items={photoFilmGallery.map(item => ({
+            ...item,
+            text: locale === 'en' ? item.textEn : locale === 'vi' ? item.textVi : item.text,
+            alt: locale === 'en' ? item.altEn : locale === 'vi' ? item.altVi : item.alt
+          }))}
           showMore={copy.photoShowMore}
           showLess={copy.photoShowLess}
           galleryLabel={copy.photoGalleryLabel}
