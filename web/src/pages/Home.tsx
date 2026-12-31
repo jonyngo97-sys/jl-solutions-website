@@ -4,6 +4,7 @@ import Aurora from '@/components/Aurora'
 import BlurText from '@/components/BlurText'
 import ClickSpark from '@/components/ClickSpark'
 import FadeContent from '@/components/FadeContent'
+import GoogleMapEmbed from '@/components/GoogleMapEmbed'
 import Magnet from '@/components/Magnet'
 import MediaLightbox, { type LightboxItem } from '@/components/MediaLightbox'
 import PhotoFilmGallery from '@/components/PhotoFilmGallery'
@@ -324,7 +325,7 @@ export default function Home() {
           </div>
         </div>
         <SpotlightCard className="contact-card rounded-3xl p-6 sm:p-8" spotlightColor="#e0a045" borderGlow={0.7}>
-          <h3 className="text-2xl font-semibold tracking-tight">JL Solutions · Berlin</h3>
+          <h3 className="text-2xl font-semibold tracking-tight">JL Solutions</h3>
           <p className="mt-5 text-sm tracking-[0.14em] text-[#e0a045]">{copy.locationLabel}</p>
           <p className="mt-1 leading-relaxed">Dong Xuan Center<br />Herzbergstraße 128<br />Halle 1, Raum 113<br />10365 Berlin</p>
           <p className="mt-5 text-sm tracking-[0.14em] text-[#e0a045]">{copy.ownerLabel}</p>
@@ -338,6 +339,18 @@ export default function Home() {
             <a href="https://www.instagram.com/jl_solutions.de/" rel="noreferrer" target="_blank">@jl_solutions.de</a>
           </p>
         </SpotlightCard>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 pb-16" aria-label={copy.mapTitle}>
+        <GoogleMapEmbed title={copy.mapTitle} note={copy.mapNote} loadLabel={copy.mapLoad} />
+        <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+          <a className="btn-ghost" href="https://share.google/4CabWwFON6zTH44FG" rel="noreferrer" target="_blank">
+            {copy.googleView}
+          </a>
+          <a className="btn-gold" href="https://g.page/r/CW0xmfSWgDxQEBM/review" rel="noreferrer" target="_blank">
+            {copy.googleReview}
+          </a>
+        </div>
       </section>
       <MediaLightbox
         items={lightbox?.items ?? null}

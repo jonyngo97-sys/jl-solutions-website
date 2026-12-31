@@ -144,10 +144,15 @@ await assertMissing('dist/assets/jl-smart-qr-showcase.webp');
 await access('dist/assets/laser-engrave-wrenches.mp4');
 await access('dist/assets/laser-engrave-reindeer.mp4');
 await access('dist/assets/jl-icon.png');
+await access('dist/assets/jl-logo-transparent.png');
+await access('dist/assets/photo-phodo-dark-hero.webp');
 
 const index = await readFile('dist/index.html', 'utf8');
 if (!index.includes('src="/chat.js"')) throw new Error('dist/index.html bindet chat.js nicht ein.');
 if (!index.includes('lang="de"')) throw new Error('dist/index.html ist nicht auf Deutsch.');
+if (!index.includes('application/ld+json')) throw new Error('dist/index.html enthält kein JSON-LD.');
+if (!index.includes('"telephone": "+49 152 33953121"')) throw new Error('JSON-LD enthält nicht die einheitliche Telefonnummer.');
+if (index.includes('priceRange') || index.includes('"offers"')) throw new Error('JSON-LD darf keine Preise enthalten.');
 
 const scripts = (await readdir('dist/assets')).filter(name => name.endsWith('.js'));
 let bundle = '';

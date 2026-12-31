@@ -487,6 +487,29 @@ section[id] { scroll-margin-top: 7.25rem; }
   border: 1px solid rgba(224, 160, 69, 0.22);
   background: linear-gradient(180deg, rgba(18, 15, 12, 0.96), rgba(8, 7, 6, 0.96));
 }
+.map-frame {
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(224, 160, 69, 0.28);
+  background: #0b0b0d;
+  min-height: 280px;
+}
+.map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 320px;
+  border: 0;
+}
+.map-placeholder {
+  display: flex;
+  min-height: 280px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  color: #d4d4d8;
+}
 .site-footer {
   border-top: 1px solid rgba(224, 160, 69, 0.16);
   background: linear-gradient(180deg, #070706 0%, #050505 100%);
