@@ -78,43 +78,77 @@ async function assertMissing(path) {
 
 run('npm', ['ci'], 'web');
 run('npm', ['run', 'build'], 'web');
+run('npx', ['vite', 'build', '--ssr', 'src/entry-server.tsx', '--outDir', '../dist-ssr'], 'web');
+run(process.execPath, ['scripts/prerender.mjs']);
 
-const routes = ['impressum', 'datenschutz', 'nutzungsbedingungen'];
-for (const route of routes) {
-  await mkdir(join('dist', route), { recursive: true });
-  await cp('dist/index.html', `dist/${route}.html`);
-  await cp('dist/index.html', join('dist', route, 'index.html'));
-}
-
-const localizedHomes = [
-  ['en', 'en'],
-  ['vi', 'vi']
+const sitemapPaths = [
+  '/',
+  '/photo-film/',
+  '/food-video-berlin/',
+  '/eventfotografie-berlin/',
+  '/events/',
+  '/gravur/',
+  '/digital/',
+  '/smart-qr/',
+  '/growth-ai/',
+  '/impressum/',
+  '/datenschutz/',
+  '/nutzungsbedingungen/'
 ];
-for (const [folder, lang] of localizedHomes) {
-  await mkdir(join('dist', folder), { recursive: true });
-  const localized = localizeHome(await readFile('dist/index.html', 'utf8'), lang);
-  await writeFile(join('dist', folder, 'index.html'), localized);
-  await writeFile(`dist/${folder}.html`, localized);
-}
-
-const productRoutes = ['smart-qr', 'growth-ai', 'digital', 'photo-film', 'events', 'gravur'];
-const localizedRoutes = ['impressum', 'datenschutz', 'nutzungsbedingungen', ...productRoutes];
-const homeHtml = await readFile('dist/index.html', 'utf8');
-for (const route of productRoutes) {
-  await mkdir(join('dist', route), { recursive: true });
-  const html = serviceHtml(homeHtml, route, 'de');
-  await writeFile(`dist/${route}.html`, html);
-  await writeFile(join('dist', route, 'index.html'), html);
-}
-for (const [folder, lang] of localizedHomes) {
-  const localized = localizeHome(homeHtml, lang);
-  for (const route of localizedRoutes) {
-    await mkdir(join('dist', folder, route), { recursive: true });
-    const html = productRoutes.includes(route) ? serviceHtml(localized, route, lang) : localized;
-    await writeFile(join('dist', folder, `${route}.html`), html);
-    await writeFile(join('dist', folder, route, 'index.html'), html);
+const sitemapUrls = [];
+for (const path of sitemapPaths) {
+  const variants = path === '/'
+    ? [['de', '/'], ['en', '/en/'], ['vi', '/vi/']]
+    : [['de', path], ['en', `/en${path}`], ['vi', `/vi${path}`]];
+  const legal = ['/impressum/', '/datenschutz/', '/nutzungsbedingungen/'].includes(path);
+  for (const [, loc] of legal ? [['de', path]] : variants) {
+    const links = legal
+      ? ''
+      : variants.map(([lang, href]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="https://jlsolutions.info${href}" />`).join('\n')
+        + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="https://jlsolutions.info${path === '/' ? '/' : path}" />`;
+    sitemapUrls.push(`  <url>\n    <loc>https://jlsolutions.info${loc}</loc>\n${links}\n  </url>`);
   }
 }
+await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemapUrls.join('\n')}\n</urlset>\n`);
+await writeFile('dist/robots.txt', `User-agent: GPTBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Applebot\nAllow: /\n\nUser-agent: Bingbot\nAllow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: https://jlsolutions.info/sitemap.xml\n`);
+await writeFile('dist/llms.txt', `# JL Solutions
+
+> JL Solutions bietet Food-Fotografie und Videoproduktion für Restaurants, Cafés und Bars in Berlin an. JL Solutions offers food photography and video production for restaurants, cafés and bars in Berlin, Germany.
+
+JL Solutions wird von Jony Ngo geführt. Standort: Dong Xuan Center, Herzbergstraße 128, Halle 1, Raum 113, 10365 Berlin, Deutschland. Kontakt: +49 152 33953121, jonyngo@jlsolutions.info. Wir bieten außerdem Eventfotografie, Eventvideo und ergänzend Lasergravur an.
+
+JL Solutions is run by Jony Ngo from the Dong Xuan Center in Berlin-Lichtenberg. Additional services are event photography and video, as well as custom laser engraving.
+
+## Leistungen
+
+- [Startseite](https://jlsolutions.info/): Überblick über Foto und Film von JL Solutions in Berlin
+- [Food-Fotografie Berlin](https://jlsolutions.info/photo-film/): Fotos von Gerichten, Drinks und Restaurantambiente
+- [Food-Video und Reels Berlin](https://jlsolutions.info/food-video-berlin/): Videos für Restaurants, Cafés und Bars
+- [Eventfotografie und Eventvideo Berlin](https://jlsolutions.info/eventfotografie-berlin/): Seminare, Firmenveranstaltungen und private Feiern
+- [Lasergravur Berlin](https://jlsolutions.info/gravur/): Personalisierte Geschenke, Schilder und Werbeartikel
+
+## English
+
+- [Home](https://jlsolutions.info/en/): Overview of photography and video by JL Solutions in Berlin
+- [Food photography Berlin](https://jlsolutions.info/en/photo-film/): Photos of dishes, drinks and restaurant interiors
+- [Food video and reels Berlin](https://jlsolutions.info/en/food-video-berlin/): Videos for restaurants, cafés and bars
+- [Event photography and video Berlin](https://jlsolutions.info/en/eventfotografie-berlin/): Events and celebrations in Berlin
+- [Laser engraving Berlin](https://jlsolutions.info/en/gravur/): Personalised gifts, signs and promotional items
+
+## Tiếng Việt
+
+- [Trang chủ](https://jlsolutions.info/vi/): Tổng quan về JL Solutions tại Berlin
+- [Ảnh món ăn](https://jlsolutions.info/vi/photo-film/): Nhiếp ảnh món ăn cho nhà hàng tại Berlin
+- [Video món ăn](https://jlsolutions.info/vi/food-video-berlin/): Video món ăn và reel tại Berlin
+- [Ảnh sự kiện](https://jlsolutions.info/vi/eventfotografie-berlin/): Ảnh và video sự kiện tại Berlin
+- [Khắc laser](https://jlsolutions.info/vi/gravur/): Khắc laser và sản phẩm cá nhân hóa
+
+## Mehr
+
+- [Instagram](https://www.instagram.com/jl_solutions.de/)
+- [Kontakt und Impressum](https://jlsolutions.info/impressum/)
+`);
+await writeFile('dist/8f3c1a7e4b9d42c6a1e0f5d8b7c39421.txt', '8f3c1a7e4b9d42c6a1e0f5d8b7c39421\n');
 
 await access('dist/index.html');
 await access('dist/chat.js');
@@ -150,6 +184,15 @@ await access('dist/assets/photo-phodo-dark-hero.webp');
 const index = await readFile('dist/index.html', 'utf8');
 if (!index.includes('src="/chat.js"')) throw new Error('dist/index.html bindet chat.js nicht ein.');
 if (!index.includes('lang="de"')) throw new Error('dist/index.html ist nicht auf Deutsch.');
+if (!index.includes('Food-Fotografie') && !index.includes('Foto- und Videostudio')) throw new Error('dist/index.html enthält keinen vorgerenderten Text.');
+if (!index.includes('rel="canonical"')) throw new Error('dist/index.html enthält kein Canonical.');
+await access('dist/sitemap.xml');
+await access('dist/robots.txt');
+await access('dist/llms.txt');
+await access('dist/404.html');
+await access('dist/photo-film/index.html');
+await access('dist/food-video-berlin/index.html');
+await access('dist/en/eventfotografie-berlin/index.html');
 if (!index.includes('application/ld+json')) throw new Error('dist/index.html enthält kein JSON-LD.');
 if (!index.includes('"telephone": "+49 152 33953121"')) throw new Error('JSON-LD enthält nicht die einheitliche Telefonnummer.');
 if (index.includes('priceRange') || index.includes('"offers"')) throw new Error('JSON-LD darf keine Preise enthalten.');

@@ -27,6 +27,8 @@ export const services = [
     body: 'Fotografie und Video für Restaurants, Hotels, Events und Marken.',
     image: '/assets/photo-phodo-dark-hero.webp',
     alt: 'Knusprige Speisen mit Orange und Beeren bei Phở Dô',
+    altEn: 'Crisp dishes with orange and berries at Phở Dô',
+    altVi: 'Món giòn với cam và quả mọng tại Phở Dô',
     imagePosition: 'center center'
   },
   {
@@ -46,6 +48,8 @@ export const photoFilmGallery = [
     image: '/assets/photo-phodo-dark-hero.webp',
     text: 'Phở Dô',
     alt: 'Knusprige Speisen mit Orange und Beeren bei Phở Dô',
+    altEn: 'Crisp dishes with orange and berries at Phở Dô',
+    altVi: 'Món giòn với cam và quả mọng tại Phở Dô',
     position: 'center center',
     width: 1600,
     height: 1067
@@ -54,6 +58,8 @@ export const photoFilmGallery = [
     image: '/assets/photo-beruang-dark-moody.webp',
     text: 'Warung Beruang',
     alt: 'Gegrillte Garnelen auf Bananenblatt bei Warung Beruang',
+    altEn: 'Grilled prawns on a banana leaf at Warung Beruang',
+    altVi: 'Tôm nướng trên lá chuối tại Warung Beruang',
     position: 'center 58%',
     width: 1067,
     height: 1600
@@ -62,6 +68,8 @@ export const photoFilmGallery = [
     image: '/assets/photo-weidaojia-bright-dishes.webp',
     text: 'WeiDaoJia',
     alt: 'Gedämpfte Teigtaschen in Bambuskörben bei WeiDaoJia',
+    altEn: 'Steamed dumplings in bamboo baskets at WeiDaoJia',
+    altVi: 'Há cảo hấp trong xửng tre tại WeiDaoJia',
     position: 'center 42%',
     width: 1067,
     height: 1600
@@ -70,6 +78,8 @@ export const photoFilmGallery = [
     image: '/assets/photo-phodo-ambiance.webp',
     text: 'Phở Dô',
     alt: 'Restaurantambiente mit Laternen und Neon bei Phở Dô',
+    altEn: 'Restaurant atmosphere with lanterns and neon at Phở Dô',
+    altVi: 'Không gian nhà hàng với đèn lồng và neon tại Phở Dô',
     position: 'center 32%',
     width: 1067,
     height: 1600
@@ -78,6 +88,8 @@ export const photoFilmGallery = [
     image: '/assets/photo-beruang-food-detail.webp',
     text: 'Warung Beruang',
     alt: 'Burger auf Bananenblatt bei Warung Beruang',
+    altEn: 'Burger on a banana leaf at Warung Beruang',
+    altVi: 'Burger trên lá chuối tại Warung Beruang',
     position: 'center 48%',
     width: 1067,
     height: 1600
@@ -86,6 +98,8 @@ export const photoFilmGallery = [
     image: '/assets/photo-lac-atelier-drinks.webp',
     text: 'Lạc Atelier',
     alt: 'Eiskaffee mit Sahne im Lạc Atelier Cafe',
+    altEn: 'Iced coffee with cream at Lạc Atelier Cafe',
+    altVi: 'Cà phê đá với kem tại Lạc Atelier Cafe',
     position: 'center 46%',
     width: 1067,
     height: 1600
@@ -94,6 +108,8 @@ export const photoFilmGallery = [
     image: '/assets/photo-vue-bistro-bar.webp',
     text: 'Vue Bistro',
     alt: 'Cocktails an der Bar im Vue Bistro',
+    altEn: 'Cocktails at the bar at Vue Bistro',
+    altVi: 'Cocktail tại quầy bar Vue Bistro',
     position: 'center 62%',
     width: 1067,
     height: 1600
@@ -102,6 +118,8 @@ export const photoFilmGallery = [
     image: '/assets/photo-beruang-ambiance.webp',
     text: 'Warung Beruang',
     alt: 'Küchenblick unter dem Schild von Warung Beruang',
+    altEn: 'Kitchen view beneath the Warung Beruang sign',
+    altVi: 'Góc bếp dưới biển hiệu Warung Beruang',
     position: 'center 46%',
     width: 1067,
     height: 1600
@@ -110,6 +128,8 @@ export const photoFilmGallery = [
     image: '/assets/photo-weidaojia-dark-moody.webp',
     text: 'WeiDaoJia',
     alt: 'Würziges Gericht mit Chili und Koriander bei WeiDaoJia',
+    altEn: 'Spicy dish with chilli and coriander at WeiDaoJia',
+    altVi: 'Món cay với ớt và rau mùi tại WeiDaoJia',
     position: 'center 38%',
     width: 1067,
     height: 1600
@@ -118,6 +138,8 @@ export const photoFilmGallery = [
     image: '/assets/photo-beruang-bright-dishes.webp',
     text: 'Warung Beruang',
     alt: 'Indonesische Gerichte auf grünen Tellern bei Warung Beruang',
+    altEn: 'Indonesian dishes on green plates at Warung Beruang',
+    altVi: 'Món Indonesia trên đĩa xanh tại Warung Beruang',
     position: 'center 42%',
     width: 1067,
     height: 1600

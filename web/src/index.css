@@ -7,6 +7,10 @@
 html { scroll-behavior: smooth; scroll-padding-top: 7.25rem; }
 body { margin: 0; background: #050505; color: #f4f4f5; font-family: var(--font-sans); }
 #root { min-height: 100svh; }
+#start { min-height: 100svh; }
+@media (min-width: 1024px) {
+  #start { min-height: 86svh; }
+}
 section[id] { scroll-margin-top: 7.25rem; }
 
 .hero-kicker {

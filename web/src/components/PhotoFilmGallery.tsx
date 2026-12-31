@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import type { photoFilmGallery } from '@/content/site'
-
-type PhotoItem = (typeof photoFilmGallery)[number]
+type PhotoItem = {
+  image: string
+  text: string
+  alt: string
+  position: string
+  width: number
+  height: number
+}
 
 function photoBase(image: string) {
   return image.replace(/\.webp$/, '')

@@ -45,7 +45,8 @@ function GoldHeading({ text, className }: { text: string; className: string }) {
 }
 
 function pagePath(locale: string, path: string) {
-  return locale === 'de' ? path : `/${locale}${path}`
+  const normalized = path.endsWith('/') ? path : `${path}/`
+  return locale === 'de' ? normalized : `/${locale}${normalized}`
 }
 
 export default function Home() {
@@ -55,7 +56,7 @@ export default function Home() {
   const [lightbox, setLightbox] = useState<{ items: LightboxItem[]; index: number } | null>(null)
   const photoItems: LightboxItem[] = photoFilmGallery.map(item => ({
     src: item.image,
-    alt: item.alt,
+    alt: locale === 'en' ? item.altEn : locale === 'vi' ? item.altVi : item.alt,
     caption: item.text
   }))
   const processSteps = locale === 'de' ? steps : [
@@ -71,10 +72,12 @@ export default function Home() {
           <img
             src="/assets/photo-phodo-dark-hero.webp"
             alt=""
+            width={1600}
+            height={1067}
             className="absolute inset-0 h-full w-full object-cover"
           />
         ) : (
-          <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-[#120c08]">
             <Aurora
               colorStops={['#120c08', '#a86528', '#e8c27a', '#6e301c']}
               amplitude={0.72}
@@ -114,7 +117,8 @@ export default function Home() {
                 />
               </>
             )}
-            <div className="mt-6 max-w-xl text-left text-[1.05rem] leading-relaxed text-zinc-200 sm:text-lg">
+            <p className="mt-6 max-w-xl text-left text-[1.05rem] leading-relaxed text-zinc-200 sm:text-lg">{copy.studioIntro}</p>
+            <div className="mt-4 max-w-xl text-left text-[1.05rem] leading-relaxed text-zinc-200 sm:text-lg">
               {reduced ? (
                 <p>{copy.heroLead}</p>
               ) : (
@@ -203,7 +207,10 @@ export default function Home() {
           <p className="mt-4 max-w-xl text-zinc-300">{copy.photoLead}</p>
         </FadeContent>
         <PhotoFilmGallery
-          items={photoFilmGallery}
+          items={photoFilmGallery.map(item => ({
+            ...item,
+            alt: locale === 'en' ? item.altEn : locale === 'vi' ? item.altVi : item.alt
+          }))}
           showMore={copy.photoShowMore}
           showLess={copy.photoShowLess}
           galleryLabel={copy.photoGalleryLabel}
@@ -292,6 +299,20 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-8">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: copy.faqs.map(item => ({
+                '@type': 'Question',
+                name: item.q,
+                acceptedAnswer: { '@type': 'Answer', text: item.a }
+              }))
+            })
+          }}
+        />
         <GoldHeading text={copy.faqTitle} className="text-3xl font-semibold tracking-tight" />
         <div className="mt-6 divide-y divide-white/10 border-y border-white/10">
           {copy.faqs.map(item => (

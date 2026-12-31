@@ -8,7 +8,7 @@ export type ServiceCopy = {
 }
 
 export type Copy = {
-  nav: { label: string; hash: string }[]
+  nav: { label: string; href: string }[]
   navAria: string
   pageTitle: string
   pageDescription: string
@@ -106,15 +106,17 @@ export type Copy = {
   mapTitle: string
   mapNote: string
   mapLoad: string
+  studioIntro: string
+  footerServices: { label: string; href: string }[]
 }
 
 const de: Copy = {
   nav: [
-    { label: 'Foto & Film', hash: '#photo-film' },
-    { label: 'Leistungen', hash: '#leistungen' },
-    { label: 'Ablauf', hash: '#ablauf' },
-    { label: 'Kontakt', hash: '#kontakt' },
-    { label: 'Weitere Leistungen', hash: '#weitere' }
+    { label: 'Food-Fotografie', href: '/photo-film/' },
+    { label: 'Food-Video', href: '/food-video-berlin/' },
+    { label: 'Eventfoto', href: '/eventfotografie-berlin/' },
+    { label: 'Lasergravur', href: '/gravur/' },
+    { label: 'Kontakt', href: '/#kontakt' }
   ],
   navAria: 'Hauptnavigation',
   pageTitle: 'JL Solutions | Fotografie & Video Berlin',
@@ -245,19 +247,51 @@ const de: Copy = {
   processBook: 'Shooting anfragen',
   consultNote: 'Ich möchte ein Foto- und Video-Shooting anfragen.',
   consultSubject: 'JL Solutions – Shooting',
-  faqTitle: 'Ihr Einstieg, kurz erklärt.',
+  faqTitle: 'Häufige Fragen zu Shootings in Berlin.',
   faqs: [
     {
-      q: 'Welches Angebot passt zu mir?',
-      a: 'Von individuellen Laserprodukten über Eventdekoration und Foto & Film bis zu digitalen Lösungen: Wir stimmen die passende Kombination mit Ihnen ab.'
+      q: 'Für welche Betriebe macht JL Solutions Food-Fotos in Berlin?',
+      a: 'Wir fotografieren und filmen für Restaurants, Cafés, Bars und andere Gastronomiebetriebe in Berlin. Dazu gehören Gerichte, Drinks, Details und das Ambiente Ihrer Räume.'
+    },
+    {
+      q: 'Wo findet das Shooting statt?',
+      a: 'Die Aufnahmen entstehen direkt in Ihrem Betrieb in Berlin. So zeigen die Fotos Ihre Gerichte und Räume in ihrem echten Umfeld.'
+    },
+    {
+      q: 'Wie läuft ein Restaurant-Shooting ab?',
+      a: 'Sie nennen uns Ort, Wunschtermin und die gewünschten Motive. Danach stimmen wir Ablauf, Licht und Motive ab. Anschließend nehmen wir Fotos und Videos auf und bearbeiten sie für Sie.'
+    },
+    {
+      q: 'Kann ich Fotos und Reels im selben Termin aufnehmen lassen?',
+      a: 'Ja, Foto und Video lassen sich in einem Termin kombinieren. Schreiben Sie uns, welche Bilder und Videos Sie benötigen, dann planen wir den Ablauf entsprechend.'
+    },
+    {
+      q: 'Für welche Kanäle eignen sich die Aufnahmen?',
+      a: 'Für Ihre Speisekarte, Website, Lieferdienst-Profile, Ihr Google-Profil und Social Media wie Instagram und TikTok.'
+    },
+    {
+      q: 'Was kostet ein Food-Shooting in Berlin?',
+      a: 'Das hängt vom Umfang, der Anzahl der Motive und davon ab, ob Sie Fotos, Videos oder beides benötigen. Sie erhalten vorab ein individuelles Angebot.'
+    },
+    {
+      q: 'Wie bereite ich mein Restaurant auf das Shooting vor?',
+      a: 'Wählen Sie vorab die wichtigsten Gerichte und Getränke aus und vereinbaren Sie möglichst einen Termin außerhalb der Hauptgeschäftszeit. Weitere Einzelheiten stimmen wir gemeinsam ab.'
+    },
+    {
+      q: 'Welche Nutzungsrechte erhalte ich an den Bildern?',
+      a: 'Nennen Sie uns bei der Anfrage, wo Sie die Aufnahmen verwenden möchten. Die Nutzungsrechte halten wir im Angebot fest.'
+    },
+    {
+      q: 'Fotografiert JL Solutions auch Events?',
+      a: 'Ja. Wir fotografieren und filmen Events in Berlin, zum Beispiel Seminare und Feiern.'
+    },
+    {
+      q: 'Wie kann ich ein Shooting anfragen?',
+      a: 'Über den Chat auf jlsolutions.info, per E-Mail an jonyngo@jlsolutions.info oder per Telefon/WhatsApp unter +49 152 33953121. Nennen Sie uns bitte Ort, Termin und gewünschte Motive.'
     },
     {
       q: 'Brauchen meine Gäste eine App?',
       a: 'Nein. Die Restaurantseite von Smart QR öffnet sich nach dem Scan im Browser.'
-    },
-    {
-      q: 'Wie stelle ich eine Anfrage?',
-      a: 'Schreiben Sie uns im Chat oder per E-Mail. Tragen Sie Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht ein; wir antworten persönlich.'
     }
   ],
   contactEyebrow: 'KONTAKT',
@@ -281,16 +315,23 @@ const de: Copy = {
   googleReview: 'Bewertung schreiben',
   mapTitle: 'JL Solutions auf Google Maps',
   mapNote: 'Die Karte wird erst nach Ihrem Klick von Google geladen. Dabei kann Google Ihre IP-Adresse verarbeiten.',
-  mapLoad: 'Karte laden'
+  mapLoad: 'Karte laden',
+  studioIntro: 'JL Solutions ist ein Foto- und Videostudio von Jony Ngo in Berlin-Lichtenberg. Wir fotografieren und filmen Gerichte, Drinks und Räume für Restaurants, Cafés und Bars in Berlin. Zusätzlich bieten wir Eventfotografie, Eventvideo und Lasergravur an.',
+  footerServices: [
+    { label: 'Food-Fotografie in Berlin', href: '/photo-film/' },
+    { label: 'Food-Videos und Reels in Berlin', href: '/food-video-berlin/' },
+    { label: 'Eventfotografie in Berlin', href: '/eventfotografie-berlin/' },
+    { label: 'Lasergravur in Berlin', href: '/gravur/' }
+  ]
 }
 
 const en: Copy = {
   nav: [
-    { label: 'Photo & Film', hash: '#photo-film' },
-    { label: 'Services', hash: '#leistungen' },
-    { label: 'Process', hash: '#ablauf' },
-    { label: 'Contact', hash: '#kontakt' },
-    { label: 'More services', hash: '#weitere' }
+    { label: 'Food photography', href: '/en/photo-film/' },
+    { label: 'Food video', href: '/en/food-video-berlin/' },
+    { label: 'Event photo', href: '/en/eventfotografie-berlin/' },
+    { label: 'Laser engraving', href: '/en/gravur/' },
+    { label: 'Contact', href: '/en/#kontakt' }
   ],
   navAria: 'Main navigation',
   pageTitle: 'JL Solutions | Photography & Video Berlin',
@@ -421,19 +462,51 @@ const en: Copy = {
   processBook: 'Request a shoot',
   consultNote: 'I would like to request a photo and video shoot.',
   consultSubject: 'JL Solutions – Shoot',
-  faqTitle: 'Getting started, explained.',
+  faqTitle: 'Common questions about shoots in Berlin.',
   faqs: [
     {
-      q: 'Which offer fits my needs?',
-      a: 'From custom laser products to event decoration, photography, film and digital solutions, we can discuss a combination that suits your project.'
+      q: 'Which businesses does JL Solutions photograph in Berlin?',
+      a: 'We photograph and film for restaurants, cafés, bars and other food businesses in Berlin. That includes dishes, drinks, details and the atmosphere of your rooms.'
+    },
+    {
+      q: 'Where does the shoot take place?',
+      a: 'The pictures are taken in your business in Berlin, so the photos show your dishes and rooms in their real setting.'
+    },
+    {
+      q: 'How does a restaurant shoot work?',
+      a: 'You tell us the place, the preferred date and the shots you want. We then agree the sequence, the light and the motifs. After that we take the photos and videos and edit them for you.'
+    },
+    {
+      q: 'Can photos and reels be made in the same appointment?',
+      a: 'Yes. Photo and video can be combined in one appointment. Tell us which images and videos you need, and we will plan the sequence accordingly.'
+    },
+    {
+      q: 'Which channels are the pictures for?',
+      a: 'For your menu, website, delivery profiles, Google profile and social media such as Instagram and TikTok.'
+    },
+    {
+      q: 'What does a food shoot in Berlin cost?',
+      a: 'It depends on the scope, the number of shots and whether you need photos, videos or both. You receive an individual quote in advance.'
+    },
+    {
+      q: 'How do I prepare my restaurant for the shoot?',
+      a: 'Choose the most important dishes and drinks in advance and, if possible, book a time outside the busiest service. We agree the other details together.'
+    },
+    {
+      q: 'What usage rights do I receive for the images?',
+      a: 'Tell us in your enquiry where you want to use the pictures. The usage rights are set out in the quote.'
+    },
+    {
+      q: 'Does JL Solutions also photograph events?',
+      a: 'Yes. We photograph and film events in Berlin, for example seminars and celebrations.'
+    },
+    {
+      q: 'How can I request a shoot?',
+      a: 'Via the chat on jlsolutions.info, by email to jonyngo@jlsolutions.info or by phone/WhatsApp on +49 152 33953121. Please include the place, the date and the shots you want.'
     },
     {
       q: 'Do guests need an app?',
       a: 'No. The Smart QR restaurant page opens in a browser after scanning.'
-    },
-    {
-      q: 'How do I make an enquiry?',
-      a: 'Write to us in the chat or by email. Enter your name, email address and message, and we will reply personally.'
     }
   ],
   contactEyebrow: 'CONTACT',
@@ -457,16 +530,23 @@ const en: Copy = {
   googleReview: 'Write a review',
   mapTitle: 'JL Solutions on Google Maps',
   mapNote: 'The map loads from Google only after you click. Google may then process your IP address.',
-  mapLoad: 'Load map'
+  mapLoad: 'Load map',
+  studioIntro: 'JL Solutions is a photo and video studio run by Jony Ngo in Berlin-Lichtenberg. We photograph and film dishes, drinks and rooms for restaurants, cafés and bars in Berlin. We also offer event photography, event video and laser engraving.',
+  footerServices: [
+    { label: 'Food photography in Berlin', href: '/en/photo-film/' },
+    { label: 'Food videos and reels in Berlin', href: '/en/food-video-berlin/' },
+    { label: 'Event photography in Berlin', href: '/en/eventfotografie-berlin/' },
+    { label: 'Laser engraving in Berlin', href: '/en/gravur/' }
+  ]
 }
 
 const vi: Copy = {
   nav: [
-    { label: 'Photo & Film', hash: '#photo-film' },
-    { label: 'Dịch vụ', hash: '#leistungen' },
-    { label: 'Quy trình', hash: '#ablauf' },
-    { label: 'Liên hệ', hash: '#kontakt' },
-    { label: 'Dịch vụ khác', hash: '#weitere' }
+    { label: 'Ảnh món ăn', href: '/vi/photo-film/' },
+    { label: 'Video món ăn', href: '/vi/food-video-berlin/' },
+    { label: 'Ảnh sự kiện', href: '/vi/eventfotografie-berlin/' },
+    { label: 'Khắc laser', href: '/vi/gravur/' },
+    { label: 'Liên hệ', href: '/vi/#kontakt' }
   ],
   navAria: 'Điều hướng chính',
   pageTitle: 'JL Solutions | Nhiếp ảnh & Video Berlin',
@@ -597,19 +677,51 @@ const vi: Copy = {
   processBook: 'Đặt buổi chụp',
   consultNote: 'Tôi muốn đặt một buổi chụp ảnh và quay video.',
   consultSubject: 'JL Solutions – Buổi chụp',
-  faqTitle: 'Bắt đầu, giải thích ngắn.',
+  faqTitle: 'Câu hỏi thường gặp về buổi chụp tại Berlin.',
   faqs: [
     {
-      q: 'Gói nào phù hợp với tôi?',
-      a: 'Từ sản phẩm laser theo yêu cầu đến trang trí sự kiện, nhiếp ảnh, quay phim và giải pháp số: chúng tôi thống nhất phương án phù hợp với dự án của bạn.'
+      q: 'JL Solutions chụp ảnh món ăn tại Berlin cho những cơ sở nào?',
+      a: 'Chúng tôi chụp ảnh và quay phim cho nhà hàng, quán cà phê, quán bar và các cơ sở ẩm thực khác tại Berlin. Nội dung gồm món ăn, đồ uống, chi tiết và không gian của bạn.'
+    },
+    {
+      q: 'Buổi chụp diễn ra ở đâu?',
+      a: 'Ảnh được chụp ngay tại cơ sở của bạn ở Berlin, để món ăn và không gian hiện lên trong bối cảnh thật.'
+    },
+    {
+      q: 'Một buổi chụp nhà hàng diễn ra thế nào?',
+      a: 'Bạn cho chúng tôi biết địa điểm, thời gian mong muốn và những cảnh cần chụp. Sau đó chúng tôi thống nhất trình tự, ánh sáng và chủ đề. Tiếp theo chúng tôi chụp ảnh, quay video và chỉnh sửa cho bạn.'
+    },
+    {
+      q: 'Có thể chụp ảnh và làm reel trong cùng một buổi không?',
+      a: 'Có. Ảnh và video có thể kết hợp trong một buổi. Hãy cho chúng tôi biết bạn cần những hình ảnh và video nào, rồi chúng tôi lên kế hoạch phù hợp.'
+    },
+    {
+      q: 'Ảnh dùng được cho những kênh nào?',
+      a: 'Cho thực đơn, website, hồ sơ trên ứng dụng giao đồ ăn, hồ sơ Google và mạng xã hội như Instagram và TikTok.'
+    },
+    {
+      q: 'Một buổi chụp món ăn tại Berlin có giá bao nhiêu?',
+      a: 'Điều đó phụ thuộc vào phạm vi, số lượng cảnh và việc bạn cần ảnh, video hay cả hai. Bạn nhận báo giá riêng trước khi thực hiện.'
+    },
+    {
+      q: 'Tôi chuẩn bị nhà hàng cho buổi chụp thế nào?',
+      a: 'Hãy chọn trước những món ăn và đồ uống quan trọng nhất, và nếu có thể hãy đặt lịch ngoài giờ cao điểm. Các chi tiết khác chúng tôi thống nhất cùng bạn.'
+    },
+    {
+      q: 'Tôi nhận quyền sử dụng hình ảnh như thế nào?',
+      a: 'Khi gửi yêu cầu, hãy cho chúng tôi biết bạn muốn dùng ảnh ở đâu. Quyền sử dụng được ghi trong báo giá.'
+    },
+    {
+      q: 'JL Solutions có chụp sự kiện không?',
+      a: 'Có. Chúng tôi chụp ảnh và quay phim sự kiện tại Berlin, ví dụ hội thảo và buổi tiệc.'
+    },
+    {
+      q: 'Làm sao để đặt một buổi chụp?',
+      a: 'Qua chat trên jlsolutions.info, email jonyngo@jlsolutions.info hoặc điện thoại/WhatsApp +49 152 33953121. Vui lòng ghi địa điểm, thời gian và những cảnh bạn muốn.'
     },
     {
       q: 'Khách có cần ứng dụng không?',
       a: 'Không. Trang nhà hàng của Smart QR mở trên trình duyệt sau khi quét.'
-    },
-    {
-      q: 'Làm sao để gửi yêu cầu?',
-      a: 'Nhắn trong chat hoặc gửi email. Điền tên, địa chỉ email và nội dung; chúng tôi sẽ trả lời trực tiếp.'
     }
   ],
   contactEyebrow: 'LIÊN HỆ',
@@ -633,7 +745,14 @@ const vi: Copy = {
   googleReview: 'Viết đánh giá',
   mapTitle: 'JL Solutions trên Google Maps',
   mapNote: 'Bản đồ chỉ được tải từ Google sau khi bạn bấm. Khi đó Google có thể xử lý địa chỉ IP của bạn.',
-  mapLoad: 'Tải bản đồ'
+  mapLoad: 'Tải bản đồ',
+  studioIntro: 'JL Solutions là studio ảnh và video của Jony Ngo tại Berlin-Lichtenberg. Chúng tôi chụp và quay món ăn, đồ uống và không gian cho nhà hàng, quán cà phê và quán bar tại Berlin. Ngoài ra chúng tôi nhận ảnh sự kiện, video sự kiện và khắc laser.',
+  footerServices: [
+    { label: 'Chụp ảnh món ăn tại Berlin', href: '/vi/photo-film/' },
+    { label: 'Video món ăn và reel tại Berlin', href: '/vi/food-video-berlin/' },
+    { label: 'Chụp ảnh sự kiện tại Berlin', href: '/vi/eventfotografie-berlin/' },
+    { label: 'Khắc laser tại Berlin', href: '/vi/gravur/' }
+  ]
 }
 
 export const copies: Record<Locale, Copy> = { de, en, vi }
