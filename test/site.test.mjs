@@ -165,7 +165,9 @@ test('homepage section links keep the English and Vietnamese locale', async () =
   const locale = await read('web/src/locale.ts');
   assert.match(locale, /locale === 'de' \? '\/' : `\/\$\{locale\}\/`/);
   assert.match(locale, /export function localePath/);
-  assert.match(app, /href: homePath\(locale, link\.hash\)/);
+  assert.match(app, /href: link\.href/);
+  assert.match(await read('web/src/content/copy.ts'), /\/photo-film\//);
+  assert.match(await read('web/src/content/copy.ts'), /\/food-video-berlin\//);
   assert.match(app, /localePath\(code, pathname, hash\)/);
   assert.match(app, /lang-switch-compact/);
   assert.match(app, /accessory=/);

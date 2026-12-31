@@ -1,6 +1,6 @@
 import type { Locale } from '@/locale'
 
-export const serviceRoutes = ['gravur', 'events', 'photo-film', 'smart-qr', 'growth-ai', 'digital'] as const
+export const serviceRoutes = ['gravur', 'events', 'photo-film', 'food-video-berlin', 'eventfotografie-berlin', 'smart-qr', 'growth-ai', 'digital'] as const
 export type ServiceRoute = (typeof serviceRoutes)[number]
 
 export type ServicePageCopy = {
@@ -48,11 +48,11 @@ const pages: Record<Locale, Record<ServiceRoute, ServicePageCopy>> = {
       ]
     },
     'photo-film': {
-      pageTitle: 'Fotografie & Video in Berlin | JL Solutions',
-      pageDescription: 'Fotografie und Video für Gastronomie, Hotels und Events in Berlin.',
-      kicker: 'PHOTO & FILM',
-      title: 'Fotografie und Video aus Berlin.',
-      lead: 'Food-Fotos, Ambiente, Reels und Eventaufnahmen aus echten Berliner Locations.',
+      pageTitle: 'Food-Fotografie Berlin | JL Solutions',
+      pageDescription: 'Food-Fotografie und Restaurantfotografie für Gastronomie in Berlin: Gerichte, Drinks und Ambiente.',
+      kicker: 'FOOD-FOTOGRAFIE',
+      title: 'Food-Fotografie in Berlin.',
+      lead: 'JL Solutions fotografiert Gerichte, Drinks und Räume für Restaurants, Cafés und Bars in Berlin.',
       cta: 'Shooting anfragen',
       enquiry: 'photo-film',
       note: 'Ich möchte ein Foto- und Video-Shooting anfragen.',
@@ -60,6 +60,36 @@ const pages: Record<Locale, Record<ServiceRoute, ServicePageCopy>> = {
         { title: 'Food-Fotografie', body: 'Gerichte, Drinks und Details für Karte und Social Media.' },
         { title: 'Interior und Ambiente', body: 'Raum, Licht und Stimmung für Restaurants und Cafés.' },
         { title: 'Events und Hotels', body: 'Feiern, Hochzeiten, Hotelräume und Aufenthalte, fotografiert vor Ort.' }
+      ]
+    },
+    'food-video-berlin': {
+      pageTitle: 'Food-Video und Reels Berlin | JL Solutions',
+      pageDescription: 'Food-Video und Reels für Restaurants, Cafés und Bars in Berlin.',
+      kicker: 'FOOD-VIDEO',
+      title: 'Food-Video und Reels in Berlin.',
+      lead: 'JL Solutions filmt Gerichte, Drinks und kurze Abläufe für Gastronomiebetriebe in Berlin.',
+      cta: 'Video anfragen',
+      enquiry: 'photo-film',
+      note: 'Ich möchte Food-Video und Reels anfragen.',
+      points: [
+        { title: 'Reels', body: 'Kurze Clips für Social Media, gedreht im Betrieb.' },
+        { title: 'Gerichte und Drinks', body: 'Bewegung und Anrichten, festgehalten vor Ort.' },
+        { title: 'Foto und Video', body: 'Standbilder und Clips können in einem Termin entstehen.' }
+      ]
+    },
+    'eventfotografie-berlin': {
+      pageTitle: 'Eventfotografie Berlin | JL Solutions',
+      pageDescription: 'Eventfotografie und Eventvideo für Seminare, Feiern und Firmenveranstaltungen in Berlin.',
+      kicker: 'EVENTFOTOGRAFIE',
+      title: 'Eventfotografie und Videografie in Berlin.',
+      lead: 'JL Solutions fotografiert und filmt Events in Berlin, zum Beispiel Seminare und Feiern.',
+      cta: 'Eventaufnahme anfragen',
+      enquiry: 'photo-film',
+      note: 'Ich möchte Eventfotografie oder Eventvideo anfragen.',
+      points: [
+        { title: 'Seminare', body: 'Raum, Programm und Ablauf, festgehalten vor Ort.' },
+        { title: 'Feiern', body: 'Private Feiern, fotografiert und gefilmt nach Absprache.' },
+        { title: 'Firmen', body: 'Firmenveranstaltungen in Berlin, mit Foto oder Video.' }
       ]
     },
     'smart-qr': {
@@ -140,11 +170,11 @@ const pages: Record<Locale, Record<ServiceRoute, ServicePageCopy>> = {
       ]
     },
     'photo-film': {
-      pageTitle: 'Photography and video in Berlin | JL Solutions',
-      pageDescription: 'Photography and video for restaurants, hotels and events in Berlin.',
-      kicker: 'PHOTO & FILM',
-      title: 'Photography and video from Berlin.',
-      lead: 'Food photos, interiors, reels and event coverage from real Berlin locations.',
+      pageTitle: 'Food photography Berlin | JL Solutions',
+      pageDescription: 'Food and restaurant photography for restaurants, cafés and bars in Berlin.',
+      kicker: 'FOOD PHOTOGRAPHY',
+      title: 'Food photography in Berlin.',
+      lead: 'JL Solutions photographs dishes, drinks and rooms for restaurants, cafés and bars in Berlin.',
       cta: 'Request a shoot',
       enquiry: 'photo-film',
       note: 'I would like to request a photo and video shoot.',
@@ -152,6 +182,36 @@ const pages: Record<Locale, Record<ServiceRoute, ServicePageCopy>> = {
         { title: 'Food photography', body: 'Dishes, drinks and details for menus and social media.' },
         { title: 'Interiors', body: 'Space, light and atmosphere for restaurants and cafés.' },
         { title: 'Events and hotels', body: 'Celebrations, weddings, hotel rooms and stays, photographed on site.' }
+      ]
+    },
+    'food-video-berlin': {
+      pageTitle: 'Food video and reels Berlin | JL Solutions',
+      pageDescription: 'Food video and reels for restaurants, cafés and bars in Berlin.',
+      kicker: 'FOOD VIDEO',
+      title: 'Food video and reels in Berlin.',
+      lead: 'JL Solutions films dishes, drinks and short sequences for food businesses in Berlin.',
+      cta: 'Request a video',
+      enquiry: 'photo-film',
+      note: 'I would like to enquire about food video and reels.',
+      points: [
+        { title: 'Reels', body: 'Short clips for social media, filmed in the business.' },
+        { title: 'Dishes and drinks', body: 'Movement and plating, recorded on site.' },
+        { title: 'Photo and video', body: 'Still pictures and clips can be made in one appointment.' }
+      ]
+    },
+    'eventfotografie-berlin': {
+      pageTitle: 'Event photography Berlin | JL Solutions',
+      pageDescription: 'Event photography and video for seminars, celebrations and company events in Berlin.',
+      kicker: 'EVENT PHOTOGRAPHY',
+      title: 'Event photography and videography in Berlin.',
+      lead: 'JL Solutions photographs and films events in Berlin, for example seminars and celebrations.',
+      cta: 'Request event coverage',
+      enquiry: 'photo-film',
+      note: 'I would like to enquire about event photography or event video.',
+      points: [
+        { title: 'Seminars', body: 'Room, programme and sequence, recorded on site.' },
+        { title: 'Celebrations', body: 'Private celebrations, photographed and filmed as agreed.' },
+        { title: 'Companies', body: 'Company events in Berlin, with photo or video.' }
       ]
     },
     'smart-qr': {
@@ -232,11 +292,11 @@ const pages: Record<Locale, Record<ServiceRoute, ServicePageCopy>> = {
       ]
     },
     'photo-film': {
-      pageTitle: 'Nhiếp ảnh và video tại Berlin | JL Solutions',
-      pageDescription: 'Nhiếp ảnh và video cho nhà hàng, khách sạn và sự kiện tại Berlin.',
-      kicker: 'PHOTO & FILM',
-      title: 'Nhiếp ảnh và video từ Berlin.',
-      lead: 'Ảnh món ăn, không gian, reel và sự kiện từ các địa điểm thật tại Berlin.',
+      pageTitle: 'Chụp ảnh món ăn Berlin | JL Solutions',
+      pageDescription: 'Chụp ảnh món ăn và nhà hàng cho quán ăn, cà phê và bar tại Berlin.',
+      kicker: 'ẢNH MÓN ĂN',
+      title: 'Chụp ảnh món ăn tại Berlin.',
+      lead: 'JL Solutions chụp món ăn, đồ uống và không gian cho nhà hàng, quán cà phê và quán bar tại Berlin.',
       cta: 'Đặt buổi chụp',
       enquiry: 'photo-film',
       note: 'Tôi muốn đặt buổi chụp ảnh và quay video.',
@@ -244,6 +304,36 @@ const pages: Record<Locale, Record<ServiceRoute, ServicePageCopy>> = {
         { title: 'Ảnh món ăn', body: 'Món, đồ uống và chi tiết cho thực đơn và mạng xã hội.' },
         { title: 'Không gian', body: 'Không gian, ánh sáng và không khí cho nhà hàng và quán cà phê.' },
         { title: 'Sự kiện và khách sạn', body: 'Tiệc, đám cưới, phòng khách sạn và kỳ nghỉ, chụp tại chỗ.' }
+      ]
+    },
+    'food-video-berlin': {
+      pageTitle: 'Video món ăn và reel Berlin | JL Solutions',
+      pageDescription: 'Video món ăn và reel cho nhà hàng, quán cà phê và quán bar tại Berlin.',
+      kicker: 'VIDEO MÓN ĂN',
+      title: 'Video món ăn và reel tại Berlin.',
+      lead: 'JL Solutions quay món ăn, đồ uống và những đoạn ngắn cho cơ sở ẩm thực tại Berlin.',
+      cta: 'Hỏi về video',
+      enquiry: 'photo-film',
+      note: 'Tôi muốn hỏi về video món ăn và reel.',
+      points: [
+        { title: 'Reel', body: 'Clip ngắn cho mạng xã hội, quay tại cơ sở.' },
+        { title: 'Món ăn và đồ uống', body: 'Chuyển động và cách bày món, ghi lại tại chỗ.' },
+        { title: 'Ảnh và video', body: 'Ảnh tĩnh và clip có thể thực hiện trong một buổi.' }
+      ]
+    },
+    'eventfotografie-berlin': {
+      pageTitle: 'Chụp ảnh sự kiện Berlin | JL Solutions',
+      pageDescription: 'Chụp ảnh và quay video sự kiện cho hội thảo, tiệc và sự kiện công ty tại Berlin.',
+      kicker: 'ẢNH SỰ KIỆN',
+      title: 'Chụp ảnh và quay video sự kiện tại Berlin.',
+      lead: 'JL Solutions chụp ảnh và quay phim sự kiện tại Berlin, ví dụ hội thảo và buổi tiệc.',
+      cta: 'Hỏi về sự kiện',
+      enquiry: 'photo-film',
+      note: 'Tôi muốn hỏi về ảnh hoặc video sự kiện.',
+      points: [
+        { title: 'Hội thảo', body: 'Không gian, chương trình và trình tự, ghi lại tại chỗ.' },
+        { title: 'Tiệc', body: 'Tiệc riêng, chụp và quay theo thỏa thuận.' },
+        { title: 'Công ty', body: 'Sự kiện công ty tại Berlin, với ảnh hoặc video.' }
       ]
     },
     'smart-qr': {

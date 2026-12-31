@@ -5,6 +5,7 @@ import { copyFor } from '@/content/copy'
 import { homePath, localeFromPath, localePath, locales } from '@/locale'
 import Home from '@/pages/Home'
 import Legal from '@/pages/Legal'
+import NotFound from '@/pages/NotFound'
 import ServicePage from '@/pages/ServicePage'
 import { serviceFromPath, servicePageFor } from '@/content/servicePages'
 
@@ -71,7 +72,7 @@ function Frame({ children }: { children: ReactNode }) {
             ariaLabel={copy.navAria}
             items={copy.nav.map(link => ({
               label: link.label,
-              href: homePath(locale, link.hash)
+              href: link.href
             }))}
             accessory={
               <LanguageSwitch locale={locale} pathname={location.pathname} hash={location.hash} compact />
@@ -101,6 +102,11 @@ function Frame({ children }: { children: ReactNode }) {
                 <a className="footer-link" href="tel:+4915233953121">+49 152 33953121</a>
               </p>
             </div>
+            <nav className="flex flex-col gap-2 text-sm" aria-label={locale === 'en' ? 'Services' : locale === 'vi' ? 'Dịch vụ' : 'Leistungen'}>
+              {copy.footerServices.map(link => (
+                <a key={link.href} className="footer-link" href={link.href}>{link.label}</a>
+              ))}
+            </nav>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
               <a className="footer-link" href="https://www.instagram.com/jl_solutions.de/" rel="noreferrer" target="_blank">
                 Instagram · @jl_solutions.de
@@ -112,9 +118,9 @@ function Frame({ children }: { children: ReactNode }) {
           <div className="flex flex-col gap-4 border-t border-[#e0a045]/15 pt-5 sm:flex-row sm:items-center sm:justify-between">
             <p>© 2026 JL Solutions · Berlin</p>
             <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label={copy.footerLegal}>
-              <a href="/impressum.html">Impressum</a>
-              <a href="/datenschutz.html">Datenschutz</a>
-              <a href="/nutzungsbedingungen.html">Nutzungsbedingungen</a>
+              <a href="/impressum/">Impressum</a>
+              <a href="/datenschutz/">Datenschutz</a>
+              <a href="/nutzungsbedingungen/">Nutzungsbedingungen</a>
             </nav>
           </div>
         </div>
@@ -123,9 +129,8 @@ function Frame({ children }: { children: ReactNode }) {
   )
 }
 
-export default function App() {
+export function AppRoutes() {
   return (
-    <BrowserRouter>
       <Frame>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -134,24 +139,40 @@ export default function App() {
           <Route path="/vi" element={<Home />} />
           <Route path="/vi/" element={<Home />} />
           <Route path="/impressum" element={<Legal page="impressum" />} />
+          <Route path="/impressum/" element={<Legal page="impressum" />} />
           <Route path="/impressum.html" element={<Legal page="impressum" />} />
           <Route path="/datenschutz" element={<Legal page="datenschutz" />} />
+          <Route path="/datenschutz/" element={<Legal page="datenschutz" />} />
           <Route path="/datenschutz.html" element={<Legal page="datenschutz" />} />
           <Route path="/nutzungsbedingungen" element={<Legal page="nutzungsbedingungen" />} />
+          <Route path="/nutzungsbedingungen/" element={<Legal page="nutzungsbedingungen" />} />
           <Route path="/nutzungsbedingungen.html" element={<Legal page="nutzungsbedingungen" />} />
-          {['smart-qr', 'growth-ai', 'digital', 'photo-film', 'events', 'gravur'].flatMap(route => [
+          {['smart-qr', 'growth-ai', 'digital', 'photo-film', 'food-video-berlin', 'eventfotografie-berlin', 'events', 'gravur'].flatMap(route => [
             <Route key={route} path={`/${route}`} element={<ServicePage />} />,
+            <Route key={`${route}-slash`} path={`/${route}/`} element={<ServicePage />} />,
             <Route key={`en-${route}`} path={`/en/${route}`} element={<ServicePage />} />,
-            <Route key={`vi-${route}`} path={`/vi/${route}`} element={<ServicePage />} />
+            <Route key={`en-${route}-slash`} path={`/en/${route}/`} element={<ServicePage />} />,
+            <Route key={`vi-${route}`} path={`/vi/${route}`} element={<ServicePage />} />,
+            <Route key={`vi-${route}-slash`} path={`/vi/${route}/`} element={<ServicePage />} />
           ])}
+          <Route path="*" element={<NotFound />} />
           {['impressum', 'datenschutz', 'nutzungsbedingungen'].flatMap(route => [
             <Route key={`en-${route}`} path={`/en/${route}`} element={<Legal page={route} />} />,
+            <Route key={`en-${route}-slash`} path={`/en/${route}/`} element={<Legal page={route} />} />,
             <Route key={`en-${route}-html`} path={`/en/${route}.html`} element={<Legal page={route} />} />,
             <Route key={`vi-${route}`} path={`/vi/${route}`} element={<Legal page={route} />} />,
+            <Route key={`vi-${route}-slash`} path={`/vi/${route}/`} element={<Legal page={route} />} />,
             <Route key={`vi-${route}-html`} path={`/vi/${route}.html`} element={<Legal page={route} />} />
           ])}
         </Routes>
       </Frame>
+  )
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   )
 }

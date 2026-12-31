@@ -28,7 +28,8 @@ export function localePath(locale: Locale, pathname: string, hash = '') {
   const suffix = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : ''
   if (bare === '/' || bare === '') return homePath(locale, hash)
   const prefix = locale === 'de' ? '' : `/${locale}`
-  return `${prefix}${bare}${suffix}`
+  const path = bare.endsWith('/') ? bare : `${bare}/`
+  return `${prefix}${path}${suffix}`
 }
 
 export function isHomePath(pathname: string) {

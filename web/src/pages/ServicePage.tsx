@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom'
 import MediaLightbox, { type LightboxItem } from '@/components/MediaLightbox'
 import PhotoFilmGallery from '@/components/PhotoFilmGallery'
 import { copyFor } from '@/content/copy'
+import { longPageFor } from '@/content/longPages'
 import { serviceFromPath, servicePageFor } from '@/content/servicePages'
 import { laserPhotos, laserVideos, photoFilmGallery, quoteNote, vatNote } from '@/content/site'
 import { homePath, localeFromPath } from '@/locale'
@@ -20,9 +21,10 @@ export default function ServicePage() {
   const page = servicePageFor(locale, route)
   const photoItems: LightboxItem[] = photoFilmGallery.map(item => ({
     src: item.image,
-    alt: item.alt,
+    alt: locale === 'en' ? item.altEn : locale === 'vi' ? item.altVi : item.alt,
     caption: item.text
   }))
+  const longPage = longPageFor(locale, route ?? '')
   const laserItems: LightboxItem[] = [
     ...laserPhotos.map(item => ({ src: item.image, alt: item.alt, caption: copy.laserCaptions[item.text] || item.text })),
     ...laserVideos.map(item => ({ src: item.poster, alt: item.alt, caption: copy.laserCaptions[item.text] || item.text, video: item.video }))
@@ -30,6 +32,11 @@ export default function ServicePage() {
 
   return (
     <main className="service-page mx-auto max-w-6xl px-5 pb-20 pt-28">
+      <nav className="mb-6 text-sm text-zinc-400" aria-label="Brotkrumen">
+        <a href={homePath(locale)}>{locale === 'en' ? 'Home' : locale === 'vi' ? 'Trang chủ' : 'Startseite'}</a>
+        <span aria-hidden="true"> / </span>
+        <span>{page.title}</span>
+      </nav>
       <p className="text-xs tracking-[0.22em] text-zinc-400">{page.kicker}</p>
       <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">{page.title}</h1>
       <p className="mt-4 max-w-2xl text-zinc-300">{page.lead}</p>
@@ -43,7 +50,7 @@ export default function ServicePage() {
         {page.cta}
       </a>
 
-      {route === 'photo-film' ? (
+      {route === 'photo-film' || route === 'food-video-berlin' ? (
         <PhotoFilmGallery
           items={photoFilmGallery}
           showMore={copy.photoShowMore}
@@ -158,6 +165,22 @@ export default function ServicePage() {
           />
           <figcaption className="gallery-caption">{copy.digitalDashboardCaption}</figcaption>
         </figure>
+      ) : null}
+
+      {longPage ? (
+        <div className="mt-12 grid gap-8">
+          {longPage.sections.map(section => (
+            <section key={section.title}>
+              <h2 className="text-2xl font-semibold tracking-tight">{section.title}</h2>
+              <p className="mt-3 max-w-3xl leading-relaxed text-zinc-300">{section.body}</p>
+            </section>
+          ))}
+          <nav className="flex flex-col gap-2 text-sm" aria-label={locale === 'en' ? 'Related services' : locale === 'vi' ? 'Dịch vụ liên quan' : 'Weitere Leistungen'}>
+            {longPage.links.map(link => (
+              <a key={link.href} className="text-[#f0d7a4]" href={link.href}>{link.label}</a>
+            ))}
+          </nav>
+        </div>
       ) : null}
 
       <div className="mt-10 grid gap-4 md:grid-cols-3">

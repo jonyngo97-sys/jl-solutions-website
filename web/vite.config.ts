@@ -8,6 +8,9 @@ export default defineConfig({
   resolve: {
     alias: { '@': path.resolve(import.meta.dirname, 'src') }
   },
+  ssr: {
+    noExternal: true
+  },
   build: {
     outDir: '../dist',
     emptyOutDir: true
