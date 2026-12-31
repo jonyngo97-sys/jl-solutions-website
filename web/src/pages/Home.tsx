@@ -330,7 +330,7 @@ export default function Home() {
             <li key={partner.name}>
               {'logo' in partner ? (
                 <span className="partner-logo">
-                  <img src={partner.logo} alt={partner.name} width={96} height={96} loading="lazy" decoding="async" />
+                  <img src={partner.logo} alt={partner.name} width={partner.width} height={partner.height} loading="lazy" decoding="async" />
                 </span>
               ) : (
                 <span className="partner-wordmark">{partner.name}</span>

@@ -98,6 +98,8 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   assert.match(css, /scroll-snap-type:\s*x mandatory/);
   assert.match(css, /flex:\s*0 0 92%/);
   assert.match(css, /object-fit:\s*contain/);
+  assert.match(css, /\.photo-carousel \.photo-frame \{[\s\S]*aspect-ratio:\s*4 \/ 5/);
+  assert.match(css, /\.photo-carousel \.photo-frame img \{[\s\S]*object-fit:\s*cover/);
   assert.match(gallery, /photo-masonry/);
   const curated = await read('web/src/content/site.ts');
   const galleryBlock = curated.split('export const photoFilmGallery = [')[1].split('] as const')[0];
@@ -352,14 +354,19 @@ test('photo captions no longer name venues, and partners are listed once on the 
     assert.equal(copy.includes(name), false, name);
   }
   assert.equal(site.includes("text: 'Sushi House'"), false);
+  assert.equal(site.includes("name: 'Sushi House'"), false);
   assert.match(home, /id="partner"/);
   assert.match(copy, /Partner & Kunden/);
   assert.match(copy, /Partners & Clients/);
   assert.match(copy, /Đối tác & khách hàng/);
   assert.match(site, /partner-pho-do\.webp/);
   assert.match(site, /partner-weidaojia\.webp/);
+  assert.match(site, /partner-warung-beruang\.webp/);
+  assert.match(site, /partner-lac-atelier\.webp/);
   await access(new URL('../web/public/assets/partner-pho-do.webp', import.meta.url));
   await access(new URL('../web/public/assets/partner-weidaojia.webp', import.meta.url));
+  await access(new URL('../web/public/assets/partner-warung-beruang.webp', import.meta.url));
+  await access(new URL('../web/public/assets/partner-lac-atelier.webp', import.meta.url));
 });
 
 test('homepage is assembled from the free React Bits components', async () => {

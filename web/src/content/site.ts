@@ -314,12 +314,11 @@ export const eventClubGallery = [
 ] as const
 
 export const partnerMarks = [
-  { name: 'Phở Dô', logo: '/assets/partner-pho-do.webp' },
-  { name: 'Warung Beruang' },
-  { name: 'WeiDaoJia', logo: '/assets/partner-weidaojia.webp' },
-  { name: 'Lạc Atelier' },
-  { name: 'Vue Bistro' },
-  { name: 'Sushi House' }
+  { name: 'Phở Dô', logo: '/assets/partner-pho-do.webp', width: 96, height: 96 },
+  { name: 'Warung Beruang', logo: '/assets/partner-warung-beruang.webp', width: 274, height: 192 },
+  { name: 'WeiDaoJia', logo: '/assets/partner-weidaojia.webp', width: 96, height: 96 },
+  { name: 'Lạc Atelier', logo: '/assets/partner-lac-atelier.webp', width: 192, height: 192 },
+  { name: 'Vue Bistro' }
 ] as const
 
 export const laserPhotos = [
