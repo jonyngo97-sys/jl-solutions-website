@@ -13,6 +13,58 @@ body { margin: 0; background: #050505; color: #f4f4f5; font-family: var(--font-s
 }
 section[id] { scroll-margin-top: 7.25rem; }
 
+.css-marquee {
+  overflow: hidden;
+}
+.css-marquee-row {
+  overflow: hidden;
+  min-height: 2.5rem;
+}
+.css-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: css-marquee-left 42s linear infinite;
+}
+.css-marquee-row-reverse .css-marquee-track {
+  animation-name: css-marquee-right;
+}
+.css-marquee-track span {
+  flex: none;
+  padding-right: 1.5rem;
+  color: #f4f4f5;
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.css-marquee.is-paused .css-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes css-marquee-left {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes css-marquee-right {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@media (min-width: 768px) {
+  .css-marquee-row { min-height: 5rem; }
+  .css-marquee-track span {
+    font-size: 5rem;
+    line-height: 5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .css-marquee-track {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+}
+
 .hero-kicker {
   letter-spacing: 0.28em;
   font-size: 0.7rem;

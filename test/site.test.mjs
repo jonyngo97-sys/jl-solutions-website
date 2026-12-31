@@ -310,6 +310,38 @@ test('event pages carry the club gallery without mixing it into the gastro portf
   await access(new URL('../web/public/assets/event-club-reel-poster.webp', import.meta.url));
 });
 
+test('the productions grid has six cards and the Events card links to event photography', async () => {
+  const copy = await read('web/src/content/copy.ts');
+  const home = await read('web/src/pages/Home.tsx');
+  const blocks = [...copy.matchAll(/productions: \[([\s\S]*?)\n  \],/g)].map(match => match[1]);
+  assert.equal(blocks.length, 3);
+  for (const block of blocks) {
+    assert.equal((block.match(/title:/g) || []).length, 6);
+    assert.match(block, /event-club-01\.webp/);
+    assert.match(block, /href: '\/eventfotografie-berlin\/'/);
+  }
+  assert.match(copy, /Clubnights, Konzerte und Firmenevents/);
+  assert.match(copy, /Club nights, concerts and company events/);
+  assert.match(copy, /Đêm club, hòa nhạc và sự kiện công ty/);
+  assert.match(home, /pagePath\(locale, item\.href\)/);
+  assert.match(home, /lg:grid-cols-3/);
+});
+
+test('the homepage marquee uses a CSS transform loop and pauses offscreen', async () => {
+  const home = await read('web/src/pages/Home.tsx');
+  const marquee = await read('web/src/components/CssMarquee.tsx');
+  const css = await read('web/src/index.css');
+  assert.equal(home.includes('ScrollVelocity'), false);
+  assert.match(home, /CssMarquee/);
+  assert.match(marquee, /IntersectionObserver/);
+  assert.match(marquee, /is-paused/);
+  assert.match(css, /translate3d\(-50%, 0, 0\)/);
+  assert.match(css, /will-change:\s*transform/);
+  assert.match(css, /animation-play-state:\s*paused/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.equal(css.includes('css-marquee-track') && /\.css-marquee-track[\s\S]*drop-shadow/.test(css), false);
+});
+
 test('homepage is assembled from the free React Bits components', async () => {
   const home = await read('web/src/pages/Home.tsx');
   for (const component of [
@@ -317,7 +349,7 @@ test('homepage is assembled from the free React Bits components', async () => {
     'SplitText',
     'ShinyText',
     'BlurText',
-    'ScrollVelocity',
+    'CssMarquee',
     'SpotlightCard',
     'ClickSpark',
     'Magnet'

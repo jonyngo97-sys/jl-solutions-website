@@ -7,8 +7,8 @@ import FadeContent from '@/components/FadeContent'
 import GoogleMapEmbed from '@/components/GoogleMapEmbed'
 import Magnet from '@/components/Magnet'
 import MediaLightbox, { type LightboxItem } from '@/components/MediaLightbox'
+import CssMarquee from '@/components/CssMarquee'
 import PhotoFilmGallery from '@/components/PhotoFilmGallery'
-import ScrollVelocity from '@/components/ScrollVelocity'
 import ShinyText from '@/components/ShinyText'
 import SpotlightCard from '@/components/SpotlightCard'
 import SplitText from '@/components/SplitText'
@@ -182,20 +182,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-label={copy.productionsEyebrow} className="border-y border-white/10 py-6">
-        {reduced ? (
-          <p className="px-5 text-center text-2xl font-semibold tracking-tight sm:text-4xl">
-            {copy.marqueeStatic}
-          </p>
-        ) : (
-          <ScrollVelocity
-            texts={copy.marquee}
-            velocity={40}
-            numCopies={6}
-            className="text-zinc-100"
-          />
-        )}
-      </section>
+      <div className="border-y border-white/10 py-6">
+        <CssMarquee texts={copy.marquee} label={copy.marqueeStatic} />
+      </div>
 
       <section id="photo-film" className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
         <FadeContent>
@@ -231,23 +220,30 @@ export default function Home() {
           <p className="mt-4 max-w-xl text-zinc-300">{copy.productionsLead}</p>
         </FadeContent>
         <FadeContent className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" stagger={0.08} duration={0.7} blur={8}>
-          {copy.productions.map(item => (
-            <SpotlightCard
-              key={item.title}
-              className="service-card overflow-hidden rounded-3xl"
-              spotlightColor="#e0a045"
-              intensity={0.18}
-              borderGlow={0.72}
-            >
-              <img src={item.image} alt={item.alt} className="aspect-[4/5] w-full object-contain bg-[#0b0b0d]" loading="lazy" decoding="async" />
-              <div className="p-5">
-                <h3 className="text-xl font-semibold">
-                  <GoldText text={item.title} />
-                </h3>
-                <p className="mt-2 text-sm text-zinc-300">{item.line}</p>
-              </div>
-            </SpotlightCard>
-          ))}
+          {copy.productions.map(item => {
+            const card = (
+              <SpotlightCard
+                key={item.title}
+                className="service-card overflow-hidden rounded-3xl"
+                spotlightColor="#e0a045"
+                intensity={0.18}
+                borderGlow={0.72}
+              >
+                <img src={item.image} alt={item.alt} className="aspect-[4/5] w-full object-contain bg-[#0b0b0d]" loading="lazy" decoding="async" />
+                <div className="p-5">
+                  <h3 className="text-xl font-semibold">
+                    <GoldText text={item.title} />
+                  </h3>
+                  <p className="mt-2 text-sm text-zinc-300">{item.line}</p>
+                </div>
+              </SpotlightCard>
+            )
+            return item.href ? (
+              <a key={item.title} href={pagePath(locale, item.href)} className="block text-inherit no-underline">
+                {card}
+              </a>
+            ) : card
+          })}
         </FadeContent>
         <p className="mt-6 text-sm text-zinc-400">{locale === 'de' ? quoteNote : copy.quoteNote}</p>
       </section>

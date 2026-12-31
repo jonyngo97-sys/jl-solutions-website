@@ -25,7 +25,7 @@ export type Copy = {
   productionsEyebrow: string
   productionsTitle: string
   productionsLead: string
-  productions: { title: string; line: string; image: string; alt: string }[]
+  productions: { title: string; line: string; image: string; alt: string; href?: string }[]
   moreEyebrow: string
   moreTitle: string
   moreLead: string
@@ -141,7 +141,8 @@ const de: Copy = {
     { title: 'Interior / Ambiente', line: 'Raum, Licht und Stimmung für Restaurants und Cafés.', image: '/assets/photo-phodo-ambiance.webp', alt: 'Restaurantambiente mit Laternen und Neon bei Phở Dô' },
     { title: 'Reels & Kurzvideos', line: 'Kurze Clips für Social Media, aus dem Shooting vor Ort.', image: '/assets/photo-vue-bistro-bar.webp', alt: 'Bunte Cocktails an der Bar im Vue Bistro' },
     { title: 'Event- und Hochzeitsfotografie', line: 'Feiern, Hochzeiten und besondere Anlässe.', image: '/assets/event-wedding-couple.webp', alt: 'Brautpaar unter den Steinbögen bei einer Hochzeit' },
-    { title: 'Hotel', line: 'Räume, Bars und Aufenthalte, fotografiert vor Ort.', image: '/assets/photo-phodo-ambiance.webp', alt: 'Restaurantambiente mit Laternen und Neon bei Phở Dô' }
+    { title: 'Hotel', line: 'Räume, Bars und Aufenthalte, fotografiert vor Ort.', image: '/assets/photo-phodo-ambiance.webp', alt: 'Restaurantambiente mit Laternen und Neon bei Phở Dô' },
+    { title: 'Events', line: 'Clubnights, Konzerte und Firmenevents – Stimmung, Acts und Crowd in Foto und Video.', image: '/assets/event-club-01.webp', alt: 'Konzert-Fotografie Berlin: Publikum mit Handylichtern und Schildern im Club', href: '/eventfotografie-berlin/' }
   ],
   moreEyebrow: 'WEITERE LEISTUNGEN',
   moreTitle: 'Laser, Events und Digital.',
@@ -356,7 +357,8 @@ const en: Copy = {
     { title: 'Interior / atmosphere', line: 'Room, light and mood for restaurants and cafés.', image: '/assets/photo-phodo-ambiance.webp', alt: 'Restaurant atmosphere with lanterns and neon at Phở Dô' },
     { title: 'Reels & short videos', line: 'Short clips for social media, shot on location.', image: '/assets/photo-vue-bistro-bar.webp', alt: 'Colourful cocktails at the bar at Vue Bistro' },
     { title: 'Event and wedding photography', line: 'Celebrations, weddings and special occasions.', image: '/assets/event-wedding-couple.webp', alt: 'Bride and groom beneath the stone arches on their wedding day' },
-    { title: 'Hotel', line: 'Rooms, bars and stays, photographed on location.', image: '/assets/photo-phodo-ambiance.webp', alt: 'Restaurant atmosphere with lanterns and neon at Phở Dô' }
+    { title: 'Hotel', line: 'Rooms, bars and stays, photographed on location.', image: '/assets/photo-phodo-ambiance.webp', alt: 'Restaurant atmosphere with lanterns and neon at Phở Dô' },
+    { title: 'Events', line: 'Club nights, concerts and company events — atmosphere, acts and crowd in photo and video.', image: '/assets/event-club-01.webp', alt: 'Concert photography Berlin: crowd with phone lights and signs in the club', href: '/eventfotografie-berlin/' }
   ],
   moreEyebrow: 'MORE SERVICES',
   moreTitle: 'Laser, events and digital.',
@@ -571,7 +573,8 @@ const vi: Copy = {
     { title: 'Không gian / nội thất', line: 'Không gian, ánh sáng và không khí cho nhà hàng và quán cà phê.', image: '/assets/photo-phodo-ambiance.webp', alt: 'Không gian nhà hàng với đèn lồng và neon tại Phở Dô' },
     { title: 'Reel và video ngắn', line: 'Clip ngắn cho mạng xã hội, quay tại địa điểm.', image: '/assets/photo-vue-bistro-bar.webp', alt: 'Cocktail nhiều màu tại quầy bar Vue Bistro' },
     { title: 'Ảnh sự kiện và cưới', line: 'Tiệc, đám cưới và những dịp đặc biệt.', image: '/assets/event-wedding-couple.webp', alt: 'Cô dâu và chú rể dưới những mái vòm đá trong ngày cưới' },
-    { title: 'Khách sạn', line: 'Phòng, quầy bar và không gian lưu trú, chụp tại chỗ.', image: '/assets/photo-phodo-ambiance.webp', alt: 'Không gian nhà hàng với đèn lồng và neon tại Phở Dô' }
+    { title: 'Khách sạn', line: 'Phòng, quầy bar và không gian lưu trú, chụp tại chỗ.', image: '/assets/photo-phodo-ambiance.webp', alt: 'Không gian nhà hàng với đèn lồng và neon tại Phở Dô' },
+    { title: 'Sự kiện', line: 'Đêm club, hòa nhạc và sự kiện công ty — không khí, nghệ sĩ và khán giả qua ảnh và video.', image: '/assets/event-club-01.webp', alt: 'Ảnh hòa nhạc Berlin: khán giả với đèn điện thoại và biển hiệu trong club', href: '/eventfotografie-berlin/' }
   ],
   moreEyebrow: 'DỊCH VỤ KHÁC',
   moreTitle: 'Laser, sự kiện và digital.',
