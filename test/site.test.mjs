@@ -287,6 +287,29 @@ test('local business schema and Google contact links are present without prices'
   await access(new URL('../web/public/assets/jl-logo-transparent.png', import.meta.url));
 });
 
+test('event pages carry the club gallery without mixing it into the gastro portfolio', async () => {
+  const page = await read('web/src/pages/ServicePage.tsx');
+  const site = await read('web/src/content/site.ts');
+  const club = await read('web/src/content/eventClub.ts');
+  const seo = await read('web/src/seo.ts');
+  const home = await read('web/src/pages/Home.tsx');
+  const galleryBlock = site.split('export const eventClubGallery = [')[1].split('] as const')[0];
+  assert.equal((galleryBlock.match(/image:/g) || []).length, 12);
+  assert.match(club, /export const eventClubName = 'CODE9 Club'/);
+  assert.match(club, /2024 wurden wir als Freelancer im \$\{eventClubName\} sehr oft/);
+  assert.match(page, /eventClubIntro/);
+  assert.match(page, /eventClubGallery/);
+  assert.match(page, /event-club-reel\.mp4/);
+  assert.match(seo, /eventClubName/);
+  const gastro = site.split('export const photoFilmGallery = [')[1].split('] as const')[0];
+  assert.equal(gastro.includes('event-club-'), false);
+  assert.equal(home.includes('event-club-'), false);
+  await access(new URL('../web/public/assets/event-club-01.webp', import.meta.url));
+  await access(new URL('../web/public/assets/event-club-01.avif', import.meta.url));
+  await access(new URL('../web/public/assets/event-club-reel.mp4', import.meta.url));
+  await access(new URL('../web/public/assets/event-club-reel-poster.webp', import.meta.url));
+});
+
 test('homepage is assembled from the free React Bits components', async () => {
   const home = await read('web/src/pages/Home.tsx');
   for (const component of [

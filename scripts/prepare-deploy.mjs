@@ -162,6 +162,11 @@ await access('dist/assets/photo-phodo-dark-hero.webp');
 await access('dist/assets/laser-sushi-house-slate.webp');
 await access('dist/assets/laser-family-reindeer-wide.webp');
 await access('dist/assets/event-wedding-couple.webp');
+await access('dist/assets/event-club-01.webp');
+await access('dist/assets/event-club-01.avif');
+await access('dist/assets/event-club-12.webp');
+await access('dist/assets/event-club-reel.mp4');
+await access('dist/assets/event-club-reel-poster.webp');
 await access('dist/assets/growth-ai-dashboard.webp');
 await access('dist/assets/smartqr-guest-mobile-hero.webp');
 await access('dist/assets/more-card-laser.webp');
@@ -214,6 +219,7 @@ for (const needle of [
   'Jony Ngo',
   'Ihre Idee. Präzise gefertigt.',
   'Speisekarte und Gästeinformationen per Scan.',
+  'CODE9 Club',
   'Nachrichten, Kalender und Ergebnisse an einem Ort.'
 ]) {
   if (!bundle.includes(needle)) throw new Error(`Der Build enthält nicht: ${needle}`);

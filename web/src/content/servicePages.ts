@@ -1,4 +1,5 @@
 import type { Locale } from '@/locale'
+import { eventClubName } from '@/content/eventClub'
 
 export const serviceRoutes = ['gravur', 'events', 'photo-film', 'food-video-berlin', 'eventfotografie-berlin', 'smart-qr', 'growth-ai', 'digital'] as const
 export type ServiceRoute = (typeof serviceRoutes)[number]
@@ -79,7 +80,7 @@ const pages: Record<Locale, Record<ServiceRoute, ServicePageCopy>> = {
     },
     'eventfotografie-berlin': {
       pageTitle: 'Eventfotografie Berlin | JL Solutions',
-      pageDescription: 'Eventfotografie und Eventvideo für Seminare, Feiern und Firmenveranstaltungen in Berlin.',
+      pageDescription: `Eventfotografie und Eventvideo in Berlin, unter anderem für Club-Events im ${eventClubName}.`,
       kicker: 'EVENTFOTOGRAFIE',
       title: 'Eventfotografie und Videografie in Berlin.',
       lead: 'JL Solutions fotografiert und filmt Events in Berlin, zum Beispiel Seminare und Feiern.',
@@ -201,7 +202,7 @@ const pages: Record<Locale, Record<ServiceRoute, ServicePageCopy>> = {
     },
     'eventfotografie-berlin': {
       pageTitle: 'Event photography Berlin | JL Solutions',
-      pageDescription: 'Event photography and video for seminars, celebrations and company events in Berlin.',
+      pageDescription: `Event photography and video in Berlin, including club events at ${eventClubName}.`,
       kicker: 'EVENT PHOTOGRAPHY',
       title: 'Event photography and videography in Berlin.',
       lead: 'JL Solutions photographs and films events in Berlin, for example seminars and celebrations.',
@@ -323,7 +324,7 @@ const pages: Record<Locale, Record<ServiceRoute, ServicePageCopy>> = {
     },
     'eventfotografie-berlin': {
       pageTitle: 'Chụp ảnh sự kiện Berlin | JL Solutions',
-      pageDescription: 'Chụp ảnh và quay video sự kiện cho hội thảo, tiệc và sự kiện công ty tại Berlin.',
+      pageDescription: `Chụp ảnh và quay video sự kiện tại Berlin, trong đó có các đêm nhạc tại ${eventClubName}.`,
       kicker: 'ẢNH SỰ KIỆN',
       title: 'Chụp ảnh và quay video sự kiện tại Berlin.',
       lead: 'JL Solutions chụp ảnh và quay phim sự kiện tại Berlin, ví dụ hội thảo và buổi tiệc.',

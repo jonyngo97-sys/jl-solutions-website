@@ -44,7 +44,8 @@ export default function PhotoFilmGallery({
   items,
   galleryLabel,
   reduced,
-  onOpen
+  onOpen,
+  eagerFirst = true
 }: {
   items: readonly PhotoItem[]
   showMore: string
@@ -52,6 +53,7 @@ export default function PhotoFilmGallery({
   galleryLabel: string
   reduced: boolean
   onOpen: (index: number) => void
+  eagerFirst?: boolean
 }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
@@ -115,7 +117,7 @@ export default function PhotoFilmGallery({
           {items.map((item, index) => (
             <figure key={item.image} className="photo-carousel-card">
               <button type="button" className="photo-frame" onClick={() => onOpen(index)}>
-                <PhotoPicture item={item} sizes="92vw" eager={index === 0} />
+                <PhotoPicture item={item} sizes="92vw" eager={eagerFirst && index === 0} />
                 <figcaption className="photo-caption">{item.text}</figcaption>
               </button>
             </figure>
@@ -130,7 +132,7 @@ export default function PhotoFilmGallery({
         {featured ? (
           <figure className="photo-feature">
             <button type="button" className="photo-frame" onClick={() => onOpen(0)}>
-              <PhotoPicture item={featured} sizes="(max-width: 1200px) 92vw, 1100px" eager />
+              <PhotoPicture item={featured} sizes="(max-width: 1200px) 92vw, 1100px" eager={eagerFirst} />
               <figcaption className="photo-caption">{featured.text}</figcaption>
             </button>
           </figure>

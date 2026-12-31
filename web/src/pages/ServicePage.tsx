@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
+import EventReel from '@/components/EventReel'
 import MediaLightbox, { type LightboxItem } from '@/components/MediaLightbox'
 import PhotoFilmGallery from '@/components/PhotoFilmGallery'
 import { copyFor } from '@/content/copy'
+import { eventClubIntro } from '@/content/eventClub'
 import { longPageFor } from '@/content/longPages'
 import { serviceFromPath, servicePageFor } from '@/content/servicePages'
-import { laserPhotos, laserVideos, photoFilmGallery, quoteNote, vatNote } from '@/content/site'
+import { eventClubGallery, laserPhotos, laserVideos, photoFilmGallery, quoteNote, vatNote } from '@/content/site'
 import { homePath, localeFromPath } from '@/locale'
 import { openEnquiry, useReducedMotion } from '@/motion'
 
@@ -24,6 +26,24 @@ export default function ServicePage() {
     alt: locale === 'en' ? item.altEn : locale === 'vi' ? item.altVi : item.alt,
     caption: item.text
   }))
+  const eventItems = eventClubGallery.map(item => ({
+    ...item,
+    text: locale === 'en' ? item.textEn : locale === 'vi' ? item.textVi : item.text,
+    alt: locale === 'en' ? item.altEn : locale === 'vi' ? item.altVi : item.alt
+  }))
+  const eventLightbox: LightboxItem[] = [
+    ...eventItems.map(item => ({ src: item.image, alt: item.alt, caption: item.text })),
+    {
+      src: '/assets/event-club-reel-poster.webp',
+      alt: locale === 'en'
+        ? 'Club video Berlin: DJs at the decks in front of the crowd'
+        : locale === 'vi'
+          ? 'Video club Berlin: DJ tại bàn mixer trước khán giả'
+          : 'Clubvideo Berlin: DJs am Pult vor dem Publikum',
+      caption: locale === 'en' ? 'Club reel' : locale === 'vi' ? 'Clip club' : 'Club-Clip',
+      video: '/assets/event-club-reel.mp4'
+    }
+  ]
   const longPage = longPageFor(locale, route ?? '')
   const laserItems: LightboxItem[] = [
     ...laserPhotos.map(item => ({ src: item.image, alt: item.alt, caption: copy.laserCaptions[item.text] || item.text })),
@@ -59,6 +79,39 @@ export default function ServicePage() {
           reduced={reduced}
           onOpen={index => setLightbox({ items: photoItems, index })}
         />
+      ) : null}
+
+      {route === 'eventfotografie-berlin' ? (
+        <section className="event-portfolio mt-10" aria-labelledby="event-portfolio-heading">
+          <h2 id="event-portfolio-heading" className="text-2xl font-semibold tracking-tight">
+            {locale === 'en' ? 'Club and concert photography' : locale === 'vi' ? 'Ảnh club và hòa nhạc' : 'Club- und Konzertfotografie'}
+          </h2>
+          <p className="mt-3 max-w-3xl leading-relaxed text-zinc-300">{eventClubIntro(locale)}</p>
+          <EventReel
+            reduced={reduced}
+            label={eventLightbox[eventLightbox.length - 1].alt}
+            caption={locale === 'en' ? 'Club reel from the shoot' : locale === 'vi' ? 'Clip club từ buổi chụp' : 'Club-Clip aus dem Shooting'}
+            playLabel={locale === 'en' ? 'Play reel' : locale === 'vi' ? 'Phát clip' : 'Clip abspielen'}
+          />
+          <div className="mt-4">
+            <button
+              type="button"
+              className="text-sm tracking-[0.12em] text-[#e0a045]"
+              onClick={() => setLightbox({ items: eventLightbox, index: eventLightbox.length - 1 })}
+            >
+              {locale === 'en' ? 'Open reel' : locale === 'vi' ? 'Mở clip' : 'Clip öffnen'}
+            </button>
+          </div>
+          <PhotoFilmGallery
+            items={eventItems}
+            showMore=""
+            showLess=""
+            galleryLabel={locale === 'en' ? 'Event photography gallery' : locale === 'vi' ? 'Bộ ảnh sự kiện' : 'Galerie Eventfotografie'}
+            reduced={reduced}
+            eagerFirst={false}
+            onOpen={index => setLightbox({ items: eventLightbox, index })}
+          />
+        </section>
       ) : null}
 
       {route === 'gravur' ? (
