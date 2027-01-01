@@ -98,6 +98,8 @@ test('the React site keeps the real offer, contact and legal facts', async () =>
   assert.match(css, /scroll-snap-type:\s*x mandatory/);
   assert.match(css, /flex:\s*0 0 92%/);
   assert.match(css, /object-fit:\s*contain/);
+  assert.match(css, /\.photo-carousel \.photo-frame \{[\s\S]*aspect-ratio:\s*4 \/ 5/);
+  assert.match(css, /\.photo-carousel \.photo-frame img \{[\s\S]*object-fit:\s*cover/);
   assert.match(gallery, /photo-masonry/);
   const curated = await read('web/src/content/site.ts');
   const galleryBlock = curated.split('export const photoFilmGallery = [')[1].split('] as const')[0];
@@ -310,6 +312,63 @@ test('event pages carry the club gallery without mixing it into the gastro portf
   await access(new URL('../web/public/assets/event-club-reel-poster.webp', import.meta.url));
 });
 
+test('the productions grid has six cards and the Events card links to event photography', async () => {
+  const copy = await read('web/src/content/copy.ts');
+  const home = await read('web/src/pages/Home.tsx');
+  const blocks = [...copy.matchAll(/productions: \[([\s\S]*?)\n  \],/g)].map(match => match[1]);
+  assert.equal(blocks.length, 3);
+  for (const block of blocks) {
+    assert.equal((block.match(/title:/g) || []).length, 6);
+    assert.match(block, /event-club-01\.webp/);
+    assert.match(block, /href:\s*'\/eventfotografie-berlin\/'/);
+  }
+  assert.match(copy, /Clubnights, Konzerte und Firmenevents/);
+  assert.match(copy, /Club nights, concerts and company events/);
+  assert.match(copy, /Đêm club, hòa nhạc và sự kiện công ty/);
+  assert.match(home, /pagePath\(locale, item\.href\)/);
+  assert.match(home, /lg:grid-cols-3/);
+});
+
+test('the homepage marquee uses a CSS transform loop and pauses offscreen', async () => {
+  const home = await read('web/src/pages/Home.tsx');
+  const marquee = await read('web/src/components/CssMarquee.tsx');
+  const css = await read('web/src/index.css');
+  assert.equal(home.includes('ScrollVelocity'), false);
+  assert.match(home, /CssMarquee/);
+  assert.match(marquee, /IntersectionObserver/);
+  assert.match(marquee, /is-paused/);
+  assert.match(css, /translate3d\(-50%, 0, 0\)/);
+  assert.match(css, /will-change:\s*transform/);
+  assert.match(css, /animation-play-state:\s*paused/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.equal(css.includes('css-marquee-track') && /\.css-marquee-track[\s\S]*drop-shadow/.test(css), false);
+});
+
+test('photo captions no longer name venues, and partners are listed once on the homepage', async () => {
+  const site = await read('web/src/content/site.ts');
+  const copy = await read('web/src/content/copy.ts');
+  const home = await read('web/src/pages/Home.tsx');
+  const gallery = site.split('export const photoFilmGallery = [')[1].split('] as const')[0];
+  for (const name of ['Phở Dô', 'Warung Beruang', 'WeiDaoJia', 'Lạc Atelier', 'Vue Bistro']) {
+    assert.equal(gallery.includes(name), false, name);
+    assert.equal(copy.includes(name), false, name);
+  }
+  assert.equal(site.includes("text: 'Sushi House'"), false);
+  assert.equal(site.includes("name: 'Sushi House'"), false);
+  assert.match(home, /id="partner"/);
+  assert.match(copy, /Partner & Kunden/);
+  assert.match(copy, /Partners & Clients/);
+  assert.match(copy, /Đối tác & khách hàng/);
+  assert.match(site, /partner-pho-do\.webp/);
+  assert.match(site, /partner-weidaojia\.webp/);
+  assert.match(site, /partner-warung-beruang\.webp/);
+  assert.match(site, /partner-lac-atelier\.webp/);
+  await access(new URL('../web/public/assets/partner-pho-do.webp', import.meta.url));
+  await access(new URL('../web/public/assets/partner-weidaojia.webp', import.meta.url));
+  await access(new URL('../web/public/assets/partner-warung-beruang.webp', import.meta.url));
+  await access(new URL('../web/public/assets/partner-lac-atelier.webp', import.meta.url));
+});
+
 test('homepage is assembled from the free React Bits components', async () => {
   const home = await read('web/src/pages/Home.tsx');
   for (const component of [
@@ -317,7 +376,7 @@ test('homepage is assembled from the free React Bits components', async () => {
     'SplitText',
     'ShinyText',
     'BlurText',
-    'ScrollVelocity',
+    'CssMarquee',
     'SpotlightCard',
     'ClickSpark',
     'Magnet'

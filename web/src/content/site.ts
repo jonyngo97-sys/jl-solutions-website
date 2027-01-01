@@ -26,9 +26,9 @@ export const services = [
     line: 'Gastronomie · Hotels · Events',
     body: 'Fotografie und Video für Restaurants, Hotels, Events und Marken.',
     image: '/assets/photo-phodo-dark-hero.webp',
-    alt: 'Knusprige Speisen mit Orange und Beeren bei Phở Dô',
-    altEn: 'Crisp dishes with orange and berries at Phở Dô',
-    altVi: 'Món giòn với cam và quả mọng tại Phở Dô',
+    alt: 'Knusprige Speisen mit Orange und Beeren',
+    altEn: 'Crisp dishes with orange and berries',
+    altVi: 'Món giòn với cam và quả mọng',
     imagePosition: 'center center'
   },
   {
@@ -46,100 +46,120 @@ export const services = [
 export const photoFilmGallery = [
   {
     image: '/assets/photo-phodo-dark-hero.webp',
-    text: 'Phở Dô',
-    alt: 'Knusprige Speisen mit Orange und Beeren bei Phở Dô',
-    altEn: 'Crisp dishes with orange and berries at Phở Dô',
-    altVi: 'Món giòn với cam và quả mọng tại Phở Dô',
+    text: 'Knusprige Speisen',
+    textEn: 'Crisp dishes',
+    textVi: 'Món giòn',
+    alt: 'Knusprige Speisen mit Orange und Beeren',
+    altEn: 'Crisp dishes with orange and berries',
+    altVi: 'Món giòn với cam và quả mọng',
     position: 'center center',
     width: 1600,
     height: 1067
   },
   {
     image: '/assets/photo-beruang-dark-moody.webp',
-    text: 'Warung Beruang',
-    alt: 'Gegrillte Garnelen auf Bananenblatt bei Warung Beruang',
-    altEn: 'Grilled prawns on a banana leaf at Warung Beruang',
-    altVi: 'Tôm nướng trên lá chuối tại Warung Beruang',
+    text: 'Gegrillte Garnelen',
+    textEn: 'Grilled prawns',
+    textVi: 'Tôm nướng',
+    alt: 'Gegrillte Garnelen auf Bananenblatt',
+    altEn: 'Grilled prawns on a banana leaf',
+    altVi: 'Tôm nướng trên lá chuối',
     position: 'center 58%',
     width: 1067,
     height: 1600
   },
   {
     image: '/assets/photo-weidaojia-bright-dishes.webp',
-    text: 'WeiDaoJia',
-    alt: 'Gedämpfte Teigtaschen in Bambuskörben bei WeiDaoJia',
-    altEn: 'Steamed dumplings in bamboo baskets at WeiDaoJia',
-    altVi: 'Há cảo hấp trong xửng tre tại WeiDaoJia',
+    text: 'Gedämpfte Teigtaschen',
+    textEn: 'Steamed dumplings',
+    textVi: 'Há cảo hấp',
+    alt: 'Gedämpfte Teigtaschen in Bambuskörben',
+    altEn: 'Steamed dumplings in bamboo baskets',
+    altVi: 'Há cảo hấp trong xửng tre',
     position: 'center 42%',
     width: 1067,
     height: 1600
   },
   {
     image: '/assets/photo-phodo-ambiance.webp',
-    text: 'Phở Dô',
-    alt: 'Restaurantambiente mit Laternen und Neon bei Phở Dô',
-    altEn: 'Restaurant atmosphere with lanterns and neon at Phở Dô',
-    altVi: 'Không gian nhà hàng với đèn lồng và neon tại Phở Dô',
+    text: 'Restaurantambiente',
+    textEn: 'Restaurant atmosphere',
+    textVi: 'Không gian nhà hàng',
+    alt: 'Restaurantambiente mit Laternen und Neon',
+    altEn: 'Restaurant atmosphere with lanterns and neon',
+    altVi: 'Không gian nhà hàng với đèn lồng và neon',
     position: 'center 32%',
     width: 1067,
     height: 1600
   },
   {
     image: '/assets/photo-beruang-food-detail.webp',
-    text: 'Warung Beruang',
-    alt: 'Burger auf Bananenblatt bei Warung Beruang',
-    altEn: 'Burger on a banana leaf at Warung Beruang',
-    altVi: 'Burger trên lá chuối tại Warung Beruang',
+    text: 'Burger',
+    textEn: 'Burger',
+    textVi: 'Burger',
+    alt: 'Burger auf Bananenblatt',
+    altEn: 'Burger on a banana leaf',
+    altVi: 'Burger trên lá chuối',
     position: 'center 48%',
     width: 1067,
     height: 1600
   },
   {
     image: '/assets/photo-lac-atelier-drinks.webp',
-    text: 'Lạc Atelier',
-    alt: 'Eiskaffee mit Sahne im Lạc Atelier Cafe',
-    altEn: 'Iced coffee with cream at Lạc Atelier Cafe',
-    altVi: 'Cà phê đá với kem tại Lạc Atelier Cafe',
+    text: 'Eiskaffee',
+    textEn: 'Iced coffee',
+    textVi: 'Cà phê đá',
+    alt: 'Eiskaffee mit Sahne',
+    altEn: 'Iced coffee with cream',
+    altVi: 'Cà phê đá với kem',
     position: 'center 46%',
     width: 1067,
     height: 1600
   },
   {
     image: '/assets/photo-vue-bistro-bar.webp',
-    text: 'Vue Bistro',
-    alt: 'Cocktails an der Bar im Vue Bistro',
-    altEn: 'Cocktails at the bar at Vue Bistro',
-    altVi: 'Cocktail tại quầy bar Vue Bistro',
+    text: 'Cocktails',
+    textEn: 'Cocktails',
+    textVi: 'Cocktail',
+    alt: 'Cocktails an der Bar',
+    altEn: 'Cocktails at the bar',
+    altVi: 'Cocktail tại quầy bar',
     position: 'center 62%',
     width: 1067,
     height: 1600
   },
   {
     image: '/assets/photo-beruang-ambiance.webp',
-    text: 'Warung Beruang',
-    alt: 'Küchenblick unter dem Schild von Warung Beruang',
-    altEn: 'Kitchen view beneath the Warung Beruang sign',
-    altVi: 'Góc bếp dưới biển hiệu Warung Beruang',
+    text: 'Küche',
+    textEn: 'Kitchen',
+    textVi: 'Bếp',
+    alt: 'Blick in die Küche unter einem Schild',
+    altEn: 'Kitchen view beneath a sign',
+    altVi: 'Góc bếp dưới một biển hiệu',
     position: 'center 46%',
     width: 1067,
     height: 1600
   },
   {
     image: '/assets/photo-weidaojia-dark-moody.webp',
-    text: 'WeiDaoJia',
-    alt: 'Würziges Gericht mit Chili und Koriander bei WeiDaoJia',
-    altEn: 'Spicy dish with chilli and coriander at WeiDaoJia',
-    altVi: 'Món cay với ớt và rau mùi tại WeiDaoJia',
+    text: 'Würziges Gericht',
+    textEn: 'Spicy dish',
+    textVi: 'Món cay',
+    alt: 'Würziges Gericht mit Chili und Koriander',
+    altEn: 'Spicy dish with chilli and coriander',
+    altVi: 'Món cay với ớt và rau mùi',
     position: 'center 38%',
     width: 1067,
     height: 1600
   },
   {
     image: '/assets/photo-beruang-bright-dishes.webp',
-    text: 'Warung Beruang',
-    alt: 'Indonesische Gerichte auf grünen Tellern bei Warung Beruang',
-    altEn: 'Indonesian dishes on green plates at Warung Beruang',
-    altVi: 'Món Indonesia trên đĩa xanh tại Warung Beruang',
+    text: 'Gerichte auf grünen Tellern',
+    textEn: 'Dishes on green plates',
+    textVi: 'Món trên đĩa xanh',
+    alt: 'Indonesische Gerichte auf grünen Tellern',
+    altEn: 'Indonesian dishes on green plates',
+    altVi: 'Món Indonesia trên đĩa xanh',
     position: 'center 42%',
     width: 1067,
     height: 1600
@@ -293,11 +313,19 @@ export const eventClubGallery = [
   }
 ] as const
 
+export const partnerMarks = [
+  { name: 'Phở Dô', logo: '/assets/partner-pho-do.webp', width: 96, height: 96 },
+  { name: 'Warung Beruang', logo: '/assets/partner-warung-beruang.webp', width: 274, height: 192 },
+  { name: 'WeiDaoJia', logo: '/assets/partner-weidaojia.webp', width: 96, height: 96 },
+  { name: 'Lạc Atelier', logo: '/assets/partner-lac-atelier.webp', width: 192, height: 192 },
+  { name: 'Vue Bistro' }
+] as const
+
 export const laserPhotos = [
   {
     image: '/assets/laser-sushi-house-slate.webp',
-    text: 'Sushi House',
-    alt: 'Lasergravierter Schiefer-Untersetzer für Sushi House mit Logo und QR-Code',
+    text: 'Schiefer',
+    alt: 'Lasergravierter Schiefer-Untersetzer mit Logo und QR-Code',
     position: 'center 58%'
   },
   {
@@ -332,7 +360,7 @@ export const laserVideos = [
 ] as const
 
 export const gallery = [
-  { image: '/assets/laser-sushi-house-slate.webp', text: 'Sushi House', alt: 'Lasergravierter Schiefer-Untersetzer für Sushi House mit Logo und QR-Code' },
+  { image: '/assets/laser-sushi-house-slate.webp', text: 'Schiefer', alt: 'Lasergravierter Schiefer-Untersetzer mit Logo und QR-Code' },
   { image: '/assets/laser-linh-ornament.webp', text: 'Holzornament', alt: 'Lasergeschnittener und gravierter Holz-Christbaumschmuck mit dem Namen Linh' },
   { image: '/assets/laser-family-reindeer.webp', text: 'Familienfiguren', alt: 'Personalisierte lasergeschnittene Holz-Rentiere mit Familiennamen' },
   { image: '/assets/laser-engrave-wrenches-poster.webp', text: 'Lasergravur', alt: 'Lasergravur von Schraubenschlüsseln in der Werkstatt' },
@@ -341,7 +369,7 @@ export const gallery = [
 ]
 
 export const materials = [
-  { image: '/assets/laser-sushi-house-slate.webp', title: 'Schiefer', line: 'Sushi House · Logo · QR-Code', alt: 'Lasergravierter Schiefer-Untersetzer für Sushi House' },
+  { image: '/assets/laser-sushi-house-slate.webp', title: 'Schiefer', line: 'Logo · QR-Code', alt: 'Lasergravierter Schiefer-Untersetzer mit Logo und QR-Code' },
   { image: '/assets/laser-linh-ornament.webp', title: 'Massivholz', line: 'Christbaumschmuck · Name · Schneeflocken', alt: 'Lasergeschnittener Holz-Christbaumschmuck mit dem Namen Linh' },
   { image: '/assets/laser-family-reindeer.webp', title: 'Holzfiguren', line: 'Personalisiert · lasergeschnitten · graviert', alt: 'Personalisierte lasergeschnittene Holz-Rentiere' },
   { image: '/assets/laser-engrave-wrenches-poster.webp', title: 'Lasergravur', line: 'Werkstatt · Metall · Präzision', alt: 'Lasergravur von Schraubenschlüsseln in der Werkstatt' },

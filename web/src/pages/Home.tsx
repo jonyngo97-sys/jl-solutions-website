@@ -7,13 +7,13 @@ import FadeContent from '@/components/FadeContent'
 import GoogleMapEmbed from '@/components/GoogleMapEmbed'
 import Magnet from '@/components/Magnet'
 import MediaLightbox, { type LightboxItem } from '@/components/MediaLightbox'
+import CssMarquee from '@/components/CssMarquee'
 import PhotoFilmGallery from '@/components/PhotoFilmGallery'
-import ScrollVelocity from '@/components/ScrollVelocity'
 import ShinyText from '@/components/ShinyText'
 import SpotlightCard from '@/components/SpotlightCard'
 import SplitText from '@/components/SplitText'
 import { copyFor } from '@/content/copy'
-import { photoFilmGallery, quoteNote, steps, vatNote } from '@/content/site'
+import { partnerMarks, photoFilmGallery, quoteNote, steps, vatNote } from '@/content/site'
 import { homePath, localeFromPath } from '@/locale'
 import { openEnquiry, useReducedMotion } from '@/motion'
 
@@ -57,7 +57,7 @@ export default function Home() {
   const photoItems: LightboxItem[] = photoFilmGallery.map(item => ({
     src: item.image,
     alt: locale === 'en' ? item.altEn : locale === 'vi' ? item.altVi : item.alt,
-    caption: item.text
+    caption: locale === 'en' ? item.textEn : locale === 'vi' ? item.textVi : item.text
   }))
   const processSteps = locale === 'de' ? steps : [
     { title: locale === 'en' ? 'Enquire' : 'Đặt lịch', body: locale === 'en' ? 'You name the place, the date and what the shoot should show.' : 'Bạn nêu địa điểm, thời gian và điều buổi chụp cần thể hiện.' },
@@ -182,20 +182,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-label={copy.productionsEyebrow} className="border-y border-white/10 py-6">
-        {reduced ? (
-          <p className="px-5 text-center text-2xl font-semibold tracking-tight sm:text-4xl">
-            {copy.marqueeStatic}
-          </p>
-        ) : (
-          <ScrollVelocity
-            texts={copy.marquee}
-            velocity={40}
-            numCopies={6}
-            className="text-zinc-100"
-          />
-        )}
-      </section>
+      <div className="border-y border-white/10 py-6">
+        <CssMarquee texts={copy.marquee} label={copy.marqueeStatic} />
+      </div>
 
       <section id="photo-film" className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
         <FadeContent>
@@ -209,6 +198,7 @@ export default function Home() {
         <PhotoFilmGallery
           items={photoFilmGallery.map(item => ({
             ...item,
+            text: locale === 'en' ? item.textEn : locale === 'vi' ? item.textVi : item.text,
             alt: locale === 'en' ? item.altEn : locale === 'vi' ? item.altVi : item.alt
           }))}
           showMore={copy.photoShowMore}
@@ -231,23 +221,30 @@ export default function Home() {
           <p className="mt-4 max-w-xl text-zinc-300">{copy.productionsLead}</p>
         </FadeContent>
         <FadeContent className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" stagger={0.08} duration={0.7} blur={8}>
-          {copy.productions.map(item => (
-            <SpotlightCard
-              key={item.title}
-              className="service-card overflow-hidden rounded-3xl"
-              spotlightColor="#e0a045"
-              intensity={0.18}
-              borderGlow={0.72}
-            >
-              <img src={item.image} alt={item.alt} className="aspect-[4/5] w-full object-contain bg-[#0b0b0d]" loading="lazy" decoding="async" />
-              <div className="p-5">
-                <h3 className="text-xl font-semibold">
-                  <GoldText text={item.title} />
-                </h3>
-                <p className="mt-2 text-sm text-zinc-300">{item.line}</p>
-              </div>
-            </SpotlightCard>
-          ))}
+          {copy.productions.map(item => {
+            const card = (
+              <SpotlightCard
+                key={item.title}
+                className="service-card overflow-hidden rounded-3xl"
+                spotlightColor="#e0a045"
+                intensity={0.18}
+                borderGlow={0.72}
+              >
+                <img src={item.image} alt={item.alt} className="aspect-[4/5] w-full object-contain bg-[#0b0b0d]" loading="lazy" decoding="async" />
+                <div className="p-5">
+                  <h3 className="text-xl font-semibold">
+                    <GoldText text={item.title} />
+                  </h3>
+                  <p className="mt-2 text-sm text-zinc-300">{item.line}</p>
+                </div>
+              </SpotlightCard>
+            )
+            return item.href ? (
+              <a key={item.title} href={pagePath(locale, item.href)} className="block text-inherit no-underline">
+                {card}
+              </a>
+            ) : card
+          })}
         </FadeContent>
         <p className="mt-6 text-sm text-zinc-400">{locale === 'de' ? quoteNote : copy.quoteNote}</p>
       </section>
@@ -322,6 +319,25 @@ export default function Home() {
             </details>
           ))}
         </div>
+      </section>
+
+      <section id="partner" className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
+        <p className="text-xs tracking-[0.22em] text-zinc-400">{copy.partnersEyebrow}</p>
+        <GoldHeading text={copy.partnersTitle} className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl" />
+        <p className="mt-3 max-w-xl text-sm text-zinc-300">{copy.partnersLead}</p>
+        <ul className="partner-row mt-8">
+          {partnerMarks.map(partner => (
+            <li key={partner.name}>
+              {'logo' in partner ? (
+                <span className="partner-logo">
+                  <img src={partner.logo} alt={partner.name} width={partner.width} height={partner.height} loading="lazy" decoding="async" />
+                </span>
+              ) : (
+                <span className="partner-wordmark">{partner.name}</span>
+              )}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section id="kontakt" className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-16 sm:py-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
